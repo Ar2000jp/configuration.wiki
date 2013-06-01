@@ -32,6 +32,9 @@ others how we actually do our jobs.
 
 ## Stanford Notes ##
 
+These are some of the steps and commands that we use to operate our 
+instance of edX here at Stanford. 
+
 ### Updating Configurations
 
 ```
