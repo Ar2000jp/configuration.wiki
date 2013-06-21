@@ -27,7 +27,7 @@ operational notes on running the platform.  In addition to just be
 useful for the team, the hope is these will be useful examples for
 others how we actually do our jobs.
 
-  [1]: https://github.com/edx/configuration/blob/master/README.mdp
+  [1]: https://github.com/edx/configuration/blob/master/README.md
 
 
 ## Stanford Notes ##
@@ -55,7 +55,6 @@ fab -u ubuntu tags:environment=prod,function=webserver -- 'sudo stop edxapp && s
 cd configuration
 fab -u ubuntu tags:environment=prod,function=webserver cache.from_strings:edx-platform=81c567723088ac1d5a409ee942dae8ee3b69380e git.deploy
 ```
-
 
 
 
