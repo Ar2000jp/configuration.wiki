@@ -5,7 +5,7 @@ This repo holds the scripts used to set up and operate the edX
 platform.  There are three levels :
 
 * **CloudFormation** -- provision and set up the set of services you
-  need to host the edX stack with Amazon Web Serivces.  A lot of the
+  need to host the edX stack with Amazon Web Services.  A lot of the
   Amazon alphabet soup is brought to the party:
     * Servers (EC2)
     * Network access control, NAT, and policy (VPC)
