@@ -1,9 +1,10 @@
-Installation Quick Start
-========================
+# Installation 
 
-## Install all edX services on a single Ubuntu 12.04 (Precise) server.
+## Quick Start
 
-***Note***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. 
+### Installing edX on a single Ubuntu 12.04 (Precise) server
+
+***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. 
 
 * Launch an Ubuntu 12.04 server and login to it as a user that has full sudo privileges
 * On the new server, install ansible:
@@ -21,13 +22,19 @@ ansible-playbook -c local --limit "localhost:127.0.0.1" \
 /var/tmp/configuration/playbooks/edx_sandbox.yml -i "localhost,"
 ```
 
+## AWS Installation
+
+https://github.com/edx/configuration/wiki/AWS-Installation
+
+
+
 After installation connect your web browser to the following ports:
 
 * LMS - 80
 * Studio - 18010
 
 
-### Overriding web ports
+#### Overriding default web ports
 
 You may want to override the default ports for Studio and lms-preview if you are setting up subdomains to connect to your sandbox.  By default nginx will forward studio.* to the studio gunicorn process.
 
@@ -65,7 +72,6 @@ platform.  There are three levels :
  
 * Coding conventions - https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions
 * Stanford notes - https://github.com/edx/configuration/wiki/Stanford-Notes
-
 
 
 
