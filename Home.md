@@ -25,10 +25,7 @@ platform.
 * [Stanford notes](https://github.com/edx/configuration/wiki/Stanford-Notes)
 * [AWS Installation Notes](https://github.com/edx/configuration/wiki/AWS-Installation)
 
-# Installation 
-
-## Quick Start
-
+## Installation 
 ### Installing edX on a single Ubuntu 12.04 (Precise) server
 
 ***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. 
