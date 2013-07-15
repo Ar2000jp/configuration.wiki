@@ -1,7 +1,7 @@
 Installation
 ============
 
-Simple installation instructions to get started, install locally on any precise server
+Installation instructions to get started, install all edX services on a single Ubuntu 12.04 (Precise) server.
 
 ***Note***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. 
 
