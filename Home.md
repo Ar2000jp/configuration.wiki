@@ -1,7 +1,7 @@
-Installation
-============
+Installation Quick Start
+========================
 
-Installation instructions to get started, install all edX services on a single Ubuntu 12.04 (Precise) server.
+## Install all edX services on a single Ubuntu 12.04 (Precise) server.
 
 ***Note***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. 
 
@@ -21,12 +21,26 @@ ansible-playbook -c local --limit "localhost:127.0.0.1" \
 /var/tmp/configuration/playbooks/edx_sandbox.yml -i "localhost,"
 ```
 
+After installation connect your web browser to the following ports:
+
+* LMS - http://<address>
+* Studio - http://<address>:18010
 
 
+### Overriding web ports
 
+You may want to override the default ports for Studio and lms-preview if you are setting up subdomains to connect to your sandbox.  By default nginx will forward studio.* to the studio gunicorn process.
 
+Example where preview.example.com, example.com and studio.example.com all point to the same server.
 
-Configuring Edx
+```
+ansible-playbook -c local --limit "localhost:127.0.0.1" /var/tmp/configuration/playbooks/edx_sandbox.yml \
+-i "localhost," -e 'cms_nginx_port=80  lms_preview_nginx_port=80  c_lms_base=example.com \
+c_preview_lms_base=preview.example.com'
+
+```
+
+About this repo
 ===============
 
 This repo holds the scripts used to set up and operate the edX
@@ -51,7 +65,6 @@ platform.  There are three levels :
  
 * Coding conventions - https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions
 * Stanford notes - https://github.com/edx/configuration/wiki/Stanford-Notes
-
 
 
 
