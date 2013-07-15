@@ -22,12 +22,6 @@ ansible-playbook -c local --limit "localhost:127.0.0.1" \
 /var/tmp/configuration/playbooks/edx_sandbox.yml -i "localhost,"
 ```
 
-## AWS Installation
-
-https://github.com/edx/configuration/wiki/AWS-Installation
-
-
-
 After installation connect your web browser to the following ports:
 
 * LMS - 80
@@ -46,6 +40,14 @@ ansible-playbook -c local --limit "localhost:127.0.0.1" /var/tmp/configuration/p
 c_preview_lms_base=preview.example.com'
 
 ```
+
+
+## AWS Installation
+
+https://github.com/edx/configuration/wiki/AWS-Installation
+
+
+
 
 About this repo
 ===============
