@@ -1,4 +1,3 @@
-
 # About 
 
 This repo holds the scripts used to set up and operate the edX
@@ -21,8 +20,8 @@ platform.
     * Load Balancers (ELB)
     * Memcache (ElastiCache)
 
-* Coding conventions - https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions
-* Stanford notes - https://github.com/edx/configuration/wiki/Stanford-Notes
+* [Coding conventions](https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions)
+* [Stanford notes](https://github.com/edx/configuration/wiki/Stanford-Notes)
 
 
 # Installation 
