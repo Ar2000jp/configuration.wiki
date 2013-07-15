@@ -66,7 +66,7 @@ Ansible Conventions
 * Role defaults - Default variables should configure a role to install edx in such away that all services can run on a single server
 * Role names - Terse, one word, no underscores and start with a lowercase letter.
 * Role task names - Terse, descriptive, spaces are OK and should be prefixed with the role name.
-* Role handers - Terse, descriptive, spaces are OK and should be prefixed with the role name
+* Role handlers - Terse, descriptive, spaces are OK and should be prefixed with the role name
 * Module arguments - avoid lines longer than 100chars
 
 ```
