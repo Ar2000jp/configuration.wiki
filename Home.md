@@ -5,7 +5,7 @@ Simple installation instructions to get started, install locally on any precise 
 
 ***Note***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. 
 
-* Launch an Ubuntu 12.04 server
+* Launch an Ubuntu 12.04 server and login to it as a user that has full sudo privileges
 * On the new server, install ansible:
 ```
 sudo pip install ansible
