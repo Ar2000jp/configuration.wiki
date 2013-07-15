@@ -68,4 +68,54 @@ tags:
 * Role handlers - Terse, descriptive, spaces are OK and should be prefixed with the role name
 
 
+# Secure vs. Insecure data
+
+As a general policy we want to protect the following data:
+
+* Usernames
+* Public keys (keys are OK to be public, but can be used to figure out usernames)
+* Hostnames
+* Passwords, API keys
+
+The following yml files and examples serve as templates that should be overridden with your own
+environment specific configuration:
+
+* vars in `secure_example/vars` 
+* files in `secure_example/files` 
+
+Directory structure for the secure repository:
+
+```
+
+ansible
+├── files
+├── keys
+└── vars
+
+```
+
+The same directory structure, required yml files and files are 
+in the secure_example dir:
+
+```
+secure_example/
+├── files
+├── keys
+└── vars
+```
+
+The default `secure_dir` is set in `group_vars/all` and can be overridden by
+adding another file in group_vars that corresponds to a deploy group name.
+
+
+The directory structure should follow Ansible best practices.
+
+http://ansible.cc/docs/bestpractices.html
+
+* At the top level there are yml files for every group where a group name is an
+  identifier that corresponds to a set of roles plus an environment.  
+* The standard environments are _stage_ and _production_.
+* Additional environments can be named as well, below an example is given
+  called _custom_.
+
 
