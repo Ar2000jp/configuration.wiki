@@ -1,0 +1,135 @@
+### Building the stack with CloudFormation
+
+The first step is to provision the CloudFormation stack.  There are
+several options for doing this.
+
+* The [AWS console](https://console.aws.amazon.com/cloudformation/home)
+* The AWS [CloudFormation CLI](http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-installing-cli.html)
+* Via Ansible
+
+If you don't have experience with CloudFormation, the web console is a
+good place to start because it will use a form wizard to gather
+configuration parameters, it will give you continuous feedback during
+the process of building the stack and useful error messages when
+problems occur.
+
+Before you create the stack you will need to create a key-pair that can
+be used to connect to the stack once it's instantiated.  To do this
+go to the 'EC2' section and create a new key-pair under the 'Key Pairs'
+section.  Note the name of this key and update
+`cloudformation_templates/edx-reference-architecture.json` file.  Under the
+'KeyName' section change the value of 'Default' to the name of the key-pair
+you just created.
+
+Details on how to build the stack using Ansible are available below.
+
+#### Building with the AWS Console
+From the AWS main page that lists all the services you can use.  Click on the
+CloudFormation link.  This will take you to a list of cloud stacks you currently
+have active.  Here click the 'Create Stack' button.  In the wizard you can give a
+name for your stack and pass in a template which defines the edX stack.  Use the
+`edx-reference-architecture.json` template in the `cloudformation_templates` directory.
+
+#### Building with the CloudFormation CLI
+To build from the CloudFormation CLI you will have to first upload the configuration
+file to an S3 Bucket.  The easiest way to do this is to use `s3cmd`.
+
+```
+s3cmd put /path/to/edx-reference-architecture.json s3://<bucket_name>
+aws cloudformation create-stack --stack-name <stack_name> --template-url https://s3.amazonaws.com/<bucket_name>/edx-reference-architecture.json --capabilities CAPABILITY_IAM
+```
+### Post Bringup Manual Commands
+
+Unfortunately there is some infrastructure that we need that is currently not supported
+by CloudFormation.  So once your stack is created by CloudFormation you need to run
+a few manual commands to fill in those gaps.
+
+This requires that you've installed the command line utilities for [ElastiCache][cachecli]
+and [EC2][ec2cli].  Note that we requrire at least version 1.8 of the ElastiCache CLI due
+to some newer commands that we rely on.
+
+  [cachecli]: http://aws.amazon.com/developertools/2310261897259567
+  [ec2cli]: http://aws.amazon.com/developertools/351
+
+At the end of the CloudFormation run you should check the "Outputs" tab in
+Amazon UI and that will have the commands you need to run (see
+screenshot).
+
+![CloudFormation Output (Amazon console)](doc/cfn-output-example.png)
+
+Run the commands shown here before moving onto the next step.
+
+### Connecting to Hosts in the Stack
+
+Because the reference architecture makes use of an Amazon VPC, you will not be able
+to address the hosts in the private subnets directly.  However, you can easily set
+up a transparent "jumpbox" so that for all hosts in your vpc, connections are
+tunneled.
+
+Add something like the following to your `~/.ssh/config` file.
+
+```
+Host *.us-west-1.compute-internal
+  ProxyCommand ssh -W %h:%p vpc-us-west-1-jumpbox
+  ForwardAgent yes
+
+Host vpc-us-west-1-jumpbox
+  HostName 54.236.202.101
+  ForwardAgent yes
+```
+This assumes that you only have one VPC in the ```us-west-1``` region
+that you're trying to ssh into.  Internal DNS names aren't qualified
+any further than that, so to support multiple VPC's you'd have to get
+creative with subnets, for example ip-10-1 and ip-10-2...
+
+Test this by typing `ssh ip-10-0-10-1.us-west-1.compute.internal`,
+(of course using a hostname exists in your environment.)  If things
+are configured correctly you will ssh to 10.0.10.1, jumping
+transparently via your basion host.
+
+Getting this working in important because we'll be using Ansible
+with the SSH transport and it will rely on this configuration
+being in place in order to configure your servers.
+
+
+### Finding your hosts via boto
+
+Boto is how fabric looks up metadata about your stack, most importantly
+finding the names of your machines.  It needs your access information.
+This should be the contents of your ```~/.boto``` file.  Make sure
+to customize the region:
+
+```ini
+[Credentials]
+aws_access_key_id = AAAAAAAAAAAAAAAAAAAA
+aws_secret_access_key = BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+
+[Boto]
+debug = 1
+ec2_region_name = us-west-1
+ec2_region_endpoint = ec2.us-west-1.amazonaws.com
+```
+
+
+### Tagging
+
+Tagging is the bridge between the provisioning and configuration
+phases.  The servers provisioned in your VPC will be stock Ubuntu
+12.0.4 LTS servers.  The only difference between them will be the tags
+that CloudFront has applied to them.  These tags will be used by Ansible
+to map playbooks to the correct servers.  The application of the
+appropriate playbook, will turn each stock host into an appropriately
+configured service.
+
+The *Group* tag is where the magic happens.  Every AWS EC2 instance
+will have a *Group* tag that corresponds to a group of machines that
+need to be deployed/targeted to as a group of servers.
+
+**Example:**
+* `Group`: `edxapp_stage`
+* `Group`: `edxapp_prod`
+* `Group`: `edxapp_some_other_environment`
+ 
+Additional tags can be added to AWS resources in the stack but they should not
+be made necessary deployment or configuration.
+
