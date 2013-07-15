@@ -22,7 +22,7 @@ platform.
 
 * [Coding conventions](https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions)
 * [Stanford notes](https://github.com/edx/configuration/wiki/Stanford-Notes)
-
+* [AWS Installation Notes](https://github.com/edx/configuration/wiki/AWS-Installation)
 
 # Installation 
 
@@ -68,9 +68,6 @@ c_preview_lms_base=preview.example.com'
 ```
 
 
-## AWS Installation
-
-https://github.com/edx/configuration/wiki/AWS-Installation
 
 
 
