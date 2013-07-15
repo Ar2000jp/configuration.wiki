@@ -1,3 +1,30 @@
+
+# About 
+
+This repo holds the scripts used to set up and operate the edX
+platform.
+
+* **Ansible** -- takes raw compute resources and configures them so they
+   can run edX services.  
+
+* **Fabric** -- release software to your cluster.  There is thought that
+  someday it might make sense to recode this in ansible, to reduce the
+  number of tools and overall complexity, but that's not underway as of
+  June 2013.
+
+* **CloudFormation** -- provision and set up the set of services you
+  need to host the edX stack with Amazon Web Services.  A lot of the
+  Amazon alphabet soup is brought to the party:
+    * Servers (EC2)
+    * Network access control, NAT, and policy (VPC)
+    * Primary Student Database in MySQL (RDS)
+    * Load Balancers (ELB)
+    * Memcache (ElastiCache)
+
+* Coding conventions - https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions
+* Stanford notes - https://github.com/edx/configuration/wiki/Stanford-Notes
+
+
 # Installation 
 
 ## Quick Start
@@ -48,32 +75,6 @@ https://github.com/edx/configuration/wiki/AWS-Installation
 
 
 
-
-About this repo
-===============
-
-This repo holds the scripts used to set up and operate the edX
-platform.  There are three levels :
-
-* **CloudFormation** -- provision and set up the set of services you
-  need to host the edX stack with Amazon Web Services.  A lot of the
-  Amazon alphabet soup is brought to the party:
-    * Servers (EC2)
-    * Network access control, NAT, and policy (VPC)
-    * Primary Student Database in MySQL (RDS)
-    * Load Balancers (ELB)
-    * Memcache (ElastiCache)
-
-* **Ansible** -- takes raw compute resources and configures them so they
-   can run edX services.  
-
-* **Fabric** -- release software to your cluster.  There is thought that
-  someday it might make sense to recode this in ansible, to reduce the
-  number of tools and overall complexity, but that's not underway as of
-  June 2013.
- 
-* Coding conventions - https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions
-* Stanford notes - https://github.com/edx/configuration/wiki/Stanford-Notes
 
 
 
