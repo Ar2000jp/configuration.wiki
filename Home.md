@@ -23,8 +23,8 @@ ansible-playbook -c local --limit "localhost:127.0.0.1" \
 
 After installation connect your web browser to the following ports:
 
-* LMS - http://<address>
-* Studio - http://<address>:18010
+* LMS - 80
+* Studio - 18010
 
 
 ### Overriding web ports
