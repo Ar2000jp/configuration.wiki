@@ -133,3 +133,32 @@ need to be deployed/targeted to as a group of servers.
 Additional tags can be added to AWS resources in the stack but they should not
 be made necessary deployment or configuration.
 
+### Launching example cloudformation stack - Working example
+
+#### Provision the stack
+
+**This assumes that you have workng ssh as described above**
+
+  ```
+  cd playbooks
+  ansible-playbook  -vvv cloudformation.yml -i inventory.ini  -e 'region=<aws_region> key=<key_name> name=<stack_name> group=<group_name>'
+  ```
+  
+* _aws_region_: example: `us-east-1`. Which AWS EC2 region to build stack in.
+* _key_name_: example: `deploy`. SSH key name configured in AWS for the region
+* _stack_name_: example: `EdxAppCustom`. Name of the stack, must not contain
+  underscores or cloudformation will complain. Must be an unused name or
+  otherwise the existing stack will update.
+* _group_name_: example: `edxapp_stage`. The group name should correspond to
+  one of the yml files in the `playbooks/`. Used for grouping hosts.
+
+While this is running you see the cloudformation events in the AWS console as
+the stack is brought up.  Loads the `playbooks/cloudformation.yml` template
+which creates a single small EBS backed EC2 instance.  
+
+_Note: You should read the output from ansible and not necessarily trust the
+'ok'; failures in cloudformation provisioning (for example, in creating the
+security group), may not cause ansible-playbook to fail._
+
+See files/examples for
+adding other components to the stack.
