@@ -1,3 +1,31 @@
+Installation
+============
+
+Simple installation instructions to get started, install locally on any precise server
+
+***Note***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. 
+
+* Launch an Ubuntu 12.04 server
+* On the new server, install ansible:
+```
+sudo pip install ansible
+```
+* Using ansible, clone the configuration repo to a temporary directory
+```
+ansible all -c local -i "localhost," --limit "localhost:127.0.0.1"  \
+-m git -a "repo=https://github.com/edx/configuration dest=/var/tmp/configuration"
+```
+* Run the edx_sandbox.yml playbook
+```
+ansible-playbook -c local --limit "localhost:127.0.0.1" \
+/var/tmp/configuration/playbooks/edx_sandbox.yml -i "localhost,"
+```
+
+
+
+
+
+
 Configuring Edx
 ===============
 
@@ -21,40 +49,10 @@ platform.  There are three levels :
   number of tools and overall complexity, but that's not underway as of
   June 2013.
  
-The project [README file][1] has most of the design and other technical
-descriptions of how this should work.  This page is for storing
-operational notes on running the platform.  In addition to just be
-useful for the team, the hope is these will be useful examples for
-others how we actually do our jobs.
-
-  [1]: https://github.com/edx/configuration/blob/master/README.md
+* Coding conventions - https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions
+* Stanford notes - https://github.com/edx/configuration/wiki/Stanford-Notes
 
 
-## Stanford Notes ##
-
-These are some of the steps and commands that we use to operate our 
-instance of edX here at Stanford. 
-
-### Updating Configurations
-
-```
-cd playbook
-ansible-playbook -vvv -i ./ec2.py -c ssh edxapp_prod.yml --tags=lms-env,cms-env,lms-preview-env
-```
-
-### Restarts
-
-```
-cd configuration
-fab -u ubuntu tags:environment=prod,function=webserver -- 'sudo stop edxapp && sudo start edxapp'
-```
-
-### Install
-
-```
-cd configuration
-fab -u ubuntu tags:environment=prod,function=webserver cache.from_strings:edx-platform=81c567723088ac1d5a409ee942dae8ee3b69380e git.deploy
-```
 
 
 
