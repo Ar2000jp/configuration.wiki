@@ -37,12 +37,12 @@ sudo pip install ansible
 ```
 * Using ansible, clone the configuration repo to a temporary directory
 ```
-ansible all -c local -i "localhost," --limit "localhost:127.0.0.1"  \
+sudo ansible all -c local -i "localhost," --limit "localhost:127.0.0.1"  \
 -m git -a "repo=https://github.com/edx/configuration dest=/var/tmp/configuration"
 ```
 * Run the edx_sandbox.yml playbook
 ```
-ansible-playbook -c local --limit "localhost:127.0.0.1" \
+sudo ansible-playbook -c local --limit "localhost:127.0.0.1" \
 /var/tmp/configuration/playbooks/edx_sandbox.yml -i "localhost,"
 ```
 
