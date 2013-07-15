@@ -57,5 +57,48 @@ fab -u ubuntu tags:environment=prod,function=webserver cache.from_strings:edx-pl
 ```
 
 
+Ansible Conventions
+==================
 
+* group_vars/all - Contains variable definitions that apply to all roles.
+* "common" role - Contains variables and tasks that apply to all roles.
+* Roles variables - Variables specific to a role should be defined in <role>/vars/main.yml. All variables should be prefixed with the role name.
+* Role defaults - Default variables should configure a role to install edx in such away that all services can run on a single server
+* Role names - Terse, one word, no underscores and start with a lowercase letter.
+* Role task names - Terse, descriptive, spaces are OK and should be prefixed with the role name.
+* Role handers - Terse, descriptive, spaces are OK and should be prefixed with the role name
+* Module arguments - avoid lines longer than 100chars
+
+```
+- name edxapp create database
+  mysql_db: db=edxapp state=present encoding=utf8
+```
+
+```
+- name edxapp create database
+  mysql_db: >
+    db=edxapp 
+    state=present 
+    encoding=utf8
+```
+```
+- name edxapp create database
+  module: mysql_db:
+  db: edxapp 
+  state: present 
+  encoding: utf8
+```
+
+* Variables and quoting - Use Jinja style variable names and quote them, example:
+```
+  mysql_db: >
+    db="{{ db_name }}"
+    state=present 
+    encoding=utf8
+```
+
+* Tests - For automated integration tests every role should contain a test.yml file that is included and run when a `run_tests` var is set to validate the role installation on a single instance.
+* Deploys - Every role should have a deploy.yml with a list of tasks that start with service stop and end with a service start that is run to deploy an application update. 
+* Deploy handers - Every role should have one or more handler for restarting the service(s), for tasks that run in main.yml that require service restarts they/it will be notified.
+* Tags - Every task in `deploy.yml` should be tagged with `deploy`
 
