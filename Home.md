@@ -40,10 +40,14 @@ sudo pip install ansible
 sudo ansible all -c local -i "localhost," --limit "localhost:127.0.0.1"  \
 -m git -a "repo=https://github.com/edx/configuration dest=/var/tmp/configuration"
 ```
-* Run the edx_sandbox.yml playbook
+* Run the edx_sandbox.yml playbook in the configuration/playbooks directory
 ```
+
+cd /var/tmp/configuration/playbooks
+
 sudo ansible-playbook -c local --limit "localhost:127.0.0.1" \
-/var/tmp/configuration/playbooks/edx_sandbox.yml -i "localhost,"
+edx_sandbox.yml -i "localhost,"
+
 ```
 
 After installation connect your web browser to the following ports:
