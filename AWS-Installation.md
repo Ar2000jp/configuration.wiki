@@ -45,7 +45,7 @@ by CloudFormation.  So once your stack is created by CloudFormation you need to 
 a few manual commands to fill in those gaps.
 
 This requires that you've installed the command line utilities for [ElastiCache][cachecli]
-and [EC2][ec2cli].  Note that we requrire at least version 1.8 of the ElastiCache CLI due
+and [EC2][ec2cli].  Note that we require at least version 1.8 of the ElastiCache CLI due
 to some newer commands that we rely on.
 
   [cachecli]: http://aws.amazon.com/developertools/2310261897259567
