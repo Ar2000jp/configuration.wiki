@@ -55,7 +55,7 @@ At the end of the CloudFormation run you should check the "Outputs" tab in
 Amazon UI and that will have the commands you need to run (see
 screenshot).
 
-![CloudFormation Output (Amazon console)](https://raw.github.com/edx/configuration/master/doc/cfn-output-example.png)
+![CloudFormation Output (Amazon console)](https://raw.github.com/edx/configuration/master/doc/cfn-output-example.png?raw=true)
 
 Run the commands shown here before moving onto the next step.
 
