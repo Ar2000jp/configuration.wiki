@@ -1,6 +1,20 @@
 Coding Conventions
 ==================
 
+## General
+
+* YAML files - All yaml files should use 2 space indents and end with `.yml`
+* Variables - Use jinja variable syntax over deprecated variable syntax
+* Keep roles self contained - Roles should avoid including tasks from other roles when possible
+* Plays should do nothing more than include a list of roles except where pre_tasks and post_tasks are required (to manage a load balancer for example)
+* Plays/Playbooks that apply to the general community should be copied to configuration/playbooks
+* Plays/Playbooks that apply only to a specific organization (edx-east, edx-west) should be copied to a sub-directory under configuration/playbooks
+* Variable overrides - Some variables are only used as command-line overrides using the "-e" option, for these the convention is to prefix them with `c_`
+* Tests - For automated integration tests every role should contain a test.yml file that is included and run when a `run_tests` var is set to validate the role installation on a single instance.
+* Deploys - Every role should have a deploy.yml with a list of tasks that start with service stop and end with a service start that is run to deploy an application update. 
+* Handers - Every role should have one or more handler for restarting the service(s), for tasks that run in main.yml that require service restarts they/it will be notified.
+* Tags - Every task in `deploy.yml` should be tagged with `deploy`
+
 ## Conditionals and return status
 
 ### Always use the `when:` for conditionals
@@ -68,21 +82,9 @@ Use a nested hash to pass [complex arguments](http://www.ansibleworks.com/docs/p
 ```
 
 
-## General
 
-* YAML files - All yaml files should use 2 space indents and end with `.yml`
-* Variables - Use jinja variable syntax over deprecated variable syntax
-* Keep roles self contained - Roles should avoid including tasks from other roles when possible
-* Plays should do nothing more than include a list of roles except where pre_tasks and post_tasks are required (to manage a load balancer for example)
-* Plays/Playbooks that apply to the general community should be copied to configuration/playbooks
-* Plays/Playbooks that apply only to a specific organization (edx-east, edx-west) should be copied to a sub-directory under configuration/playbooks
 
-* Variable overrides - Some variables are only used as command-line overrides using the "-e" option, for these the convention is to prefix them with `c_`
 
-* Tests - For automated integration tests every role should contain a test.yml file that is included and run when a `run_tests` var is set to validate the role installation on a single instance.
-* Deploys - Every role should have a deploy.yml with a list of tasks that start with service stop and end with a service start that is run to deploy an application update. 
-* Handers - Every role should have one or more handler for restarting the service(s), for tasks that run in main.yml that require service restarts they/it will be notified.
-* Tags - Every task in `deploy.yml` should be tagged with `deploy`
 
 
 # Roles
@@ -145,4 +147,3 @@ http://ansible.cc/docs/bestpractices.html
 * The standard environments are _stage_ and _production_.
 * Additional environments can be named as well, below an example is given
   called _custom_.
-
