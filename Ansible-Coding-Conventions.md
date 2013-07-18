@@ -17,9 +17,7 @@ Ansible Coding Conventions
 
 ## Conditionals and return status
 
-### Always use the `when:` for conditionals
-
-* To check if a variable is defined `when: my_var is defined` or `when: my_var is not defined`
+* Always use `when:` for conditionals - To check if a variable is defined `when: my_var is defined` or `when: my_var is not defined`
 * To verify return status
 ```
  - command: /bin/false
