@@ -24,6 +24,7 @@ platform.
 * [Coding conventions](https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions)
 * [Stanford notes](https://github.com/edx/configuration/wiki/Stanford-Notes)
 * [AWS Installation Notes](https://github.com/edx/configuration/wiki/AWS-Installation)
+* [Vagrant Installation Notes](https://github.com/edx/configuration/wiki/Vagrant-Installation-Notes)
 
 ## Installation 
 ### Installing edX on a single Ubuntu 12.04 (Precise) server
