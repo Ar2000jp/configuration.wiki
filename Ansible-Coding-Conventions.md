@@ -18,7 +18,7 @@ Ansible Coding Conventions
 ## Conditionals and return status
 
 * Always use `when:` for conditionals - To check if a variable is defined `when: my_var is defined` or `when: my_var is not defined`
-* To verify return status
+* To verify return status (see [conditional execution](http://www.ansibleworks.com/docs/playbooks2.html/#conditional-execution))
 ```
  - command: /bin/false
     register: my_result
@@ -27,9 +27,7 @@ Ansible Coding Conventions
     when: my_result|failed
 ```
 
-Also see [conditional execution](http://www.ansibleworks.com/docs/playbooks2.html/#conditional-execution)
-
-## Module arguments
+# Module arguments
 
 ### Option 1 - On a single line ###
 
