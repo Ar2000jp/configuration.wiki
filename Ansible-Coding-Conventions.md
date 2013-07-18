@@ -14,7 +14,8 @@ Always use the `when:` for conditionals
   - debug: msg="task failed"
     when: my_result|failed
 ```
-Also see (conditional execution)[http://www.ansibleworks.com/docs/playbooks2.html/#conditional-execution]
+
+Also see [conditional execution](http://www.ansibleworks.com/docs/playbooks2.html/#conditional-execution)
 
 ## Module arguments
 
@@ -46,7 +47,7 @@ Also see (conditional execution)[http://www.ansibleworks.com/docs/playbooks2.htm
       msg={{ test }}
 ```
 
-* Use a nested hash to pass (complex arguments)[http://www.ansibleworks.com/docs/playbooks2.html/#dictionary-nested-complex-arguments]  Quotes are required for variables.
+* Use a nested hash to pass [complex arguments](http://www.ansibleworks.com/docs/playbooks2.html/#dictionary-nested-complex-arguments)  Quotes are required for variables.
 
 **YES**
 
