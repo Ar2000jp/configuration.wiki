@@ -1,7 +1,75 @@
 Coding Conventions
 ==================
 
-# General
+## Conditionals and return status
+
+Always use the `when:` for conditionals
+
+* To check if a variable is defined `when: my_var is defined` or `when: my_var is not defined`
+* To verify return status
+```
+ - command: /bin/false
+    register: my_result
+    ignore_errors: True
+  - debug: msg="task failed"
+    when: my_result|failed
+```
+Also see (conditional execution)[http://www.ansibleworks.com/docs/playbooks2.html/#conditional-execution]
+
+## Module arguments
+
+* This is the preferred method, there is no need for quotes around the string after `debug:`
+
+**YES**
+
+```
+  - debug: msg={{ test }}
+```
+
+**OK but not necessary**
+
+```
+  - debug: "msg={{ test }}"
+```
+
+**INVALID**
+
+```
+  - debug: msg="{{ test }}"
+```
+
+
+* Use YAML line continuations to break long lines
+
+```
+  - debug: >
+      msg={{ test }}
+```
+
+* Use a nested hash to pass (complex arguments)[http://www.ansibleworks.com/docs/playbooks2.html/#dictionary-nested-complex-arguments]  Quotes are required for variables.
+
+**YES**
+
+```
+  - debug:
+      msg: "{{ test }}"
+```
+
+**INVALID**
+
+```
+  - debug:
+      msg: {{ test }}
+```
+
+* This is valid but should be avoided
+
+```
+  - debug: { msg: "{{ test }}" }
+```
+
+
+## General
 
 * YAML files - All yaml files should use 2 space indents and end with `.yml`
 * Variables - Use jinja variable syntax over deprecated variable syntax
@@ -9,48 +77,9 @@ Coding Conventions
 * Plays should do nothing more than include a list of roles except where pre_tasks and post_tasks are required (to manage a load balancer for example)
 * Plays/Playbooks that apply to the general community should be copied to configuration/playbooks
 * Plays/Playbooks that apply only to a specific organization (edx-east, edx-west) should be copied to a sub-directory under configuration/playbooks
-* When specifying lists do not use extra idention
-yes:
-```
-tags:
-- foo
-- bar
-```
-no:
-```
-tags:
-  - foo
-  - bar
-```
+
 * Variable overrides - Some variables are only used as command-line overrides using the "-e" option, for these the convention is to prefix them with `c_`
-* Module arguments - avoid lines longer than 100chars
 
-```
-- name edxapp create database
-  mysql_db: db=edxapp state=present encoding=utf8
-```
-
-```
-- name edxapp create database
-  mysql_db: >
-    db=edxapp 
-    state=present 
-    encoding=utf8
-```
-```
-- name edxapp create database
-  module: mysql_db:
-  db: edxapp 
-  state: present 
-  encoding: utf8
-```
-* Variables and quoting - Use Jinja style variable names and quote them, example:
-```
-  mysql_db: >
-    db="{{ db_name }}"
-    state=present 
-    encoding=utf8
-```
 * Tests - For automated integration tests every role should contain a test.yml file that is included and run when a `run_tests` var is set to validate the role installation on a single instance.
 * Deploys - Every role should have a deploy.yml with a list of tasks that start with service stop and end with a service start that is run to deploy an application update. 
 * Handers - Every role should have one or more handler for restarting the service(s), for tasks that run in main.yml that require service restarts they/it will be notified.
@@ -117,5 +146,4 @@ http://ansible.cc/docs/bestpractices.html
 * The standard environments are _stage_ and _production_.
 * Additional environments can be named as well, below an example is given
   called _custom_.
-
 
