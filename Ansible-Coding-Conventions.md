@@ -33,24 +33,8 @@ Ansible Coding Conventions
 
 This is the preferred method, there is no need for quotes around the string after `debug:`
 
-**YES**
-
-```
-  - debug: msg={{ test }}
-```
-
-**OK but not necessary**
-
-```
-  - debug: "msg={{ test }}"
-```
-
-**INVALID**
-
-```
-  - debug: msg="{{ test }}"
-```
-
+* **YES**  `- debug: msg={{ test }}`
+* **OK but not necessary** `- debug: "msg={{ test }}"`
 
 ### Option 2 - Use YAML line continuations to break long lines ###
 
