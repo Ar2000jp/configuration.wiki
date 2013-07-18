@@ -19,7 +19,9 @@ Also see [conditional execution](http://www.ansibleworks.com/docs/playbooks2.htm
 
 ## Module arguments
 
-* This is the preferred method, there is no need for quotes around the string after `debug:`
+### Option 1 - On a single line ###
+
+This is the preferred method, there is no need for quotes around the string after `debug:`
 
 **YES**
 
@@ -40,14 +42,16 @@ Also see [conditional execution](http://www.ansibleworks.com/docs/playbooks2.htm
 ```
 
 
-* Use YAML line continuations to break long lines
+### Option 2 - Use YAML line continuations to break long lines ###
 
 ```
   - debug: >
       msg={{ test }}
 ```
 
-* Use a nested hash to pass [complex arguments](http://www.ansibleworks.com/docs/playbooks2.html/#dictionary-nested-complex-arguments)  Quotes are required for variables.
+### Option 3 - Hash syntax ###
+
+Use a nested hash to pass [complex arguments](http://www.ansibleworks.com/docs/playbooks2.html/#dictionary-nested-complex-arguments)  Quotes are required for variables.
 
 **YES**
 
@@ -61,12 +65,6 @@ Also see [conditional execution](http://www.ansibleworks.com/docs/playbooks2.htm
 ```
   - debug:
       msg: {{ test }}
-```
-
-* This is valid but should be avoided
-
-```
-  - debug: { msg: "{{ test }}" }
 ```
 
 
