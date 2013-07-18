@@ -83,18 +83,23 @@ Use a nested hash to pass [complex arguments](http://www.ansibleworks.com/docs/p
 
 
 
-# Roles
+## Roles
+
+### Role Variables
 
 * group_vars/all - Contains variable definitions that apply to all roles.
 * "common" role - Contains variables and tasks that apply to all roles.
 * Roles variables - Variables specific to a role should be defined in <role>/vars/main.yml. All variables should be prefixed with the role name.
 * Role defaults - Default variables should configure a role to install edx in such away that all services can run on a single server
+
+### Role naming conventions 
+
 * Role names - Terse, one word, no underscores and start with a lowercase letter.
 * Role task names - Terse, descriptive, spaces are OK and should be prefixed with the role name.
 * Role handlers - Terse, descriptive, spaces are OK and should be prefixed with the role name
 
 
-# Secure vs. Insecure data
+## Secure vs. Insecure data
 
 As a general policy we want to protect the following data:
 
