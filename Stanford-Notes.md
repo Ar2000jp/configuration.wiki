@@ -1,14 +1,40 @@
-## Stanford Notes ##
-
 These are some of the steps and commands that we use to operate our 
 instance of edX here at Stanford. 
 
-### Updating Configurations
+### End-To-End Test
 
 ```
-cd playbook
-ansible-playbook -vvv -i ./ec2.py -c ssh edxapp_prod.yml --tags=lms-env,cms-env,lms-preview-env
+cd playbooks/edx-west
+ANSIBLE_EC2_INI=./ec2.ini ansible-playbook  -c ssh -vvv -i ./ec2.py edxapp_prod.yml --list-hosts
+
+playbook: edxapp_prod.yml
+
+Should this playbook run database migrations? (Type 'yes' to run, anything else to skip migrations):
 ```
+
+
+
+
+### Normal Update -- run all plays
+
+```
+cd playbook/edx-west
+ANSIBLE_EC2_INI=./ec2.ini ansible-playbook  -c ssh -vvv -i ./ec2.py edxapp_prod.yml
+```
+
+
+### Deploy Only -- run only the "deploy" play
+
+**doesn't** change any of the *.json files, ie. the configuration steps, so only want to do this when we're sure we just want new software.
+
+Specify the branch here, variable is lms_version: ```configuration-secure/ansible/vars/edxapp_prod_vars.yml```
+
+and then run this:
+```
+cd playbook/edx-west
+ANSIBLE_EC2_INI=./ec2.ini ansible-playbook  -c ssh -vvv -i ./ec2.py edxapp_prod.yml
+```
+
 
 ### Restarts
 
