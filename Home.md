@@ -47,7 +47,7 @@ sudo ansible all -c local -i "localhost," --limit "localhost:127.0.0.1"  \
 cd /var/tmp/configuration/playbooks
 
 sudo ansible-playbook -c local --limit "localhost:127.0.0.1" \
-edx_sandbox.yml -i "localhost,"
+./edx_sandbox.yml -i "localhost,"
 
 ```
 
