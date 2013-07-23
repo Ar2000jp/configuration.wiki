@@ -25,4 +25,7 @@ fab -u ubuntu tags:environment=prod,function=webserver cache.from_strings:edx-pl
 ```
 
 ### Useful line to detect connections piling up:
+```
+cd playbooks/edx-west
 ANSIBLE_EC2_INI=./ec2.ini ansible '~tag_Name_app(10|20|11|21)_prod' -s -c ssh -i ./ec2.py -m shell -a "lsof -i |grep TCP | wc -l"
+```
