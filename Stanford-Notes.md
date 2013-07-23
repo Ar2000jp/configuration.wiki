@@ -23,3 +23,6 @@ fab -u ubuntu tags:environment=prod,function=webserver -- 'sudo stop edxapp && s
 cd configuration
 fab -u ubuntu tags:environment=prod,function=webserver cache.from_strings:edx-platform=81c567723088ac1d5a409ee942dae8ee3b69380e git.deploy
 ```
+
+### Useful line to detect connections piling up:
+ANSIBLE_EC2_INI=./ec2.ini ansible '~tag_Name_app(10|20|11|21)_prod' -s -c ssh -i ./ec2.py -m shell -a "lsof -i |grep TCP | wc -l"
