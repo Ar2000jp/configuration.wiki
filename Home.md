@@ -32,6 +32,12 @@ platform.
 ***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. 
 
 * Launch an Ubuntu 12.04 server and login to it as a user that has full sudo privileges
+
+* Make sure you have pip and git installed:
+```
+sudo apt-get install python-pip git-core
+```
+
 * On the new server, install ansible:
 ```
 sudo pip install ansible
