@@ -70,16 +70,9 @@ You may want to override the default ports for Studio and lms-preview if you are
 Example where preview.example.com, example.com and studio.example.com all point to the same server.
 
 ```
+cd /var/tmp/configuration/playbooks
+
 ansible-playbook -c local --limit "localhost:127.0.0.1" /var/tmp/configuration/playbooks/edx_sandbox.yml \
 -i "localhost," -e 'cms_nginx_port=80  lms_preview_nginx_port=80  c_lms_base=example.com \
 c_preview_lms_base=preview.example.com'
-
 ```
-
-
-
-
-
-
-
-
