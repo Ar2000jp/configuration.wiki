@@ -35,7 +35,7 @@ platform.
 
 * Make sure you have pip and git installed:
 ```
-sudo apt-get install python-pip git-core
+sudo apt-get install -y python-pip git-core
 ```
 
 * On the new server, install ansible:
