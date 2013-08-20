@@ -40,7 +40,7 @@ sudo apt-get install -y python-pip git-core
 
 * On the new server, install ansible:
 ```
-sudo pip install ansible
+sudo pip install ansible markupsafe
 ```
 * Using ansible, clone the configuration repo to a temporary directory
 ```
