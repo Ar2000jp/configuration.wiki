@@ -45,12 +45,16 @@ git clone https://github.com/edx/configuration
 cd configuration/vagrant/shortstack
 vagrant up
 ```
-* Run "vagrant up" for the "fullstack" playbook
+* Run "vagrant up" for the "fullstack" playbook *(optional)*
 ```
 cd configuration/vagrant/fullstack
 vagrant up
 ```
 
+After installation connect your web browser to the following ports:
+
+LMS - 80
+Studio - 18010
 
 ### Installing edX on a single Ubuntu 12.04 (Precise) server
 
