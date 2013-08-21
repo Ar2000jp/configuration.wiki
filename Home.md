@@ -53,8 +53,8 @@ vagrant up
 
 After installation connect your web browser to the following ports:
 
-LMS - 80
-Studio - 18010
+* LMS - 80
+* Studio - 18010
 
 ### Installing edX on a single Ubuntu 12.04 (Precise) server
 
