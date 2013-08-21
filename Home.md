@@ -27,6 +27,31 @@ platform.
 * [Vagrant Installation Notes](https://github.com/edx/configuration/wiki/Vagrant-Installation-Notes)
 
 ## Installation 
+
+### Installing edX on a single Ubuntu 12.04 virtual machine with Vagrant
+
+*If you have any problem installing or starting the VM with Vagrant, first check that you have the required versions of '''VirtualBox (4.2.12)''' and '''Vagrant (1.2.2 or later)'''.*
+
+* On the workstation that has vagrant installed, install ansible:
+```
+sudo pip install ansible markupsafe
+```
+* Clone the configuration repo
+```
+git clone https://github.com/edx/configuration
+```
+* Run "vagrant up" for the "shortstack" playbook
+```
+cd configuration/vagrant/shortstack
+vagrant up
+```
+* Run "vagrant up" for the "fullstack" playbook
+```
+cd configuration/vagrant/fullstack
+vagrant up
+```
+
+
 ### Installing edX on a single Ubuntu 12.04 (Precise) server
 
 ***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. 
