@@ -67,6 +67,11 @@ After installation connect your web browser to the following ports:
 sudo apt-get install -y python-pip git-core
 ```
 
+* Make sure you have build-essential and python-dev installed:
+```
+sudo apt-get install -y build-essential python-dev
+```
+
 * On the new server, install ansible:
 ```
 sudo pip install ansible markupsafe
