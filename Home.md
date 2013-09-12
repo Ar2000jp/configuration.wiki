@@ -69,7 +69,7 @@ sudo pip install ansible markupsafe
 ```
 * Clone the configuration repo
 ```
-git clone https://github.com/edx/configuration
+git clone -b release https://github.com/edx/configuration
 ```
 * Run "vagrant up" for the "shortstack" playbook
 ```
