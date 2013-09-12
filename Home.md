@@ -30,11 +30,11 @@ platform.
 
 There are two types of configurations that are commonly used for edX deployemnts, the *fullstack* and the *shortstack*
 
-The *shortstack* configuration has the following components:
+The ***shortstack*** configuration has the following components:
 * LMS (student facing website)
 * Studio (course authoring)
 
-The *fullstack* configuration has the following components:
+The ***fullstack*** configuration has the following components:
 * LMS (student facing website)
 * Studio (course authoring)
 * Xqueue / Xserver (run student code submissions)
