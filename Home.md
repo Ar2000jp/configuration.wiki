@@ -28,9 +28,23 @@ platform.
 
 ## Installation 
 
+### Installing edX using a prebuilt vagrant image
+
+* Install VirtualBox >= 4.2.12 and Vagrant >= 1.3.1
+* Run vagrant init
+** To install minimal edX stack run `vagrant init edx https://s3.amazonaws.com/edx-static/vagrant-images/20130912-shortstack.box`
+** To run the full edX stack run `vagrant init edx https://s3.amazonaws.com/edx-static/vagrant-images/20130912-fullstack.box`
+* In the Vagrantfile that's created uncomment the line `config.vm.network :private_network, ip: "192.168.33.10"`
+* Run `vagrant up` to launch the server
+
+After installation connect your web browser to the following ports:
+* LMS - 80
+* Studio - 18010
+
+
 ### Installing edX on a single Ubuntu 12.04 virtual machine with Vagrant
 
-*If you have any problem installing or starting the VM with Vagrant, first check that you have the required versions of '''VirtualBox (4.2.12)''' and '''Vagrant (1.2.2 or later)'''.*
+*If you have any problem installing or starting the VM with Vagrant, first check that you have the required versions of '''VirtualBox (4.2.12)''' and '''Vagrant (1.3.1 or later)'''.*
 
 * On the workstation that has vagrant installed, install ansible:
 ```
