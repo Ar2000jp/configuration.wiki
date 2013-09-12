@@ -32,8 +32,12 @@ platform.
 
 * Install VirtualBox >= 4.2.12 and Vagrant >= 1.3.1
 * Run vagrant init
-** To install minimal edX stack run `vagrant init edx https://s3.amazonaws.com/edx-static/vagrant-images/20130912-shortstack.box`
-** To run the full edX stack run `vagrant init edx https://s3.amazonaws.com/edx-static/vagrant-images/20130912-fullstack.box`
+```
+# for the minimal edX stack run:
+vagrant init edx https://s3.amazonaws.com/edx-static/vagrant-images/20130912-shortstack.box
+# for the full edX stack run:
+vagrant init edx https://s3.amazonaws.com/edx-static/vagrant-images/20130912-fullstack.box
+```
 * In the Vagrantfile that's created uncomment the line `config.vm.network :private_network, ip: "192.168.33.10"`
 * Run `vagrant up` to launch the server
 
