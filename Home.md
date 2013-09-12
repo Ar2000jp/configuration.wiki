@@ -28,7 +28,7 @@ platform.
 
 ## Installation 
 
-### Installing edX using a prebuilt vagrant image
+### Installing edX using a prebuilt Vagrant image
 
 * Install VirtualBox >= 4.2.12 and Vagrant >= 1.3.1
 * Run vagrant init
