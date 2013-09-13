@@ -46,9 +46,9 @@ The ***fullstack*** configuration has the following components:
 * Install VirtualBox >= 4.2.12 and Vagrant >= 1.3.1
 * Run vagrant init
 ```
-# for the minimal edX stack run:
+# for the minimal edX stack (md5sum f6fe504b2fbc843dd0f45ccab1828495)
 vagrant init edx https://s3.amazonaws.com/edx-static/vagrant-images/20130912-shortstack.box
-# for the full edX stack run:
+# for the full edX stack (md5sum 4cf7dacd08b9578cfbf8c694c5eefd32) 
 vagrant init edx https://s3.amazonaws.com/edx-static/vagrant-images/20130912-fullstack.box
 ```
 * In the Vagrantfile that's created uncomment the line `config.vm.network :private_network, ip: "192.168.33.10"`
