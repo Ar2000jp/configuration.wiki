@@ -8,6 +8,17 @@ No, not necessarily. The installation procedure of edx is done by the edx/config
 
 You can specify the versions in the roles. For the edx-plaform it is the variable 'edx_platform_commit', which is by default set to 'release'. The variable can be anything which git recognizes in a checkout (e.g. hotfix-2013-09-06, HEAD, master, <somecrazySHA>, etc.)
 
+However, if you use the branch called 'release' for edx-platform *and* configuration, you should be fine.
+
+# Email doesnt work
+
+After the playbook runs through on your ubuntu 12.04 machine, you should dpkg reconfigure postfix to accomodate your IT infrastructure
+
+If you're running in a virtualbox just to kick the tires, you could do the following
+ * show your mail queue of unsent mail with `mailq`
+ * as root or sudo, get the content of the mail with `postcat -q <queue name>`
+
+
 # Where are the log files ?
 * nginx: /mnt/logs/nginx
 * elasticsearch:
