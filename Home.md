@@ -105,7 +105,7 @@ sudo apt-get install -y build-essential python-dev
 
 * On the new server, install ansible:
 ```
-sudo pip install ansible markupsafe
+sudo pip install ansible==1.2.3 markupsafe
 ```
 * Using ansible, clone the configuration repo to a temporary directory
 ```
