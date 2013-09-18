@@ -110,7 +110,7 @@ sudo pip install ansible markupsafe
 * Using ansible, clone the configuration repo to a temporary directory
 ```
 sudo ansible all -c local -i "localhost," --limit "localhost:127.0.0.1"  \
--m git -a "repo=https://github.com/edx/configuration dest=/var/tmp/configuration"
+-m git -a "repo=https://github.com/edx/configuration dest=/var/tmp/configuration version=release"
 ```
 * Run the edx_sandbox.yml playbook in the configuration/playbooks directory
 ```
