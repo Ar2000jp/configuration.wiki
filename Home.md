@@ -28,6 +28,9 @@ platform.
 
 ## Installation 
 
+Remember: Also check out our FAQ
+
+
 There are two types of configurations that are commonly used for edX deployemnts, the *fullstack* and the *shortstack*
 
 The ***shortstack*** configuration has the following components:
