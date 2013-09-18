@@ -26,10 +26,13 @@ platform.
 * [AWS Installation Notes](https://github.com/edx/configuration/wiki/AWS-Installation)
 * [Vagrant Installation Notes](https://github.com/edx/configuration/wiki/Vagrant-Installation-Notes)
 
+## Where to get more info
+
+* The Mailing list 'edx-code' on googlegroups.
+* The IRC is '#edx-code' on freenode.
+* The FAQ is in this wiki.
+
 ## Installation 
-
-Remember: Also check out our FAQ
-
 
 There are two types of configurations that are commonly used for edX deployemnts, the *fullstack* and the *shortstack*
 
