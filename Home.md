@@ -109,15 +109,24 @@ sudo apt-get install -y python-pip git-core
 sudo apt-get install -y build-essential python-dev
 ```
 
-* On the new server, install ansible:
+* On the new server, clone the configuration repo:
 ```
-sudo pip install ansible==1.2.3 markupsafe
+
+cd /var/tmp
+
+git clone -b release https://github.com/edx/configuration
+
 ```
-* Using ansible, clone the configuration repo to a temporary directory
+
+* Install the ansible requirements
 ```
-sudo ansible all -c local -i "localhost," --limit "localhost:127.0.0.1"  \
--m git -a "repo=https://github.com/edx/configuration dest=/var/tmp/configuration version=release"
+
+cd /var/tmp/configuration
+
+sudo pip install -r ansible-requirements.txt
+
 ```
+
 * Run the edx_sandbox.yml playbook in the configuration/playbooks directory
 ```
 
