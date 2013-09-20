@@ -30,7 +30,7 @@ platform.
 
 * The Mailing list 'edx-code' on googlegroups.
 * The IRC is '#edx-code' on freenode.
-* The FAQ is in this wiki.
+* The [FAQ](https://github.com/edx/configuration/wiki/FAQ) is in this wiki.
 
 ## Installation 
 
