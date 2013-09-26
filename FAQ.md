@@ -27,6 +27,7 @@ If you're running in a virtualbox just to kick the tires, you could do the follo
 
 # When registering a new account, I get a server error
 You are probably using a playbook which got the "direct" entry removed in the 'MODULESTORE' for the cms.auth. Use a different playbook.
+Are you cloning the release version of the configuration repo?
 
 # My playbook breaks at point XXX
 
