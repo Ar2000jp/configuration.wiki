@@ -123,7 +123,7 @@ git clone -b release https://github.com/edx/configuration
 
 cd /var/tmp/configuration
 
-sudo pip install -r ansible-requirements.txt
+sudo pip install -r requirements.txt
 
 ```
 
