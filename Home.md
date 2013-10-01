@@ -104,9 +104,9 @@ After installation connect your web browser to the following ports:
 sudo apt-get install -y python-pip git-core
 ```
 
-* Make sure you have build-essential and python-dev installed:
+* Make sure you have build-essential, python-dev and some additional dev libraries installed:
 ```
-sudo apt-get install -y build-essential python-dev
+sudo apt-get install -y build-essential python-dev libxml2-dev libxslt-dev
 ```
 
 * On the new server, clone the configuration repo:
