@@ -91,6 +91,16 @@ Getting this working in important because we'll be using Ansible
 with the SSH transport and it will rely on this configuration
 being in place in order to configure your servers.
 
+You can automate building these rules for your VPC by using the
+`vpc-tools.py` script found in this repository at `configuration/util/vpc-tools\vpc-tools.py`
+
+Run the script with no arguments to get its usage information. An example command might look like:
+
+```
+python vpc-tools.py ssh-config stack-name testedx identity-file /path/to/private/key user ubuntu
+```
+
+Updating the stack name and the path to the identity file should produce ssh configurations which should be copied into you ~/.ssh/config file.
 
 ### Finding your hosts via boto
 
