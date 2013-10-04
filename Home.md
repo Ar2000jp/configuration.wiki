@@ -1,4 +1,4 @@
-# About 
+# Abou
 
 This repo holds the scripts used to set up and operate the edX
 platform.
