@@ -99,14 +99,9 @@ After installation connect your web browser to the following ports:
 
 * Launch an Ubuntu 12.04 server and login to it as a user that has full sudo privileges
 
-* Make sure you have pip and git installed:
+* Install the following packages on the server you are provisioning:
 ```
-sudo apt-get install -y python-pip git-core
-```
-
-* Make sure you have build-essential, python-dev and some additional dev libraries installed:
-```
-sudo apt-get install -y build-essential python-dev libxml2-dev libxslt-dev
+sudo apt-get install -y python-pip git-core build-essential python-dev libxml2-dev libxslt-dev
 ```
 
 * On the new server, clone the configuration repo:
