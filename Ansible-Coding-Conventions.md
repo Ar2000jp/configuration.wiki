@@ -4,16 +4,16 @@ Ansible Coding Conventions
 ## General
 
 * YAML files - All yaml files should use 2 space indents and end with `.yml`
-* Variables - Use jinja variable syntax over deprecated variable syntax
+* Variables - Use jinja variable syntax over deprecated variable syntax.  '{{ var }}' not `$var`
 * Keep roles self contained - Roles should avoid including tasks from other roles when possible
 * Plays should do nothing more than include a list of roles except where pre_tasks and post_tasks are required (to manage a load balancer for example)
 * Plays/Playbooks that apply to the general community should be copied to configuration/playbooks
 * Plays/Playbooks that apply only to a specific organization (edx-east, edx-west) should be copied to a sub-directory under configuration/playbooks
-* Variable overrides - Some variables are only used as command-line overrides using the "-e" option, for these the convention is to prefix them with `c_`
-* Tests - For automated integration tests every role should contain a test.yml file that is included and run when a `run_tests` var is set to validate the role installation on a single instance.
-* Deploys - Every role should have a deploy.yml with a list of tasks that start with service stop and end with a service start that is run to deploy an application update. 
+* Tests - For automated integration tests use an included play named `test.yml` is included and run when a `run_tests` var is set to validate the role installation on a single instance.
+* Deploys - For application updates include a `deploy.yml` with a list of tasks that start with service stop and end with a service start that is run to deploy an application update.  Every task in `deploy.yml` should be tagged with `deploy`
+* Nothing outside of tasks in `deploy.yml` should affect the application state
+* All tasks in `deploy.yml` should be able to run as a user with limited sudo rule and not require root access.
 * Handlers - Every role should have one or more handlers for restarting the service(s), for tasks that run in main.yml that require service restarts they/it will be notified.
-* Tags - Every task in `deploy.yml` should be tagged with `deploy`
 
 ## Conditionals and return status
 
@@ -27,44 +27,20 @@ Ansible Coding Conventions
     when: my_result|failed
 ```
 
-# Module arguments
 
-### Option 1 - On a single line ###
+## Formatting 
 
-This is the preferred method, there is no need for quotes around the string after `debug:`
-
-* **YES**  `- debug: msg={{ test }}`
-* **OK but not necessary** `- debug: "msg={{ test }}"`
-
-### Option 2 - Use YAML line continuations to break long lines ###
+Break long lines using yaml line continuation
 
 ```
   - debug: >
       msg={{ test }}
 ```
 
-### Option 3 - Hash syntax ###
-
-Use a nested hash to pass [complex arguments](http://www.ansibleworks.com/docs/playbooks2.html/#dictionary-nested-complex-arguments)  Quotes are required for variables.
-
-**YES**
-
 ```
   - debug:
       msg: "{{ test }}"
 ```
-
-**INVALID**
-
-```
-  - debug:
-      msg: {{ test }}
-```
-
-
-
-
-
 
 
 ## Roles
@@ -72,13 +48,29 @@ Use a nested hash to pass [complex arguments](http://www.ansibleworks.com/docs/p
 ### Role Variables
 
 * group_vars/all - Contains variable definitions that apply to all roles.
-* "common" role - Contains variables and tasks that apply to all roles.
+* "common" role - Contains variables and tasks that apply to all roles that are edX specific.
 * Roles variables - Variables specific to a role should be defined in <role>/vars/main.yml. All variables should be prefixed with the role name.
 * Role defaults - Default variables should configure a role to install edx in such away that all services can run on a single server
+* Variables that are environment specific and that need to be overridden should be in all caps.
+* Every role should have a standard set of role directories, example:
+```
+edxapp_data_dir: "{{ COMMON_DATA_DIR }}/edxapp"
+edxapp_app_dir: "{{ COMMON_APP_DIR }}/edxapp"
+edxapp_log_dir: "{{ COMMON_LOG_DIR }}/edxapp"
+edxapp_venvs_dir: "{{ edxapp_app_dir }}/venvs"
+edxapp_venv_dir: "{{ edxapp_venvs_dir }}/edxapp"
+edxapp_venv_bin: "{{ edxapp_venv_dir }}/bin"
+edxapp_rbenv_dir: "{{ edxapp_app_dir }}"
+edxapp_rbenv_root: "{{ edxapp_rbenv_dir }}/.rbenv"
+edxapp_rbenv_shims: "{{ edxapp_rbenv_root }}/shims"
+edxapp_rbenv_bin: "{{ edxapp_rbenv_root }}/bin"
+edxapp_gem_root: "{{ edxapp_rbenv_dir }}/.gem"
+edxapp_gem_bin: "{{ edxapp_gem_root }}/bin"
+```
 
 ### Role naming conventions 
 
-* Role names - Terse, one word, no underscores and start with a lowercase letter.
+* Role names - Terse, one word if possible,  user underscores if necessary.
 * Role task names - Terse, descriptive, spaces are OK and should be prefixed with the role name.
 * Role handlers - Terse, descriptive, spaces are OK and should be prefixed with the role name
 
@@ -92,11 +84,6 @@ As a general policy we want to protect the following data:
 * Hostnames
 * Passwords, API keys
 
-The following yml files and examples serve as templates that should be overridden with your own
-environment specific configuration:
-
-* vars in `secure_example/vars` 
-* files in `secure_example/files` 
 
 Directory structure for the secure repository:
 
@@ -109,26 +96,17 @@ ansible
 
 ```
 
-The same directory structure, required yml files and files are 
-in the secure_example dir:
-
-```
-secure_example/
-├── files
-├── keys
-└── vars
-```
 
 The default `secure_dir` is set in `group_vars/all` and can be overridden by
 adding another file in group_vars that corresponds to a deploy group name.
 
+For templates or files that are secure use `first_available_file`, example:
 
-The directory structure should follow Ansible best practices.
+```
+- name: xserver | install read-only ssh key for the content repo that is required for grading
+  copy: src={{ item }} dest=/etc/git-identity force=yes owner=ubuntu group=adm mode=60
+  first_available_file:
+    - "{{ secure_dir }}/files/git-identity"
+    - "git-identity-example"
+```
 
-http://ansible.cc/docs/bestpractices.html
-
-* At the top level there are yml files for every group where a group name is an
-  identifier that corresponds to a set of roles plus an environment.  
-* The standard environments are _stage_ and _production_.
-* Additional environments can be named as well, below an example is given
-  called _custom_.
