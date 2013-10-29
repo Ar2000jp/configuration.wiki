@@ -53,7 +53,7 @@ Break long lines using yaml line continuation
 * Roles variables - Variables specific to a role should be defined in <role>/vars/main.yml. All variables should be prefixed with the role name.
 * Role defaults - Default variables should configure a role to install edx in such away that all services can run on a single server
 * Variables that are environment specific and that need to be overridden should be in all caps.
-* Every role should have a standard set of role directories, example:
+* Every role should have a standard set of role directories, example that includes a python and ruby virtualenv:
 ```
 edxapp_data_dir: "{{ COMMON_DATA_DIR }}/edxapp"
 edxapp_app_dir: "{{ COMMON_APP_DIR }}/edxapp"
