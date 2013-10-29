@@ -5,6 +5,7 @@ Ansible Coding Conventions
 
 * YAML files - All yaml files should use 2 space indents and end with `.yml`
 * Variables - Use jinja variable syntax over deprecated variable syntax.  '{{ var }}' not `$var`
+* Use spaces around jinja variable names. `{{ var }}` not `{{var}}`
 * Keep roles self contained - Roles should avoid including tasks from other roles when possible
 * Plays should do nothing more than include a list of roles except where pre_tasks and post_tasks are required (to manage a load balancer for example)
 * Plays/Playbooks that apply to the general community should be copied to configuration/playbooks
