@@ -69,13 +69,13 @@ After installation connect your web browser to the following ports:
 
 *If you have any problem installing or starting the VM with Vagrant, first check that you have the required versions of '''VirtualBox (4.2.12)''' and '''Vagrant (1.3.1 or later)'''.*
 
-* On the workstation that has vagrant installed, install ansible:
-```
-sudo pip install ansible markupsafe
-```
 * Clone the configuration repo
 ```
 git clone -b release https://github.com/edx/configuration
+```
+* Install the ansible requirements
+```
+sudo pip install -r configuration/requirements.txt
 ```
 * Run "vagrant up" for the "shortstack" playbook
 ```
