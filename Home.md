@@ -87,6 +87,12 @@ vagrant up
 cd configuration/vagrant/fullstack
 vagrant up
 ```
+* Run "vagrant up" for the "devstack" playbook *(optional)*
+```
+cd configuration/vagrant/devstack
+vagrant up
+```
+See https://github.com/edx/configuration/blob/master/vagrant/devstack/README.rst for usage instructions.
 
 After installation connect your web browser to the following ports:
 
