@@ -20,10 +20,9 @@ platform.
     * Load Balancers (ELB)
     * Memcache (ElastiCache)
 
-* [Coding conventions](https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions)
 * [Stanford notes](https://github.com/edx/configuration/wiki/Stanford-Notes)
 * [AWS Installation Notes](https://github.com/edx/configuration/wiki/AWS-Installation)
-* [Vagrant Installation Notes](https://github.com/edx/configuration/wiki/Vagrant-Installation-Notes)
+* [Coding conventions](https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions)
 
 ## Where to get more info
 
