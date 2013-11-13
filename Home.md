@@ -31,11 +31,11 @@ platform.
 * The IRC is '#edx-code' on freenode.
 * The [FAQ](https://github.com/edx/configuration/wiki/FAQ) is in this wiki.
 
-## Installation 
+# Installation 
 
 There are two types of configurations that are commonly used for edX deployments, the *fullstack* and the *devstack*
 
-### Installing edX using a pre-built Vagrant fullstack image
+## Installing edX using a pre-built Vagrant fullstack image
 
 The ***fullstack*** configuration has the following components:
 * LMS (student facing website)
@@ -47,7 +47,7 @@ The ***fullstack*** configuration has the following components:
 * Discern -  machine-learning-based automated textual classification as an API service
 * Ease - a library that allows for machine learning based classification of textual content
 
-### Install instructions
+## Install instructions
 
 * Install VirtualBox >= 4.2.12 and Vagrant >= 1.3.1
 * Run the following commands:
@@ -64,7 +64,7 @@ The first time you create the instance, Vagrant will download the base box, whic
 After downloading the base box, Vagrant will automatically provision your new virtual server using the Ansible scripts from this repo.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
-### Installing edX using a pre-built Vagrant devstack image
+## Installing edX using a pre-built Vagrant devstack image
 
 The ***devstack*** configuration has the following components:
 * LMS (student facing website)
@@ -72,7 +72,7 @@ The ***devstack*** configuration has the following components:
 * Forums / elasticsearch / ruby (discussion forums)
 * Demo course 
 
-#### Install instructions
+### Install instructions
 
 * Install VirtualBox >= 4.2.12 and Vagrant >= 1.3.4
 * Install the ``vagrant-hostsupdater`` plugin:
@@ -96,7 +96,7 @@ If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 For instructions on how to use the devstack see https://github.com/edx/configuration/wiki/Using-the-edX-devstack
 
 
-### Installing edX on a single Ubuntu 12.04 virtual machine with Vagrant
+## Installing edX on a single Ubuntu 12.04 virtual machine with Vagrant
 
 *If you have any problem installing or starting the VM with Vagrant, first check that you have the required versions of '''VirtualBox (4.2.12)''' and '''Vagrant (1.3.1 or later)'''.*
 
@@ -130,7 +130,7 @@ After installation connect your web browser to the following ports:
 * LMS - 80
 * Studio - 18010
 
-### Installing edX on a single Ubuntu 12.04 (Precise) server
+## Installing edX on a single Ubuntu 12.04 (Precise) server
 
 ***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. 
 
