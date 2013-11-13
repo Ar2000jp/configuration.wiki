@@ -8,7 +8,7 @@ The ***fullstack*** configuration has the following components:
 * Discern -  machine-learning-based automated textual classification as an API service
 * Ease - a library that allows for machine learning based classification of textual content
 
-# Installing edX using a pre-built Vagrant fullstack image
+# Installation instructions
 
 * Install VirtualBox >= 4.2.12 and Vagrant >= 1.3.1
 * Run the following commands:
