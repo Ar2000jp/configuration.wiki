@@ -24,7 +24,7 @@ Please see our Ansible [coding conventions](https://github.com/edx/configuration
 
 # Installation 
 
-* (edX devstack)[https://github.com/edx/configuration/wiki/edX-devstack] (for development, not production)
+* [edX devstack](https://github.com/edx/configuration/wiki/edX-devstack) (for development, not production)
 
 
 There are two types of configurations that are commonly used for edX deployments, the *fullstack* and the *devstack*
