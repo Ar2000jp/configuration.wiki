@@ -94,6 +94,8 @@ The first time you create the instance, Vagrant will download the base box, whic
 After downloading the base box, Vagrant will automatically provision your new virtual server using the Ansible scripts from this repo.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
+For instructions on how to use the devstack see https://github.com/edx/configuration/wiki/Using-the-edX-devstack
+
 
 After installation connect your web browser to the following ports:
 * LMS - 80
