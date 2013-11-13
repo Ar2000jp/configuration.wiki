@@ -1,0 +1,58 @@
+## Installing edX on a single Ubuntu 12.04 (Precise) server
+
+***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. 
+
+* Launch an Ubuntu 12.04 server and login to it as a user that has full sudo privileges
+
+* Install the following packages on the server you are provisioning:
+```
+sudo apt-get install -y python-pip git-core build-essential python-dev libxml2-dev libxslt-dev
+```
+
+* On the new server, clone the configuration repo:
+```
+
+cd /var/tmp
+
+git clone -b release https://github.com/edx/configuration
+
+```
+
+* Install the ansible requirements
+```
+
+cd /var/tmp/configuration
+
+sudo pip install -r requirements.txt
+
+```
+
+* Run the edx_sandbox.yml playbook in the configuration/playbooks directory
+```
+
+cd /var/tmp/configuration/playbooks
+
+sudo ansible-playbook -c local --limit "localhost:127.0.0.1" \
+./edx_sandbox.yml -i "localhost,"
+
+```
+
+After installation connect your web browser to the following ports:
+
+* LMS - 80
+* Studio - 18010
+
+
+#### Overriding default web ports
+
+You may want to override the default ports for Studio and lms-preview if you are setting up subdomains to connect to your sandbox.  By default nginx will forward studio.* to the studio gunicorn process.
+
+Example where preview.example.com, example.com and studio.example.com all point to the same server.
+
+```
+cd /var/tmp/configuration/playbooks
+
+ansible-playbook -c local --limit "localhost:127.0.0.1" /var/tmp/configuration/playbooks/edx_sandbox.yml \
+-i "localhost," -e 'cms_nginx_port=80  lms_preview_nginx_port=80  c_lms_base=example.com \
+c_preview_lms_base=preview.example.com'
+```
