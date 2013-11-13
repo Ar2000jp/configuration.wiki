@@ -36,6 +36,8 @@ platform.
 
 There are two types of configurations that are commonly used for edX deployments, the *fullstack* and the *devstack*
 
+### Installing edX using a pre-built Vagrant fullstack image
+
 The ***fullstack*** configuration has the following components:
 * LMS (student facing website)
 * Studio (course authoring)
@@ -46,9 +48,7 @@ The ***fullstack*** configuration has the following components:
 * Discern -  machine-learning-based automated textual classification as an API service
 * Ease - a library that allows for machine learning based classification of textual content
 
-
-
-### Installing edX using a pre-built Vagrant fullstack image
+### Install instructions
 
 * Install VirtualBox >= 4.2.12 and Vagrant >= 1.3.1
 * Run the following commands:
@@ -73,7 +73,7 @@ The ***devstack*** configuration has the following components:
 * Forums / elasticsearch / ruby (discussion forums)
 * Demo course 
 
-### Installing edX using a pre-built Vagrant devstack image
+#### Install instructions
 
 * Install VirtualBox >= 4.2.12 and Vagrant >= 1.3.4
 * Install the ``vagrant-hostsupdater`` plugin:
