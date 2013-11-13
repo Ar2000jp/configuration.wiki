@@ -54,7 +54,7 @@ ruby app.rb
 * Run the Python unit tests - `rake test:python`
 * Run the JavaScript unit tests - `rake test:js`
 * Run the LMS and Studio acceptance tests - `rake test:acceptance`
-See https://github.com/edx/edx-platform/blob/master/docs/internal/testing.md for detailed information about writing and running tests.
+See [the docs on testing edx-platform](https://github.com/edx/edx-platform/blob/master/docs/internal/testing.md) for detailed information about writing and running tests.
 
 # Updating Application Versions
 
