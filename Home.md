@@ -14,7 +14,7 @@ platform.
     * Load Balancers (ELB)
     * Memcache (ElastiCache)
 
-Please see our Ansible [Coding conventions](https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions) before contributing to this repo.
+Please see our Ansible [coding conventions](https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions) before contributing to this repo.
 
 ## Where to get more info
 
