@@ -8,7 +8,7 @@ The *devstack* instance is designed to run code and tests, but you can do most d
 * Git repositories are shared with the host system, so you can use your preferred text editor/IDE.
 * You can load pages served by the running Vagrant instance.
 
-The ***devstack*** configuration has the following components:
+The *devstack* configuration has the following components:
 * LMS (student facing website)
 * Studio (course authoring)
 * Forums / elasticsearch / ruby (discussion forums)
