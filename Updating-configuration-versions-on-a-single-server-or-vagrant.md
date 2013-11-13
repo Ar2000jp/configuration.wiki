@@ -5,7 +5,7 @@ Using special deploy plays you can update the application version of your runnin
 ## Setup
 
 * Clone the configuration repo and install ansible (Skip this step if you have done this already)
-```
+```bash
 git clone -b release https://github.com/edx/configuration
 cd configuration
 sudo pip install -r requirements.txt
@@ -13,7 +13,7 @@ sudo pip install -r requirements.txt
 
 
 * Confirm that you can ssh using key authentication, use the vagrant user for vagrant provisioned VMsVMs
-```
+```bash
 ssh-add ~/.vagrant.d/insecure_private_key 
 ssh vagrant@192.168.33.10
 ```
@@ -25,16 +25,18 @@ ssh vagrant@192.168.33.10
 
 *These instructions assume that the username is vagrant and the IP address is 192.168.33.10, for other servers substitute these with the IP of the box you are deploying and a user with passwordless login and full sudo access*
 
-```
+```bash
 cd playbooks/edx-east
-ansible-playbook deploy_edxapp.yml  -i "192.168.33.10,"  --user vagrant --tags deploy -e 'edx_platform_commit=master'
+ansible-playbook deploy_edxapp.yml  -i "192.168.33.10,"  --user vagrant --tags deploy \
+-e 'edx_platform_commit=master'
 ```
 
 ## Update forums
 
-```
+```bash
 cd playbooks/edx-east
-ansible-playbook deploy_edxapp.yml  -i "192.168.33.10,"  --user vagrant --tags deploy -e 'forum_version=master'
+ansible-playbook deploy_edxapp.yml  -i "192.168.33.10,"  --user vagrant --tags deploy \
+-e 'forum_version=master'
 ```
 
 
