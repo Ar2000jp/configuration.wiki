@@ -1,10 +1,19 @@
 # LMS Workflow
 
-* Within the Vagrant instance, switch to the edxapp account - `sudo su edxapp`
-* Compile Sass and CoffeeScript - `rake assets[lms,devstack]`
-* Update Python requirements - `pip install -r requirements/edx/base.txt`
-* Update the Ruby requirements - `bundle install`
-* Start the LMS using runserver - `./manage.py lms runserver --settings=devstack 0.0.0.0:8000`
+```
+sudo su edxapp
+rake assets[lms,devstack]
+pip install -r requirements/edx/base.txt
+bundle install
+./manage.py lms runserver --settings=devstack 0.0.0.0:8000
+
+```
+
+* Within the Vagrant instance, switch to the edxapp account
+* Compile Sass and CoffeeScript 
+* Update Python requirements 
+* Update the Ruby requirements
+* Start the LMS using runserver
 * Open a browser on your host machine and navigate to ``localhost:8000`` to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
 
 
