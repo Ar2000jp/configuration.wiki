@@ -13,7 +13,8 @@ platform.
     * Primary Student Database in MySQL (RDS)
     * Load Balancers (ELB)
     * Memcache (ElastiCache)
-* [Coding conventions](https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions)
+
+Please see our Ansible [Coding conventions](https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions) before contributing to this repo.
 
 ## Where to get more info
 
