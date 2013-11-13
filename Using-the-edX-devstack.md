@@ -1,114 +1,46 @@
 # LMS Workflow
 
-* Within the Vagrant instance, switch to the ``edxapp`` account:
-```
-sudo su edxapp
-```
-* Compile Sass and CoffeeScript:
-```
-rake assets[lms,devstack]
-```
-
-* Update Python requirements:
-```
-pip install -r requirements/edx/base.txt
-```
-
-* Update the Ruby requirements:
-```
-bundle install
-```
-* Start the LMS using runserver
-```
-./manage.py lms runserver --settings=devstack 0.0.0.0:8000
-```
+* Within the Vagrant instance, switch to the edxapp account - `sudo su edxapp`
+* Compile Sass and CoffeeScript - `rake assets[lms,devstack]`
+* Update Python requirements - `pip install -r requirements/edx/base.txt`
+* Update the Ruby requirements - `bundle install`
+* Start the LMS using runserver - `./manage.py lms runserver --settings=devstack 0.0.0.0:8000`
 * Open a browser on your host machine and navigate to ``localhost:8000`` to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
 
 
 Studio Workflow
 ---------------
 
-* Within the Vagrant instance, switch to the ``edxapp`` account:
-```
-sudo su edxapp
-```
-
-* Compile Sass and CoffeeScript:
-```
-rake assets[cms,devstack]
-```
-* Update Python requirements:
-```
-pip install -r requirements/edx/base.txt
-```
-* Update the Ruby requirements:
-```
-bundle install
-```
-
-* Start Studio using runserver
-```
-./manage.py cms runserver --settings=devstack 0.0.0.0:8001
-```
-
+* Within the Vagrant instance, switch to the edxapp account - `sudo su edxapp`
+* Compile Sass and CoffeeScript - `rake assets[cms,devstack]`
+* Update Python requirements - `pip install -r requirements/edx/base.txt`
+* Update the Ruby requirements - `bundle install`
+* Start Studio using runserver - `./manage.py cms runserver --settings=devstack 0.0.0.0:8001`
 * Open a browser on your host machine and navigate to ``localhost:8001`` to load Studio.  (Vagrant will forward port 8001 to the Studio server running in the VM.)
 
 
 Forum Workflow
 --------------
 
-* Within the Vagrant instance, switch to the ``forum`` account:
-```
-sudo su forum
-```
-
-* Update Ruby requirements:
-```
-bundle install
-```
-
-* Start the server:
-```
-ruby app.rb
-```
-
+* Within the Vagrant instance, switch to the forum account - `sudo su forum`
+* Update Ruby requirements - `bundle install`
+* Start the server - `ruby app.rb`
 * Access the API at ``localhost:4567`` (Vagrant will forward port 4567 to the Forum server running in the VM.)
 
 
 # Running LMS/Studio Tests
 
-* Within the Vagrant instance, switch to the ``edxapp`` account:
-```
-sudo su edxapp
-```
-
-* Run the Python unit tests:
-```
-rake test:python
-```
-
-* Run the JavaScript unit tests:
-```
-rake test:js
-```
-
-* Run the LMS and Studio acceptance tests:
-```
- rake test:acceptance
-```
-
-See `edx-platform testing documentation`__ for detailed information about writing and running tests.
-https://github.com/edx/edx-platform/blob/master/docs/internal/testing.md
-
+* Within the Vagrant instance, switch to the ``edxapp`` account - `sudo su edxapp`
+* Run the Python unit tests - `rake test:python`
+* Run the JavaScript unit tests - `rake test:js`
+* Run the LMS and Studio acceptance tests - `rake test:acceptance`
+See https://github.com/edx/edx-platform/blob/master/docs/internal/testing.md for detailed information about writing and running tests.
 
 # Updating Application Versions
 
 https://github.com/edx/configuration/wiki/Updating-configuration-versions-on-a-single-server-or-vagrant
 
-* From the ``configuration/vagrant/devstack`` directory, provision the Vagrant instance:
-```
-vagrant provision
-```
+* From the ``configuration/vagrant/devstack`` directory, provision the Vagrant instance - `vagrant provision`
 
 This process will perform a ``git clean`` of the ``edx-platform`` and ``cs_comments_service`` repositories, so make sure that any changes you had are checked in or stashed.
 
