@@ -20,7 +20,6 @@ platform.
     * Load Balancers (ELB)
     * Memcache (ElastiCache)
 
-
 * [Coding conventions](https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions)
 * [Stanford notes](https://github.com/edx/configuration/wiki/Stanford-Notes)
 * [AWS Installation Notes](https://github.com/edx/configuration/wiki/AWS-Installation)
@@ -58,7 +57,7 @@ git clone https://github.com/edx/configuration
 cd configuration
 sudo pip install requirements.txt # or use a python virtualenv
 cd vagrant/release/dosa/fullstack
-vagrant up
+vagrant up --no-provision
 ```
 
 The first time you create the instance, Vagrant will download the base box, which is about 2GB.
@@ -86,7 +85,7 @@ git clone https://github.com/edx/configuration
 cd configuration
 sudo pip install requirements.txt # or use a python virtualenv
 cd vagrant/release/dosa/devstack
-vagrant up
+vagrant up --no-provision
 ```
 
 
