@@ -1,4 +1,5 @@
-*devstack* is a Vagrant instance designed for local development.  The instance:
+
+The edX *devstack* is a Vagrant instance designed for local development.  The instance:
 
 * Uses the same system requirements as production.  This allows developers to discover and fix system configuration issues early in development.
 * Simplifies certain production settings to make development more convenient.  For example, it disables ``nginx`` and ``gunicorn`` in favor of ``runserver`` for Django development.
