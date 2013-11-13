@@ -24,6 +24,9 @@ Please see our Ansible [coding conventions](https://github.com/edx/configuration
 
 # Installation 
 
+* (edX devstack)[https://github.com/edx/configuration/wiki/edX-devstack] (for development, not production)
+
+
 There are two types of configurations that are commonly used for edX deployments, the *fullstack* and the *devstack*
 
 ## Installing edX using a pre-built Vagrant fullstack image
@@ -54,47 +57,6 @@ vagrant up --no-provision
 The first time you create the instance, Vagrant will download the base box, which is about 2GB.
 After downloading the base box, Vagrant will automatically provision your new virtual server using the Ansible scripts from this repo.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
-
-## Installing edX using a pre-built Vagrant devstack image
-
-*devstack* is a Vagrant instance designed for local development.  The instance:
-
-* Uses the same system requirements as production.  This allows developers to discover and fix system configuration issues early in development.
-* Simplifies certain production settings to make development more convenient.  For example, it disables ``nginx`` and ``gunicorn`` in favor of ``runserver`` for Django development.
-
-The *devstack* instance is designed to run code and tests, but you can do most development in the host environment:
-
-* Git repositories are shared with the host system, so you can use your preferred text editor/IDE.
-* You can load pages served by the running Vagrant instance.
-
-The ***devstack*** configuration has the following components:
-* LMS (student facing website)
-* Studio (course authoring)
-* Forums / elasticsearch / ruby (discussion forums)
-* Demo course 
-
-### Install instructions
-
-* Install VirtualBox >= 4.2.12 and Vagrant >= 1.3.4
-* Install the ``vagrant-hostsupdater`` plugin:
-```
-    vagrant plugin install vagrant-hostsupdater
-```
-* Run the following commands
-```
-git clone https://github.com/edx/configuration
-cd configuration
-sudo pip install requirements.txt # or use a python virtualenv
-cd vagrant/release/dosa/devstack
-vagrant up --no-provision
-```
-
-
-The first time you create the instance, Vagrant will download the base box, which is about 2GB.
-After downloading the base box, Vagrant will automatically provision your new virtual server using the Ansible scripts from this repo.
-If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
-
-For instructions on how to use the devstack see https://github.com/edx/configuration/wiki/Using-the-edX-devstack
 
 
 ## Installing edX on a single Ubuntu 12.04 virtual machine with Vagrant
