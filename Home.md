@@ -34,31 +34,66 @@ platform.
 
 ## Installation 
 
-There are two types of configurations that are commonly used for edX deployments, the *fullstack* and the *shortstack*
-
-The ***shortstack*** configuration has the following components:
-* LMS (student facing website)
-* Studio (course authoring)
+There are two types of configurations that are commonly used for edX deployments, the *fullstack* and the *devstack*
 
 The ***fullstack*** configuration has the following components:
 * LMS (student facing website)
 * Studio (course authoring)
-* Xqueue / Xserver (run student code submissions)
+* Xqueue (queuing server that uses RabbitMQ for custom graders)
 * Forums / elasticsearch / ruby (discussion forums)
+* Demo course 
+* ORA - take a submission, passes it through machine learning grading, peer grading, and staff grading as appropriate
+* Discern -  machine-learning-based automated textual classification as an API service
+* Ease - a library that allows for machine learning based classification of textual content
 
 
-### Installing edX using a pre-built Vagrant image
+
+### Installing edX using a pre-built Vagrant fullstack image
 
 * Install VirtualBox >= 4.2.12 and Vagrant >= 1.3.1
-* Run vagrant init
+* Run the following commands:
+
 ```
-# for the minimal edX stack (md5sum 78955fe902c56189573706e25ba534a1)
-vagrant init edx https://s3.amazonaws.com/edx-static/vagrant-images/20131023-croissant-shortstack.box
-# for the full edX stack (md5sum fd38a6ef97ef034e3add8e7ed4ab7364) 
-vagrant init edx https://s3.amazonaws.com/edx-static/vagrant-images/20131023-croissant-fullstack.box
+git clone https://github.com/edx/configuration
+cd configuration
+sudo pip install requirements.txt # or use a python virtualenv
+cd vagrant/release/dosa/fullstack
+vagrant up
 ```
-* In the Vagrantfile that's created uncomment the line `config.vm.network :private_network, ip: "192.168.33.10"`
-* Run `vagrant up` to launch the server
+
+The first time you create the instance, Vagrant will download the base box, which is about 2GB.
+After downloading the base box, Vagrant will automatically provision your new virtual server using the Ansible scripts from this repo.
+If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
+
+### Installing edX using a pre-built Vagrant devstack image
+
+The ***devstack*** configuration has the following components:
+* LMS (student facing website)
+* Studio (course authoring)
+* Forums / elasticsearch / ruby (discussion forums)
+* Demo course 
+
+### Installing edX using a pre-built Vagrant devstack image
+
+* Install VirtualBox >= 4.2.12 and Vagrant >= 1.3.4
+* Install the ``vagrant-hostsupdater`` plugin:
+```
+    vagrant plugin install vagrant-hostsupdater
+```
+* Run the following commands
+```
+git clone https://github.com/edx/configuration
+cd configuration
+sudo pip install requirements.txt # or use a python virtualenv
+cd vagrant/release/dosa/devstack
+vagrant up
+```
+
+
+The first time you create the instance, Vagrant will download the base box, which is about 2GB.
+After downloading the base box, Vagrant will automatically provision your new virtual server using the Ansible scripts from this repo.
+If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
+
 
 After installation connect your web browser to the following ports:
 * LMS - 80
