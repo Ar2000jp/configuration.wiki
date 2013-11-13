@@ -29,10 +29,6 @@ Please see our Ansible [coding conventions](https://github.com/edx/configuration
 running on a single server in a production like configuration
 * [edX Ubuntu 12.04 installation](https://github.com/edx/configuration/wiki/edX-Ubuntu-12.04-Installation) - this will install edX on an existing Ubuntu 12.04 server
 
-There are two types of configurations that are commonly used for edX deployments, the *fullstack* and the *devstack*
-
-
-
 
 # Other links
 * [Stanford notes](https://github.com/edx/configuration/wiki/Stanford-Notes)
