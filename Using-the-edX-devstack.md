@@ -58,19 +58,14 @@ See https://github.com/edx/edx-platform/blob/master/docs/internal/testing.md for
 
 # Updating Application Versions
 
-https://github.com/edx/configuration/wiki/Updating-configuration-versions-on-a-single-server-or-vagrant
 
-* From the ``configuration/vagrant/devstack`` directory, provision the Vagrant instance - `vagrant provision`
-
-This process will perform a ``git clean`` of the ``edx-platform`` and ``cs_comments_service`` repositories, so make sure that any changes you had are checked in or stashed.
+* In your nfs export directory you can checkout, change branches, etc andpython dev server will automatically restart
+* See instructions on [how to deploy updates](https://github.com/edx/configuration/wiki/Updating-configuration-versions-on-a-single-server-or-vagrant) if you would like to exercise the full pipeline
 
 
 # Recreating the Environment
-
-* To destroy and recreate the environment:
 ```
 vagrant destroy
 vagrant up
 ```
-
-This will perform a ``git clean`` of the ``edx-platform`` and ``cs_comments_service`` repositories.  You will also lose any work stored in the Vagrant instance as that instance will be destroyed and a new one created from scratch.
+* To destroy and recreate the environment:
