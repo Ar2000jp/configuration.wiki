@@ -97,11 +97,6 @@ If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 For instructions on how to use the devstack see https://github.com/edx/configuration/wiki/Using-the-edX-devstack
 
 
-After installation connect your web browser to the following ports:
-* LMS - 80
-* Studio - 18010
-
-
 ### Installing edX on a single Ubuntu 12.04 virtual machine with Vagrant
 
 *If you have any problem installing or starting the VM with Vagrant, first check that you have the required versions of '''VirtualBox (4.2.12)''' and '''Vagrant (1.3.1 or later)'''.*
