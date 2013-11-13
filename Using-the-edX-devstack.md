@@ -101,15 +101,9 @@ See `edx-platform testing documentation`__ for detailed information about writin
 https://github.com/edx/edx-platform/blob/master/docs/internal/testing.md
 
 
-# Updating the Environment
+# Updating Application Versions
 
-If system requirements change, you will need to update the Vagrant instance:
-
-* Checkout the release branch of the configuration repo:
-```
-git checkout release
-git pull
-```
+https://github.com/edx/configuration/wiki/Updating-configuration-versions-on-a-single-server-or-vagrant
 
 * From the ``configuration/vagrant/devstack`` directory, provision the Vagrant instance:
 ```
