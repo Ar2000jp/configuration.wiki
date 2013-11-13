@@ -5,12 +5,6 @@ platform.
 
 * **Ansible** -- takes raw compute resources and configures them so they
    can run edX services.  
-
-* **Fabric** -- release software to your cluster.  There is thought that
-  someday it might make sense to recode this in ansible, to reduce the
-  number of tools and overall complexity, but that's not underway as of
-  June 2013.
-
 * **CloudFormation** -- provision and set up the set of services you
   need to host the edX stack with Amazon Web Services.  A lot of the
   Amazon alphabet soup is brought to the party:
@@ -19,9 +13,6 @@ platform.
     * Primary Student Database in MySQL (RDS)
     * Load Balancers (ELB)
     * Memcache (ElastiCache)
-
-* [Stanford notes](https://github.com/edx/configuration/wiki/Stanford-Notes)
-* [AWS Installation Notes](https://github.com/edx/configuration/wiki/AWS-Installation)
 * [Coding conventions](https://github.com/edx/configuration/wiki/Ansible-Coding-Conventions)
 
 ## Where to get more info
@@ -187,3 +178,7 @@ ansible-playbook -c local --limit "localhost:127.0.0.1" /var/tmp/configuration/p
 -i "localhost," -e 'cms_nginx_port=80  lms_preview_nginx_port=80  c_lms_base=example.com \
 c_preview_lms_base=preview.example.com'
 ```
+
+# Other links
+* [Stanford notes](https://github.com/edx/configuration/wiki/Stanford-Notes)
+* [AWS Installation Notes](https://github.com/edx/configuration/wiki/AWS-Installation)
