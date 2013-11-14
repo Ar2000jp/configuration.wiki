@@ -39,7 +39,7 @@ sudo ansible-playbook -c local --limit "localhost:127.0.0.1" \
 
 After installation connect your web browser to the following ports:
 
-* LMS - 80
+* LMS - 18000
 * Studio - 18010
 
 
