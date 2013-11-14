@@ -25,7 +25,7 @@ The *devstack* configuration has the following components:
 ```
 git clone https://github.com/edx/configuration
 cd configuration
-sudo pip install requirements.txt # or use a python virtualenv
+sudo pip install -r requirements.txt # or use a python virtualenv
 cd vagrant/release/dosa/devstack
 vagrant up --no-provision
 ```
