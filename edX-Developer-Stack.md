@@ -32,7 +32,7 @@ git clone https://github.com/edx/configuration
 cd configuration
 sudo pip install -r requirements.txt # or use a python virtualenv
 cd vagrant/release/dosa/devstack
-vagrant up
+vagrant up --no-provision
 ```
 
 
