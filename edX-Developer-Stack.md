@@ -44,12 +44,10 @@ If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 ## LMS Workflow
 
 * Within the Vagrant instance, switch to the edxapp account:
-
 ```
 sudo su edxapp
 ```
 *This will source the edxapp environment (`/edx/app/edxapp/edxapp_env`) so that the venv python, rbenv ruby and rake are in your search path*
-
 
 * Compile Sass and CoffeeScript:
 ```
@@ -62,7 +60,7 @@ rake assets[lms,devstack]
 pip install -r requirements/edx/base.txt 
 bundle install
 ```
-*this is necessary if python or ruby requirements have changed*
+*This is necessary if python or ruby requirements have changed*
 
 * Start the server
 ```
