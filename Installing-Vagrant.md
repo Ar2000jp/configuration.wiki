@@ -17,6 +17,7 @@ sudo apt-get install nfs-common nfs-kernel-server
 1. Download the disk image:
   - Go to the [Vagrant 1.3.4 download page](http://downloads.vagrantup.com/tags/v1.3.4)
   - Download "Vagrant-1.3.4.dmg"
+  - Double-click "Vagrant-1.3.4.dmg"
   - The "Vagrant" disk should mount on your Desktop.
 
 2. In the "Vagrant" disk, double-click "Vagrant.pkg" and follow the instructions.
