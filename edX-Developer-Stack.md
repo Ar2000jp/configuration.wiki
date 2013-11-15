@@ -101,15 +101,21 @@ bundle install
 
 ## Forum Workflow
 
+* Within the Vagrant instance, switch to the forum account
 ```
 sudo su forum
+```
+
+* Update Ruby requirements
+```
 bundle install
+```
+
+* Start the server
+```
 ruby app.rb
 ```
 
-* Within the Vagrant instance, switch to the forum account
-* Update Ruby requirements 
-* Start the server 
 * Access the API at ``localhost:4567`` (Vagrant will forward port 4567 to the Forum server running in the VM.)
 
 
