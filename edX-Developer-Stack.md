@@ -72,31 +72,32 @@ bundle install
 ./manage.py lms runserver --settings=devstack 0.0.0.0:8000
 ```
 
+* Open a browser on your host machine and navigate to ``localhost:8000`` to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
+
 ## Studio Workflow
-### starting the server
 
+* Within the Vagrant instance, switch to the edxapp account:
 ```
 sudo su edxapp
-./manage.py cms runserver --settings=devstack 0.0.0.0:8001
 ```
 
-* Within the Vagrant instance, switch to the edxapp account 
-* Start Studio using runserver 
-* Open a browser on your host machine and navigate to ``localhost:8001`` to load Studio.  (Vagrant will forward port 8001 to the Studio server running in the VM.)
-
-### optional commands
-
+* Compile Sass and CoffeeScript:
 ```
-sudo su edxapp
 rake assets[cms,devstack]
-pip install -r requirements/edx/base.txt
+```
+
+* Update Python and Ruby requirements:
+```
+pip install -r requirements/edx/base.txt 
 bundle install
 ```
 
-* Within the Vagrant instance, switch to the edxapp account 
-* Compile Sass and CoffeeScript
-* Update Python requirements
-* Update the Ruby requirements 
+* Start the server
+```
+./manage.py cms runserver --settings=devstack 0.0.0.0:8001
+```
+
+* Open a browser on your host machine and navigate to ``localhost:8001`` to load Studio.  (Vagrant will forward port 8001 to the Studio server running in the VM.)
 
 ## Forum Workflow
 
