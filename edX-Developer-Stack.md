@@ -35,9 +35,7 @@ export VAGRANT_MOUNT_BASE=$PWD
 
 * Create the Vagrant instance:
 ```
-cd configuration
-sudo pip install -r requirements.txt   # (or you can use a Python virtualenv)
-cd vagrant/release/dosa/devstack
+cd configuration/vagrant/release/dosa/devstack
 vagrant up --no-provision
 ```
 
