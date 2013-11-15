@@ -12,7 +12,6 @@ The *devstack* configuration has the following components:
 * LMS (student facing website)
 * Studio (course authoring)
 * Forums / elasticsearch / ruby (discussion forums)
-* Demo course 
 
 # Installing the edX Developer Stack
 
@@ -21,23 +20,28 @@ The *devstack* configuration has the following components:
 ```
     vagrant plugin install vagrant-hostsupdater
 ```
-* Run the following commands
+* Clone the edx-platform, cs_comments_service, and configuration repositories (if you haven't already):
 ```
-# if you haven't already:
 git clone https://github.com/edx/edx-platform
 git clone https://github.com/edx/cs_comments_service
-# for mounting repositories to the VM:
-export VAGRANT_MOUNT_BASE=$PWD
 git clone https://github.com/edx/configuration
+```
+
+* Configure Vagrant to mount the `edx-platform` and `cs_comments_service` directories.
+```
+# The current directory should contain the edx-platform and cs_comments_service directories
+export VAGRANT_MOUNT_BASE=$PWD
+```
+
+* Create the Vagrant instance:
+```
 cd configuration
-sudo pip install -r requirements.txt # or use a python virtualenv
+sudo pip install -r requirements.txt   # (or you can use a Python virtualenv)
 cd vagrant/release/dosa/devstack
 vagrant up --no-provision
 ```
 
-
 The first time you create the instance, Vagrant will download the base box, which is about 2GB.
-After downloading the base box, Vagrant will automatically provision your new virtual server using the Ansible scripts from this repo.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
 If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox (4.3.2 seems to solve this on OS/X Mavericks).
@@ -132,11 +136,3 @@ See [the docs on testing edx-platform](https://github.com/edx/edx-platform/blob/
 
 * In your nfs export directory you can checkout, change branches, etc and the python dev server will automatically restart
 * See instructions on [how to deploy updates](https://github.com/edx/configuration/wiki/Updating-configuration-versions-on-a-single-server-or-vagrant) if you would like to exercise the full pipeline
-
-
-## Recreating the Environment
-```
-vagrant destroy
-vagrant up
-```
-* To destroy and recreate the environment:
