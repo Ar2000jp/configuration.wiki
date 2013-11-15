@@ -45,7 +45,8 @@ If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox (4.3.2 
 
 # Using the edX devstack
 
-## LMS Workflow - starting the server
+## LMS Workflow
+### starting the server
 
 ```
 sudo su edxapp
@@ -57,7 +58,7 @@ sudo su edxapp
 * Start the LMS using runserver
 * Open a browser on your host machine and navigate to ``localhost:8000`` to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
 
-## LMS Workflow - optional commands
+### optional commands
 
 ```
 sudo su edxapp
@@ -71,7 +72,8 @@ bundle install
 * Update Python requirements 
 * Update the Ruby requirements
 
-## Studio Workflow, starting the server
+## Studio Workflow
+### starting the server
 
 ```
 sudo su edxapp
@@ -82,7 +84,7 @@ sudo su edxapp
 * Start Studio using runserver 
 * Open a browser on your host machine and navigate to ``localhost:8001`` to load Studio.  (Vagrant will forward port 8001 to the Studio server running in the VM.)
 
-## Studio workflow - optional commands
+### optional commands
 
 ```
 sudo su edxapp
