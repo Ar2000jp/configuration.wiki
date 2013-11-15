@@ -24,6 +24,11 @@ The *devstack* configuration has the following components:
 
 * **OPTIONAL** - set the `VAGRANT_MOUNT_BASE` env var which sets the base dir for the edx-platform and cs_comments_service.  By default it will be wherever you run `vagrant up`.  *Example: export VAGRANT_MOUNT_BASE=/var/tmp*
 
+* Clone the configuration repository:
+```
+git clone https://github.com/edx/configuration
+```
+
 * Create the Vagrant instance:
 ```
 cd configuration/vagrant/release/dosa/devstack
