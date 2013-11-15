@@ -121,21 +121,29 @@ ruby app.rb
 
 ## Running LMS/Studio Tests
 
+* Within the Vagrant instance, switch to the ``edxapp`` account
 ```
 sudo su edxapp
+```
+ 
+* Run the Python unit tests
+```
 rake test:python
+```
+
+* Run the JavaScript unit tests
+```
 rake test:js
+```
+
+* Run the LMS and Studio acceptance tests
+```
 rake test:acceptance
 ```
 
-* Within the Vagrant instance, switch to the ``edxapp`` account 
-* Run the Python unit tests
-* Run the JavaScript unit tests
-* Run the LMS and Studio acceptance tests 
 See [the docs on testing edx-platform](https://github.com/edx/edx-platform/blob/master/docs/internal/testing.md) for detailed information about writing and running tests.
 
 ## Updating Application Versions
-
 
 * In your nfs export directory you can checkout, change branches, etc and the python dev server will automatically restart
 * See instructions on [how to deploy updates](https://github.com/edx/configuration/wiki/Updating-configuration-versions-on-a-single-server-or-vagrant) if you would like to exercise the full pipeline
