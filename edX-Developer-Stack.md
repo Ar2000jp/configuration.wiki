@@ -25,7 +25,6 @@ The *devstack* configuration has the following components:
 ```
 # if you haven't already:
 git clone https://github.com/edx/edx-platform
-# if you haven't already:
 git clone https://github.com/edx/cs_comments_service
 # for mounting repositories to the VM:
 export VAGRANT_MOUNT_BASE=$PWD
