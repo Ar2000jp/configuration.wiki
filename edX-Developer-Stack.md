@@ -15,7 +15,8 @@ The *devstack* configuration has the following components:
 
 # Installing the edX Developer Stack
 
-* Install VirtualBox >= 4.2.12 and Vagrant >= 1.3.4
+* Install [VirtualBox >= 4.2.12 and Vagrant >= 1.3.4](http://docs.vagrantup.com/v2/installation/index.html)
+* Install [Ansible >= 1.3.2](http://www.ansibleworks.com/docs/intro_installation.html)
 * Install the ``vagrant-hostsupdater`` plugin:
 ```
     vagrant plugin install vagrant-hostsupdater
@@ -31,7 +32,6 @@ vagrant up
 
 The first time you create the instance, Vagrant will download the base box, which is about 2GB.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
-
 
 
 ## Issues / Workarounds
