@@ -15,8 +15,12 @@ The *devstack* configuration has the following components:
 
 # Installing the edX Developer Stack
 
-* Install [VirtualBox >= 4.2.12 and Vagrant >= 1.3.4](http://docs.vagrantup.com/v2/installation/index.html)
-* Install [Ansible >= 1.3.2](http://www.ansibleworks.com/docs/intro_installation.html)
+* Install [Vagrant >= 1.3.4](https://github.com/edx/configuration/wiki/Installing-Vagrant)
+* Install [Ansible >= 1.3.2](http://www.ansibleworks.com/docs/intro_installation.html):
+```
+pip install ansible
+```
+
 * Install the ``vagrant-hostsupdater`` plugin:
 ```
     vagrant plugin install vagrant-hostsupdater
