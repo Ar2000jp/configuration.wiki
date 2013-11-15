@@ -47,6 +47,18 @@ If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
 * If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox (4.3.2 seems to solve this on OS/X Mavericks).
 * If you are working on an Ubuntu workstation and your home directory is encrypted you will likely run into NFS problems. To work around the issue set `VAGRANT_MOUNT_BASE` to a dir outside the encrypted volume.
+* **Ubuntu**: if you see this message:
+```
+* It appears your machine doesn't support NFS, or there is not an
+adapter to enable NFS on this machine for Vagrant. Please verify
+that `nfsd` is installed on your machine, and try again. If you're
+on Windows, NFS isn't supported. If the problem persists, please
+contact Vagrant support.
+```
+you need to install nfs using this command:
+```
+sudo apt-get install nfs-common nfs-kernel-server
+```
 
 # Using the edX devstack
 
