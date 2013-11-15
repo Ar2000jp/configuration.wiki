@@ -23,6 +23,12 @@ The *devstack* configuration has the following components:
 ```
 * Run the following commands
 ```
+# if you haven't already:
+git clone https://github.com/edx/edx-platform
+# if you haven't already:
+git clone https://github.com/edx/cs_comments_service
+# for mounting repositories to the VM:
+export VAGRANT_MOUNT_BASE=$PWD
 git clone https://github.com/edx/configuration
 cd configuration
 sudo pip install -r requirements.txt # or use a python virtualenv
@@ -34,6 +40,8 @@ vagrant up --no-provision
 The first time you create the instance, Vagrant will download the base box, which is about 2GB.
 After downloading the base box, Vagrant will automatically provision your new virtual server using the Ansible scripts from this repo.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
+
+If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox (4.3.2 seems to solve this on OS/X Mavericks).
 
 
 # Using the edX devstack
