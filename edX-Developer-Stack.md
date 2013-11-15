@@ -32,8 +32,12 @@ vagrant up
 The first time you create the instance, Vagrant will download the base box, which is about 2GB.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
-If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox (4.3.2 seems to solve this on OS/X Mavericks).
 
+
+## Issues / Workarounds
+
+* If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox (4.3.2 seems to solve this on OS/X Mavericks).
+* If you are working on an Ubuntu workstation and your home directory is encrypted you will likely run into NFS problems. To work around the issue set `VAGRANT_MOUNT_BASE` to a dir outside the encrypted volume.
 
 # Using the edX devstack
 
