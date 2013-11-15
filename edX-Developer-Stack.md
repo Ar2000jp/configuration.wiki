@@ -20,23 +20,13 @@ The *devstack* configuration has the following components:
 ```
     vagrant plugin install vagrant-hostsupdater
 ```
-* Clone the edx-platform, cs_comments_service, and configuration repositories (if you haven't already):
-```
-git clone https://github.com/edx/edx-platform
-git clone https://github.com/edx/cs_comments_service
-git clone https://github.com/edx/configuration
-```
 
-* Configure Vagrant to mount the `edx-platform` and `cs_comments_service` directories.
-```
-# The current directory should contain the edx-platform and cs_comments_service directories
-export VAGRANT_MOUNT_BASE=$PWD
-```
+* **OPTIONAL** - set the `VAGRANT_MOUNT_BASE` env var which sets the base dir for the edx-platform and cs_comments_service.  By default it will be wherever you run `vagrant up`.  *Example: export VAGRANT_MOUNT_BASE=/var/tmp*
 
 * Create the Vagrant instance:
 ```
 cd configuration/vagrant/release/dosa/devstack
-vagrant up --no-provision
+vagrant up
 ```
 
 The first time you create the instance, Vagrant will download the base box, which is about 2GB.
