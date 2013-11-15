@@ -47,20 +47,20 @@ If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 ```
 sudo su edxapp
 ```
-*This will source the edxapp environment (`/edx/app/edxapp/edxapp_env`) so that the venv python, rbenv ruby and rake are in your search path*
+*This will source the edxapp environment (`/edx/app/edxapp/edxapp_env`) so that the venv python, rbenv ruby and rake are in your search path.  It will also set the current working directory to the edx-platform repository (`/edx/app/edxapp/edx-platform`).*
 
 * Compile Sass and CoffeeScript:
 ```
 rake assets[lms,devstack]
 ```
-*This step is necessary if coffescript or css is modified*
+*This step is necessary if Sass or CoffeScript files have changed.*
 
 * Update Python and Ruby requirements:
 ```
 pip install -r requirements/edx/base.txt 
 bundle install
 ```
-*This is necessary if python or ruby requirements have changed*
+*This is necessary if Python or Ruby requirements have changed.*
 
 * Start the server
 ```
@@ -75,17 +75,20 @@ bundle install
 ```
 sudo su edxapp
 ```
+*This will source the edxapp environment (`/edx/app/edxapp/edxapp_env`) so that the venv python, rbenv ruby and rake are in your search path.  It will also set the current working directory to the edx-platform repository (`/edx/app/edxapp/edx-platform`).*
 
 * Compile Sass and CoffeeScript:
 ```
 rake assets[cms,devstack]
 ```
+*This step is necessary if Sass or CoffeScript files have changed.*
 
 * Update Python and Ruby requirements:
 ```
 pip install -r requirements/edx/base.txt 
 bundle install
 ```
+*This is necessary if Python or Ruby requirements have changed.*
 
 * Start the server
 ```
