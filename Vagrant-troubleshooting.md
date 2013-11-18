@@ -1,10 +1,10 @@
-== Troubleshooting ==
+# Troubleshooting
 
-=== Check versions of VirtualBox/Vagrant ===
+## Check versions of VirtualBox/Vagrant
 
 If you have any problem installing or starting the VM with Vagrant, first check that you have the required versions of [http://download.virtualbox.org/virtualbox/4.2.16/ VirtualBox 4.2.16] and [http://downloads.vagrantup.com/tags/v1.3.5 Vagrant 1.3.5].
 
-=== Reinstalling ===
+## Reinstalling
 
 If something goes wrong, you can easily recreate the installation from scratch by 
 typing:
@@ -16,16 +16,16 @@ $ vagrant destroy -f && vagrant up
 This will delete the current VM, create a new VM, re-install all the dependencies,
 and reconfigure.
 
-=== Does this work from AWS or any VM provider on Internet? ===
+## Does this work from AWS or any VM provider on Internet?
 
 No, not unless the VM you want to run this from supports nested virtualization, as Vagrant will need to instantiate a VM on his own. Note that this is for setting up a local development version, not a production
 environment - try it first on your local computer, ie on bare metal/not from inside a VM.
 
 See [https://github.com/edx/configuration edx/configuration] for production deployment on AWS.
 
-=== Mounting NFS shared folders ===
+## Mounting NFS shared folders
 
-==== "The following SSH command responded with a non-zero exit status." ====
+### "The following SSH command responded with a non-zero exit status." ====
 
 If you get:
 
@@ -49,7 +49,7 @@ If it still doesn't work, try to disable your firewall (or look at http://askubu
 $ VAGRANT_LOG=debug vagrant destroy -f && vagrant up
 ```
 
-==== "It appears your machine doesn't support NFS" ====
+### "It appears your machine doesn't support NFS"
 
 If you get the following error message when you run `$ vagrant up`:
 
@@ -66,7 +66,7 @@ You need to install NFS. Under Debian/Ubuntu, for example:
 $ sudo apt-get install nfs-common nfs-kernel-server
 ```
 
-=== Download of `precise32` image fails ===
+## Download of `precise32` image fails
 
 If the download of the base image for the virtual machine, `precise32`, takes too much time or if you have an unreliable connection, you can download it manually from: http://files.vagrantup.com/precise32.box
 
@@ -117,4 +117,3 @@ the edX services.
 
 Important: be sure to type the commands in a ''recent'' version of cygwin. Issues have been reported with older versions of the command line utility.
 
-__NOTOC__
