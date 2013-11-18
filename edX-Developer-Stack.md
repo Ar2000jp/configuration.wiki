@@ -16,23 +16,21 @@ The *devstack* configuration has the following components:
 # Installing the edX Developer Stack
 
 * Install [Vagrant >= 1.3.4](https://github.com/edx/configuration/wiki/Installing-Vagrant)
-* Install [Ansible >= 1.3.2](http://www.ansibleworks.com/docs/intro_installation.html):
-```
-pip install ansible
-```
-
 * Install the ``vagrant-hostsupdater`` plugin:
 ```
     vagrant plugin install vagrant-hostsupdater
 ```
-
 * **OPTIONAL** - set the `VAGRANT_MOUNT_BASE` env var which sets the base dir for the edx-platform and cs_comments_service.  By default it will be wherever you run `vagrant up`.  *Example: export VAGRANT_MOUNT_BASE=/var/tmp*
 
 * Clone the configuration repository:
 ```
 git clone https://github.com/edx/configuration
 ```
-
+* Install the configuration repo requirements
+```
+cd configuration
+sudo pip install -r requirements.txt
+```
 * Create the Vagrant instance:
 ```
 cd configuration/vagrant/release/dosa/devstack
