@@ -40,6 +40,11 @@ vagrant up
 The first time you create the instance, Vagrant will download the base box, which is about 2GB.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
+Once the box is created, login to the box via the command
+```
+vagrant ssh
+```
+
 
 ## Issues / Workarounds
 
