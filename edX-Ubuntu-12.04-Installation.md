@@ -47,12 +47,11 @@ After installation connect your web browser to the following ports:
 
 You may want to override the default ports for Studio and lms-preview if you are setting up subdomains to connect to your sandbox.  By default nginx will forward studio.* to the studio gunicorn process.
 
-Example where preview.example.com, example.com and studio.example.com all point to the same server.
+Example where preview.example.com, example.com and studio.example.com all point to the same server and you want to deploy the master branch of the edx-platform repo.
 
 ```
 cd /var/tmp/configuration/playbooks
 
 ansible-playbook -c local --limit "localhost:127.0.0.1" /var/tmp/configuration/playbooks/edx_sandbox.yml \
--i "localhost," -e 'cms_nginx_port=80  lms_preview_nginx_port=80  c_lms_base=example.com \
-c_preview_lms_base=preview.example.com'
+-i "localhost," -e 'EDXAPP_PREVIEW_LMS_BASE=preview.example.com  EDXAPP_LMS_BASE=example.com  EDXAPP_LMS_PREVIEW_NGINX_PORT=80 EDXAPP_CMS_NGINX_PORT=80 EDXAPP_LMS_NGINX_PORT=80 edx_platform_commit=master '
 ```
