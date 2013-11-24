@@ -40,7 +40,7 @@ sudo ansible-playbook -c local --limit "localhost:127.0.0.1" \
 
 ```
 
-* If ansible stops at some point, look at log files. See location of log files in the FAQ page.
+* If ansible stops at some point, look at log files. See locations of log files in the FAQ page.
 
 After installation connect your web browser to the following ports:
 
