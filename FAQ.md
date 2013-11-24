@@ -26,6 +26,7 @@ If you're running in a virtualbox just to kick the tires, you could do the follo
 * elasticsearch:
 * cms: /mnt/logs/cms/
 * lms: /mnt/logs/lms/
+* mongodb: /edx/var/log/mongo/mongodb.log
 
 # When registering a new account, I get a server error
 You are probably using a playbook which got the "direct" entry removed in the 'MODULESTORE' for the cms.auth. Use a different playbook.
