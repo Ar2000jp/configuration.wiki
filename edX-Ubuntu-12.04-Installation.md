@@ -2,7 +2,10 @@
 
 ***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. 
 
-* Launch an Ubuntu 12.04 server and login to it as a user that has full sudo privileges
+* Launch an Ubuntu 12.04 server and login to it as a user that has full sudo privileges. If you use EC2, use at least m1.xlarge type.
+
+* Update your Ubuntu package sources
+sudo apt-get update -y
 
 * Install the following packages on the server you are provisioning:
 ```
@@ -36,6 +39,8 @@ sudo ansible-playbook -c local --limit "localhost:127.0.0.1" \
 ./edx_sandbox.yml -i "localhost,"
 
 ```
+
+* If ansible stops at some point, look at log files. See location of log files in the FAQ page.
 
 After installation connect your web browser to the following ports:
 
