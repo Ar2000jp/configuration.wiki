@@ -5,7 +5,9 @@
 * Launch an Ubuntu 12.04 server and login to it as a user that has full sudo privileges. If you use EC2, use at least m1.xlarge type.
 
 * Update your Ubuntu package sources
+```
 sudo apt-get update -y
+```
 
 * Install the following packages on the server you are provisioning:
 ```
