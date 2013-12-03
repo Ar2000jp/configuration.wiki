@@ -11,7 +11,7 @@ sudo apt-get update -y
 
 * Install the following packages on the server you are provisioning:
 ```
-sudo apt-get install -y python-pip git-core build-essential python-dev libxml2-dev libxslt-dev
+sudo apt-get install -y python-pip python-apt git-core build-essential python-dev libxml2-dev libxslt-dev
 ```
 
 * On the new server, clone the configuration repo:
