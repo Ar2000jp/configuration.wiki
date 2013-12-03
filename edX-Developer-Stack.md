@@ -26,7 +26,7 @@ The *devstack* configuration has the following components:
 ```
 git clone https://github.com/edx/configuration
 ```
-* If you haven't already, create a python `virtualenv` to use for your development and production stacks.
+* If you haven't already, create a python [virtualenv](http://www.virtualenv.org) to use for your development and production stacks.
   * In general using `sudo pip...` from your development host is not recommended;
 * Activate your virtual environment, if you haven't already.
 * Install the configuration repo requirements
