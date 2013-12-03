@@ -26,10 +26,13 @@ The *devstack* configuration has the following components:
 ```
 git clone https://github.com/edx/configuration
 ```
+* If you haven't already, create a python `virtualenv` to use for your development and production stacks.
+  * In general using `sudo pip...` is not recommended;
+* Activate your virtual environment, if you haven't already.
 * Install the configuration repo requirements
 ```
 cd configuration
-sudo pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 * Create the Vagrant instance:
 ```
@@ -37,10 +40,10 @@ cd configuration/vagrant/release/dosa/devstack
 vagrant up
 ```
 
-The first time you create the instance, Vagrant will download the base box, which is about 2GB.
+The first time you create the virtual machine (VM) instance, Vagrant will download the base box, which is about 2GB.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
-Once the box is created, login to the box via the command
+Once the VM is created, login to the VM via the command
 ```
 vagrant ssh
 ```
@@ -67,7 +70,7 @@ sudo apt-get install nfs-common nfs-kernel-server
 
 ## LMS Workflow
 
-* Within the Vagrant instance, switch to the edxapp account:
+* Within the VM instance, switch to the edxapp account:
 ```
 sudo su edxapp
 ```
@@ -95,7 +98,7 @@ bundle install
 
 ## Studio Workflow
 
-* Within the Vagrant instance, switch to the edxapp account:
+* Within the VM instance, switch to the edxapp account:
 ```
 sudo su edxapp
 ```
@@ -123,7 +126,7 @@ bundle install
 
 ## Forum Workflow
 
-* Within the Vagrant instance, switch to the forum account
+* Within the VM instance, switch to the forum account
 ```
 sudo su forum
 ```
@@ -143,7 +146,7 @@ ruby app.rb
 
 ## Running LMS/Studio Tests
 
-* Within the Vagrant instance, switch to the ``edxapp`` account
+* Within the VM instance, switch to the ``edxapp`` account
 ```
 sudo su edxapp
 ```
