@@ -12,14 +12,14 @@ The ***fullstack*** configuration has the following components:
 
 * Install VirtualBox >= 4.2.12 and Vagrant >= 1.3.1
 * If you haven't already, create a python [virtualenv](http://www.virtualenv.org) for your development and production stacks.
-  * You _could_ `sudo pip...` instead of running `pip` in a virtualenv, but in general that is not recommended;
+  * If you are running on a deployed server, use `sudo pip...` instead of running `pip` in a virtualenv, but in a locally hosted situation using [virtualenv](http://www.virtualenv.org) is recommended;
 * Activate your virtual environment, if you haven't already.
 * Run the following commands:
 
 ```
 git clone https://github.com/edx/configuration
 cd configuration
-pip install -r requirements.txt
+pip install -r requirements.txt  # or sudo pip... if on a deployed server
 cd vagrant/release/dosa/fullstack
 vagrant up --no-provision
 ```
