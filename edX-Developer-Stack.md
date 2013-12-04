@@ -52,13 +52,6 @@ vagrant ssh
 ## Issues / Workarounds
 
 * If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox (4.3.2 seems to solve this on OS/X Mavericks).
-* If, during initial 'up', ansible seems stuck on checkout of edx-platform, try upgrading ansible on your host:
-  * [CTRL-C] to stop the `vagrant up`, then:
-```
-  vagrant halt
-  pip install -U ansible
-  vagrant up
-```
 * If you are working on an Ubuntu workstation and your home directory is encrypted you will likely run into NFS problems. To work around the issue set `VAGRANT_MOUNT_BASE` to a dir outside the encrypted volume.
 * **Ubuntu**: if you see this message:
 ```
