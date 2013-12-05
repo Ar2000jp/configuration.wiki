@@ -19,7 +19,7 @@ sudo apt-get install -y python-pip python-apt git-core build-essential python-de
 
 cd /var/tmp
 
-git clone -b release https://github.com/edx/configuration
+git clone https://github.com/edx/configuration
 
 ```
 
