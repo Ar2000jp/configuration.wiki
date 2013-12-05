@@ -99,7 +99,7 @@ rake assets[lms,devstack]
 ./manage.py lms runserver --settings=devstack 0.0.0.0:8000
 ```
 
-* Open a browser on your host machine and navigate to ``localhost:8000`` to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
+* Open a browser on your host machine and navigate to ``http://localhost:8000/`` to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
 
 ## Studio Workflow
 
@@ -125,7 +125,7 @@ rake assets[cms,devstack]
 ./manage.py cms runserver --settings=devstack 0.0.0.0:8001
 ```
 
-* Open a browser on your host machine and navigate to ``localhost:8001`` to load Studio.  (Vagrant will forward port 8001 to the Studio server running in the VM.)
+* Open a browser on your host machine and navigate to ``http://localhost:8001/`` to load Studio.  (Vagrant will forward port 8001 to the Studio server running in the VM.)
 
 ## Forum Workflow
 
