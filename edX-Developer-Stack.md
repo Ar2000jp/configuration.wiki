@@ -83,18 +83,16 @@ sudo su edxapp
 ```
 *This will source the edxapp environment (`/edx/app/edxapp/edxapp_env`) so that the venv python, rbenv ruby and rake are in your search path.  It will also set the current working directory to the edx-platform repository (`/edx/app/edxapp/edx-platform`).*
 
-* Update Python and Ruby requirements:
+* Update Python and Ruby requirements (this needs to be re-run if Python or Ruby requirements have changed):
 ```
 pip install -r requirements/edx/base.txt 
 bundle install
 ```
-*This is necessary if Python or Ruby requirements have changed.*
 
-* Compile Sass and CoffeeScript:
+* Compile Sass and CoffeeScript (this needs to be re-run if Sass or CoffeScript files have changed):
 ```
 rake assets[lms,devstack]
 ```
-*This step is necessary if Sass or CoffeScript files have changed.*
 
 * Start the server
 ```
@@ -111,18 +109,16 @@ sudo su edxapp
 ```
 *This will source the edxapp environment (`/edx/app/edxapp/edxapp_env`) so that the venv python, rbenv ruby and rake are in your search path.  It will also set the current working directory to the edx-platform repository (`/edx/app/edxapp/edx-platform`).*
 
-* Update Python and Ruby requirements:
+* Update Python and Ruby requirements (this needs to be re-run if Python or Ruby requirements have changed):
 ```
 pip install -r requirements/edx/base.txt 
 bundle install
 ```
-*This is necessary if Python or Ruby requirements have changed.*
 
-* Compile Sass and CoffeeScript:
+* Compile Sass and CoffeeScript (this needs to be re-run if Sass or CoffeScript files have changed):
 ```
 rake assets[cms,devstack]
 ```
-*This step is necessary if Sass or CoffeScript files have changed.*
 
 * Start the server
 ```
