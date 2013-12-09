@@ -15,6 +15,7 @@ The *devstack* configuration has the following components:
 
 # Installing the edX Developer Stack
 
+* Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) >= 4.2.12
 * Install [Vagrant >= 1.3.4](https://github.com/edx/configuration/wiki/Installing-Vagrant)
 * Install the ``vagrant-hostsupdater`` plugin:
 ```
