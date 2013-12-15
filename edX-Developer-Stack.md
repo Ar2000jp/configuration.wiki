@@ -68,6 +68,14 @@ vagrant ssh
 
 * If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox (4.3.2 seems to solve this on OS/X Mavericks).
 * If you are working on an Ubuntu workstation and your home directory is encrypted you will likely run into NFS problems. To work around the issue set `VAGRANT_MOUNT_BASE` to a dir outside the encrypted volume.
+* If you see this message:
+```
+The executable 'ansible-playbook' Vagrant is trying to run was not
+found in the PATH variable. This is an error. Please verify
+this software is installed and on the path.
+```
+then you need to install the configuration repo requirements (see the instructions above).  Install the requirements using pip, then re-run the scripts using `vagrant provision`.
+
 * If the `/edx/app/edx/edx-platform` directory in the Vagrant image is empty, it means the provisioning scripts did not complete successfully.  Try re-installing the configuration requirements using pip, then re-run the provisioning scripts using `vagrant provision`.
 * **Ubuntu**: if you see this message:
 ```
