@@ -73,6 +73,23 @@ you need to install nfs using this command:
 ```
 sudo apt-get install nfs-common nfs-kernel-server
 ```
+* **Mac OS X**: Sometimes, NFS fails the first time you start Vagrant on Mac OS X.  If you see this message: 
+```
+[default] Mounting NFS shared folders...
+The following SSH command responded with a non-zero exit status.
+Vagrant assumes that this means the command failed!
+mount -o 'vers=3,udp' 192.168.33.1:'/path/to/devstack/edx-platform' /edx/app/edxapp/edx-platform
+Stdout from the command:
+Stderr from the command:
+stdin: is not a tty
+mount.nfs: requested NFS version or transport protocol is not supported
+```
+then reload, restart, and re-provision the instance using these commands:
+```
+vagrant reload
+vagrant up
+vagrant provision
+```
 
 # Using the edX devstack
 
