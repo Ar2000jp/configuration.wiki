@@ -70,6 +70,7 @@ vagrant ssh
 
 * If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox (4.3.2 seems to solve this on OS/X Mavericks).
 * If you are working on an Ubuntu workstation and your home directory is encrypted you will likely run into NFS problems. To work around the issue set `VAGRANT_MOUNT_BASE` to a dir outside the encrypted volume.
+* If the `/edx/app/edx/edx-platform` directory in the Vagrant image is empty, it means the provisioning scripts did not complete successfully.  Try re-installing the configuration requirements using pip, then re-run the provisioning scripts using `vagrant provision`.
 * **Ubuntu**: if you see this message:
 ```
 * It appears your machine doesn't support NFS, or there is not an
