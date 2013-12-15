@@ -17,10 +17,10 @@ The *devstack* configuration has the following components:
 
 Before installing and using the edX Developer Stack, you should:
 
+* Understand basic terminal usage: see [this introduction](http://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line) to the Mac OS X terminal.
 * Install Python and pip.  If you are using Mac OS X, we recommend these instructions: [Installing Python on Mac OS X](http://docs.python-guide.org/en/latest/starting/install/osx/)
 * **Recommended**: Create a Python virtualenv for configuration repo dependencies.  See [the virtualenv docs](http://docs.python-guide.org/en/latest/dev/virtualenvs/) for instructions.
 * Understand Vagrant commands: see [the Vagrant "Getting Started" guide](http://docs.vagrantup.com/v2/getting-started/index.html) for a quick introduction.
-* Understand basic terminal usage: see [this introduction](http://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line) to the Mac OS X terminal.
 
 # Installing the edX Developer Stack
 
