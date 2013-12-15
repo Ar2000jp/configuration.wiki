@@ -66,8 +66,6 @@ vagrant ssh
 
 ## Issues / Workarounds
 
-* If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox (4.3.2 seems to solve this on OS/X Mavericks).
-* If you are working on an Ubuntu workstation and your home directory is encrypted you will likely run into NFS problems. To work around the issue set `VAGRANT_MOUNT_BASE` to a dir outside the encrypted volume.
 * If you see this message:
 ```
 The executable 'ansible-playbook' Vagrant is trying to run was not
@@ -77,6 +75,17 @@ this software is installed and on the path.
 then you need to install the configuration repo requirements (see the instructions above).  Install the requirements using pip, then re-run the scripts using `vagrant provision`.
 
 * If the `/edx/app/edx/edx-platform` directory in the Vagrant image is empty, it means the provisioning scripts did not complete successfully.  Try re-installing the configuration requirements using pip, then re-run the provisioning scripts using `vagrant provision`.
+
+* If you see this message:
+```
+    !! ERROR !!
+
+    The last command did not complete successfully,
+    For more details or trying running the
+    script again with the -v flag.
+```
+check that you are running Vagrant commands from `configuration/vagrant/release/dosa/devstack` and NOT from the `edx-platform` directory.  There is an older Vagrantfile in `edx-platform` that will eventually be deprecated in favor of devstack.
+
 * **Ubuntu**: if you see this message:
 ```
 * It appears your machine doesn't support NFS, or there is not an
@@ -89,6 +98,11 @@ you need to install nfs using this command:
 ```
 sudo apt-get install nfs-common nfs-kernel-server
 ```
+
+* If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox (4.3.2 seems to solve this on OS/X Mavericks).
+
+* If you are working on an Ubuntu workstation and your home directory is encrypted you will likely run into NFS problems. To work around the issue set `VAGRANT_MOUNT_BASE` to a dir outside the encrypted volume.
+
 * **Mac OS X**: Sometimes, NFS fails the first time you start Vagrant on Mac OS X.  If you see this message: 
 ```
 [default] Mounting NFS shared folders...
