@@ -36,9 +36,7 @@ Before installing and using the edX Developer Stack, you should:
 ```
 git clone https://github.com/edx/configuration
 ```
-* If you haven't already, create a python [virtualenv](http://www.virtualenv.org) to use for your development and production stacks.
-  * In general using `sudo pip...` from your development host is not recommended;
-* Activate your virtual environment, if you haven't already.
+* If you haven't already, create and activate a Python virtualenv for the configuration requirements.  See [the virtualenv docs](http://docs.python-guide.org/en/latest/dev/virtualenvs/) for instructions.
 * Install the configuration repo requirements
 ```
 cd configuration
