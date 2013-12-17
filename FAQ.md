@@ -6,11 +6,13 @@ No, not necessarily. The installation procedure of edx is done by the edx/config
 
 # How Do I install a specific version of edx
 
-You can specify the versions in the roles. For the edx-plaform it is the variable 'edx_platform_commit', which is by default set to 'release'. The variable can be anything which git recognizes in a checkout (e.g. hotfix-2013-09-06, HEAD, master, <somecrazySHA>, etc.)
+You can specify the versions in the roles. For the edx-plaform it is the variable 'edx_platform_version', which is by default set to 'release'. The variable can be anything which git recognizes in a checkout (e.g. hotfix-2013-09-06, HEAD, master, <somecrazySHA>, etc.)
 
 A list of releases is available at https://github.com/edx/configuration/releases
 
 However, if you use the branch called 'release' for edx-platform *and* configuration, you should be fine.
+
+Older Versions of configuration use the variable edx_platform_commit instead of edx_platform_version.
 
 # Email doesnt work
 
