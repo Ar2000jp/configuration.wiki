@@ -38,9 +38,10 @@ sudo pip install -r requirements.txt
 cd /var/tmp/configuration/playbooks
 
 sudo ansible-playbook -c local --limit "localhost:127.0.0.1" \
-./edx_sandbox.yml -i "localhost," -e "edx_platform_commit=master"
+./edx_sandbox.yml -i "localhost," -e "edx_platform_version=master"
 
 ```
+Note: If you are running on an older version of the configuration repo, use the variable 'edx_platform_commit' instead.
 
 * If ansible stops at some point, look at log files. See locations of log files in the FAQ page.
 
