@@ -18,8 +18,6 @@ The *devstack* configuration has the following components:
 Before installing and using the edX Developer Stack, you should:
 
 * Understand basic terminal usage: see [this introduction](http://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line) to the Mac OS X terminal.
-* Install Python and pip.  If you are using Mac OS X, we recommend these instructions: [Installing Python on Mac OS X](http://docs.python-guide.org/en/latest/starting/install/osx/)
-* **Recommended**: Create a Python virtualenv for configuration repo dependencies.  See [the virtualenv docs](http://docs.python-guide.org/en/latest/dev/virtualenvs/) for instructions.
 * Understand Vagrant commands: see [the Vagrant "Getting Started" guide](http://docs.vagrantup.com/v2/getting-started/index.html) for a quick introduction.
 
 # Installing the edX Developer Stack
@@ -32,19 +30,11 @@ Before installing and using the edX Developer Stack, you should:
 ```
 * **OPTIONAL** - set the `VAGRANT_MOUNT_BASE` env var which sets the base dir for the edx-platform and cs_comments_service.  By default it will be wherever you run `vagrant up`.  *Example: export VAGRANT_MOUNT_BASE=/var/tmp*
 
-* Clone the configuration repository:
+* Download the Vagrantfile and create the Vagrant instance:
 ```
-git clone https://github.com/edx/configuration
-```
-* If you haven't already, create and activate a Python virtualenv for the configuration requirements.  See [the virtualenv docs](http://docs.python-guide.org/en/latest/dev/virtualenvs/) for instructions.
-* Install the configuration repo requirements
-```
-cd configuration
-pip install -r requirements.txt
-```
-* Create the Vagrant instance:
-```
-cd configuration/vagrant/release/dosa/devstack
+mkdir devstack
+cd devstack
+curl https://raw.github.com/edx/configuration/master/vagrant/release/devstack/Vagrantfile > Vagrantfile
 vagrant up
 ```
 
@@ -66,15 +56,7 @@ vagrant ssh
 
 ## Issues / Workarounds
 
-* If you see this message:
-```
-The executable 'ansible-playbook' Vagrant is trying to run was not
-found in the PATH variable. This is an error. Please verify
-this software is installed and on the path.
-```
-then you need to install the configuration repo requirements (see the instructions above).  Install the requirements using pip, then re-run the scripts using `vagrant provision`.
-
-* If the `/edx/app/edx/edx-platform` directory in the Vagrant image is empty, it means the provisioning scripts did not complete successfully.  Try re-installing the configuration requirements using pip, then re-run the provisioning scripts using `vagrant provision`.
+* If the `/edx/app/edx/edx-platform` directory in the Vagrant image is empty, it means the provisioning scripts did not complete successfully.  Try re-running the provisioning scripts using `vagrant provision`.
 
 * If you see this message:
 ```
@@ -84,7 +66,7 @@ then you need to install the configuration repo requirements (see the instructio
     For more details or trying running the
     script again with the -v flag.
 ```
-check that you are running Vagrant commands from `configuration/vagrant/release/dosa/devstack` and NOT from the `edx-platform` directory.  There is an older Vagrantfile in `edx-platform` that will eventually be deprecated in favor of devstack.
+check that you are running Vagrant commands in the directory containing the devstack Vagrantfile, NOT from the `edx-platform` directory.  There is an older Vagrantfile in `edx-platform` that will eventually be deprecated in favor of devstack.
 
 * **Ubuntu**: if you see this message:
 ```
