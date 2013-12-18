@@ -37,8 +37,8 @@ sudo pip install -r requirements.txt
 
 cd /var/tmp/configuration/playbooks
 
-sudo ansible-playbook -c local --limit "localhost:127.0.0.1" \
-./edx_sandbox.yml -i "localhost," -e "edx_platform_version=master"
+sudo ansible-playbook -c local ./edx_sandbox.yml \
+ -i "localhost," -e "edx_platform_version=master"
 
 ```
 **Note: If you are running on an older version of the configuration repo, use the variable 'edx_platform_commit' instead.**
