@@ -207,4 +207,4 @@ See [the docs on testing edx-platform](https://github.com/edx/edx-platform/blob/
 
 ## Updating Application Versions
 
-* In your nfs export directory you can checkout, change branches, etc and the python dev server will automatically restart
+Use `vagrant provision` to update the configuration and all repositories to the `master` branch.  NOTE: this will perform a `git clean` on your repositories, so make sure you have committed any changes you want to save.
