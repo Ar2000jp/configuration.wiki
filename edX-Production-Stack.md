@@ -19,9 +19,8 @@ The ***fullstack*** configuration has the following components:
 ```
 git clone https://github.com/edx/configuration
 cd configuration
-pip install -r requirements.txt  # or sudo pip... if on a deployed server
-cd vagrant/release/dosa/fullstack
-vagrant up --no-provision
+cd vagrant/release/fullstack
+vagrant up
 ```
 
 The first time you create the instance, Vagrant will download the base box, which is about 2GB.
