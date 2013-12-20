@@ -24,10 +24,7 @@ Before installing and using the edX Developer Stack, you should:
 
 * Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) >= 4.2.12
 * Install [Vagrant >= 1.3.4](https://github.com/edx/configuration/wiki/Installing-Vagrant)
-* Install the ``vagrant-hostsupdater`` plugin:
-```
-    vagrant plugin install vagrant-hostsupdater
-```
+
 * **OPTIONAL** - set the `VAGRANT_MOUNT_BASE` env var which sets the base dir for the edx-platform and cs_comments_service.  By default it will be wherever you run `vagrant up`.  *Example: export VAGRANT_MOUNT_BASE=/var/tmp*
 
 * Download the Vagrantfile and create the Vagrant instance:
@@ -53,6 +50,10 @@ Password:
 vagrant ssh
 ```
 
+* **OPTIONAL** To use "preview" in Studio, you will need to add the following line to your `/etc/hosts` file (you will need to use `sudo` to edit this file):
+```
+192.168.33.10  preview.localhost
+```
 
 ## Issues / Workarounds
 
