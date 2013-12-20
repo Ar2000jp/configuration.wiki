@@ -175,7 +175,9 @@ rake assets[cms,devstack]
 sudo su forum
 ```
 
-* Update Ruby requirements
+* Update Ruby requirements (Note that if you get a message for entering a password to install
+the bundled RubyGems to the system, you can safely ctrl-c out of that. The gems will still be 
+installed correctly for the forum user.)
 ```
 bundle install
 ```
