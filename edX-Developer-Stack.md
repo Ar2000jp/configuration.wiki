@@ -58,6 +58,12 @@ vagrant ssh
 
 * If the `/edx/app/edx/edx-platform` directory in the Vagrant image is empty, it means the provisioning scripts did not complete successfully.  Try re-running the provisioning scripts using `vagrant provision`.
 
+* If `vagrant up` shows directories not existing, such as:
+```
+/tmp/vagrant-shell: line 1: /edx/app/edx_ansible/venvs/edx_ansible/bin/activate: No such file or directory
+```
+then there is possibly something not quite up to date with the base vagrant box (which is assumed to be properly configured, and is provided for you).  You can always try to build a current box yourself from the configuration/vagrant/base/devstack directory.  This will take longer, and require more setup on your part (such as checking out all the appropriate repositories in advance).
+
 * If you see this message:
 ```
     !! ERROR !!
