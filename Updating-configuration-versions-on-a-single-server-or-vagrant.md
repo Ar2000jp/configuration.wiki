@@ -27,7 +27,7 @@ ssh vagrant@192.168.33.10
 
 ```bash
 cd playbooks/edx-east
-ansible-playbook deploy_edxapp.yml  -i "192.168.33.10,"  --user vagrant --tags deploy \
+ansible-playbook edxapp.yml  -i "192.168.33.10,"  --user vagrant --tags deploy \
 -e 'edx_platform_version=master'
 ```
 **If you are using an older version of the configuration repo, you need to use 'edx_platform_commit' instead of 'edx_platform_version'**
