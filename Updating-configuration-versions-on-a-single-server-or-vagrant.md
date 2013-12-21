@@ -35,7 +35,7 @@ ansible-playbook edxapp.yml  -i "192.168.33.10,"  --user vagrant --tags deploy \
 
 ```bash
 cd playbooks/edx-east
-ansible-playbook deploy_edxapp.yml  -i "192.168.33.10,"  --user vagrant --tags deploy \
+ansible-playbook forum.yml  -i "192.168.33.10,"  --user vagrant --tags deploy \
 -e 'forum_version=master'
 ```
 
