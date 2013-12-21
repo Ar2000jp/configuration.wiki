@@ -103,10 +103,9 @@ Stderr from the command:
 stdin: is not a tty
 mount.nfs: requested NFS version or transport protocol is not supported
 ```
-then reload, restart, and re-provision the instance using these commands:
+then reload and re-provision the instance using these commands:
 ```
 vagrant reload
-vagrant up
 vagrant provision
 ```
 
