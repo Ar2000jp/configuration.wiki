@@ -55,66 +55,6 @@ vagrant ssh
 192.168.33.10  preview.localhost
 ```
 
-## Issues / Workarounds
-
-* If the `/edx/app/edx/edx-platform` directory in the Vagrant image is empty, it means the provisioning scripts did not complete successfully.  Try re-running the provisioning scripts using `vagrant provision`.
-
-* If `vagrant up` shows directories not existing, such as:
-```
-/tmp/vagrant-shell: line 1: /edx/app/edx_ansible/venvs/edx_ansible/bin/activate: No such file or directory
-```
-then there is possibly something not quite up to date with the base vagrant box (which is assumed to be properly configured, and is provided for you).  You can always try to build a current box yourself from the configuration/vagrant/base/devstack directory.  This will take longer, and require more setup on your part (such as checking out all the appropriate repositories in advance).
-
-* If you see this message:
-```
-    !! ERROR !!
-
-    The last command did not complete successfully,
-    For more details or trying running the
-    script again with the -v flag.
-```
-check that you are running Vagrant commands in the directory containing the devstack Vagrantfile, NOT from the `edx-platform` directory.  There is an older Vagrantfile in `edx-platform` that will eventually be deprecated in favor of devstack.
-
-* If you see this error when running a `manage.py` command:
-```
-[Errno 2] No such file or directory: u'/edx/app/edxapp/log/edx.log'
-```
-you need to add `--settings=devstack` to the command.  (The default settings assume a legacy directory structure.  Eventually, we may change the default settings to `devstack`.)
-
-* **Ubuntu**: if you see this message:
-```
-* It appears your machine doesn't support NFS, or there is not an
-adapter to enable NFS on this machine for Vagrant. Please verify
-that `nfsd` is installed on your machine, and try again. If you're
-on Windows, NFS isn't supported. If the problem persists, please
-contact Vagrant support.
-```
-you need to install nfs using this command:
-```
-sudo apt-get install nfs-common nfs-kernel-server
-```
-
-* If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox (4.3.2 seems to solve this on OS/X Mavericks).
-
-* If you are working on an Ubuntu workstation and your home directory is encrypted you will likely run into NFS problems. To work around the issue set `VAGRANT_MOUNT_BASE` to a dir outside the encrypted volume.
-
-* **Mac OS X**: Sometimes, NFS fails the first time you start Vagrant on Mac OS X.  If you see this message: 
-```
-[default] Mounting NFS shared folders...
-The following SSH command responded with a non-zero exit status.
-Vagrant assumes that this means the command failed!
-mount -o 'vers=3,udp' 192.168.33.1:'/path/to/devstack/edx-platform' /edx/app/edxapp/edx-platform
-Stdout from the command:
-Stderr from the command:
-stdin: is not a tty
-mount.nfs: requested NFS version or transport protocol is not supported
-```
-then reload and re-provision the instance using these commands:
-```
-vagrant reload
-vagrant provision
-```
-
 # Using the edX devstack
 
 ## LMS Workflow
@@ -219,6 +159,68 @@ rake test:acceptance
 
 See [the docs on testing edx-platform](https://github.com/edx/edx-platform/blob/master/docs/internal/testing.md) for detailed information about writing and running tests.
 
+
 ## Updating Application Versions
 
 Use `vagrant provision` to update the configuration and all repositories to the `master` branch.  NOTE: this will perform a `git clean` on your repositories, so make sure you have committed any changes you want to save.
+
+
+## Issues / Workarounds
+
+* If the `/edx/app/edx/edx-platform` directory in the Vagrant image is empty, it means the provisioning scripts did not complete successfully.  Try re-running the provisioning scripts using `vagrant provision`.
+
+* If `vagrant up` shows directories not existing, such as:
+```
+/tmp/vagrant-shell: line 1: /edx/app/edx_ansible/venvs/edx_ansible/bin/activate: No such file or directory
+```
+then there is possibly something not quite up to date with the base vagrant box (which is assumed to be properly configured, and is provided for you).  You can always try to build a current box yourself from the configuration/vagrant/base/devstack directory.  This will take longer, and require more setup on your part (such as checking out all the appropriate repositories in advance).
+
+* If you see this message:
+```
+    !! ERROR !!
+
+    The last command did not complete successfully,
+    For more details or trying running the
+    script again with the -v flag.
+```
+check that you are running Vagrant commands in the directory containing the devstack Vagrantfile, NOT from the `edx-platform` directory.  There is an older Vagrantfile in `edx-platform` that will eventually be deprecated in favor of devstack.
+
+* If you see this error when running a `manage.py` command:
+```
+[Errno 2] No such file or directory: u'/edx/app/edxapp/log/edx.log'
+```
+you need to add `--settings=devstack` to the command.  (The default settings assume a legacy directory structure.  Eventually, we may change the default settings to `devstack`.)
+
+* **Ubuntu**: if you see this message:
+```
+* It appears your machine doesn't support NFS, or there is not an
+adapter to enable NFS on this machine for Vagrant. Please verify
+that `nfsd` is installed on your machine, and try again. If you're
+on Windows, NFS isn't supported. If the problem persists, please
+contact Vagrant support.
+```
+you need to install nfs using this command:
+```
+sudo apt-get install nfs-common nfs-kernel-server
+```
+
+* If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox (4.3.2 seems to solve this on OS/X Mavericks).
+
+* If you are working on an Ubuntu workstation and your home directory is encrypted you will likely run into NFS problems. To work around the issue set `VAGRANT_MOUNT_BASE` to a dir outside the encrypted volume.
+
+* **Mac OS X**: Sometimes, NFS fails the first time you start Vagrant on Mac OS X.  If you see this message: 
+```
+[default] Mounting NFS shared folders...
+The following SSH command responded with a non-zero exit status.
+Vagrant assumes that this means the command failed!
+mount -o 'vers=3,udp' 192.168.33.1:'/path/to/devstack/edx-platform' /edx/app/edxapp/edx-platform
+Stdout from the command:
+Stderr from the command:
+stdin: is not a tty
+mount.nfs: requested NFS version or transport protocol is not supported
+```
+then reload and re-provision the instance using these commands:
+```
+vagrant reload
+vagrant provision
+```
