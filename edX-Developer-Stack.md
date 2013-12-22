@@ -12,6 +12,7 @@ The *devstack* configuration has the following components:
 * LMS (student facing website)
 * Studio (course authoring)
 * Forums / elasticsearch / ruby (discussion forums)
+* ORA (Open Response Assessor)
 
 # Pre-Requisites
 
