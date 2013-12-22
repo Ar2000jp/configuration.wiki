@@ -75,6 +75,12 @@ then there is possibly something not quite up to date with the base vagrant box 
 ```
 check that you are running Vagrant commands in the directory containing the devstack Vagrantfile, NOT from the `edx-platform` directory.  There is an older Vagrantfile in `edx-platform` that will eventually be deprecated in favor of devstack.
 
+* If you see this error when running a `manage.py` command:
+```
+[Errno 2] No such file or directory: u'/edx/app/edxapp/log/edx.log'
+```
+you need to add `--settings=devstack` to the command.  (The default settings assume a legacy directory structure.  Eventually, we may change the default settings to `devstack`.)
+
 * **Ubuntu**: if you see this message:
 ```
 * It appears your machine doesn't support NFS, or there is not an
