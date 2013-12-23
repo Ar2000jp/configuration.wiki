@@ -192,6 +192,12 @@ check that you are running Vagrant commands in the directory containing the devs
 ```
 you need to add `--settings=devstack` to the command.  (The default settings assume a legacy directory structure.  Eventually, we may change the default settings to `devstack`.)
 
+* If you see this error when attempting to run the server:
+```
+pymongo.errors.ConnectionFailure: could not connect to localhost:27017: [Errno 111] Connection refused
+```
+Then you should `cd /edx/var/mongo/mongodb`, `sudo rm mongod.lock`, and then `sudo start mongodb`.  (You get this error if you shut down an instance of lms/studio/etc without letting Mongo delete its lock; this lets you forcibly delete the lock so you can run the server again.)
+
 * **Ubuntu**: if you see this message:
 ```
 * It appears your machine doesn't support NFS, or there is not an
