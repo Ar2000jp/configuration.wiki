@@ -23,7 +23,7 @@ vagrant up
  * Note: The first time you create the virtual machine (VM) instance, Vagrant will download the base box, which is about 2GB.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
-# Updating your VM
+# Updating the fullstack VM
 
 A script is included that will use our Ansible scripts to update any of the following repos:
 * forums
