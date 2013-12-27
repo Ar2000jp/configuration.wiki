@@ -10,19 +10,15 @@ The ***fullstack*** configuration has the following components:
 
 # Installation instructions
 
-* Install VirtualBox >= 4.2.12 and Vagrant >= 1.3.1
-* If you haven't already, create a python [virtualenv](http://www.virtualenv.org) for your development and production stacks.
-  * If you are running on a deployed server, use `sudo pip...` instead of running `pip` in a virtualenv, but in a locally hosted situation using [virtualenv](http://www.virtualenv.org) is recommended;
-* Activate your virtual environment, if you haven't already.
-* Run the following commands:
-
+* Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) >= 4.2.12
+* Install [Vagrant >= 1.3.4](https://github.com/edx/configuration/wiki/Installing-Vagrant)
+* Download the Vagrantfile and create the Vagrant instance:
 ```
-git clone https://github.com/edx/configuration
-cd configuration
-cd vagrant/release/fullstack
+mkdir fullstack
+cd fullstack
+curl https://raw.github.com/edx/configuration/master/vagrant/release/fullstack/Vagrantfile > Vagrantfile
 vagrant up
 ```
 
-The first time you create the instance, Vagrant will download the base box, which is about 2GB.
-After downloading the base box, Vagrant will automatically provision your new virtual server using the Ansible scripts from this repo.
+ * Note: The first time you create the virtual machine (VM) instance, Vagrant will download the base box, which is about 2GB.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
