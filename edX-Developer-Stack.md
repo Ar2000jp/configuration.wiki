@@ -60,8 +60,20 @@ Password:
 vagrant ssh
 ```
 
-* **OPTIONAL** To use "preview" in Studio, you will need to add the following line to your `/etc/hosts` file (you will need to use `sudo` to edit this file):
+* **OPTIONAL** [pertains to unix/linux and mac hosts]: To use "preview" from within Studio, you will need to add a line, '192.168.33.10  preview.localhost', to your development machine's `/etc/hosts` file.  For example:
 ```
+$ cat /etc/hosts
+# Host Database
+127.0.0.1	localhost
+255.255.255.255	broadcasthost
+...
+$ # if preview.localhost doesn't already exist:
+$ sudo bash -c "echo '192.168.33.10  preview.localhost' >> /etc/hosts"
+$ cat /etc/hosts
+# Host Database
+127.0.0.1	localhost
+255.255.255.255	broadcasthost
+...
 192.168.33.10  preview.localhost
 ```
 
