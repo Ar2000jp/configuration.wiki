@@ -111,6 +111,11 @@ rake assets[lms,devstack]
 
 * Open a browser on your host machine and navigate to ``http://localhost:8000/`` to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
 
+  * **OPTIONAL** - you can see what other commands are available on the server (such as creating users, collecting static files, etc) with:
+```
+./manage.py lms -h --settings=devstack
+```
+
 ## Studio Workflow
 
 * Within the VM instance, switch to the edxapp account:
@@ -138,6 +143,11 @@ rake assets[cms,devstack]
 ```
 
 * Open a browser on your host machine and navigate to ``http://localhost:8001/`` to load Studio.  (Vagrant will forward port 8001 to the Studio server running in the VM.)
+
+  * **OPTIONAL** - you can see what other commands are available on the server (such as creating users, collecting static files, etc) with:
+```
+./manage.py cms -h --settings=devstack
+```
 
 ## Forum Workflow
 
