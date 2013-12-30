@@ -203,6 +203,20 @@ Use `vagrant provision` to update the configuration and all repositories to the 
 
 ## Issues / Workarounds
 
+* If you are using empanada and get a message like this when running `vagrant up` for the first time, then run `vagrant provision`. This will reprovision the virtual machine with the latest configuration repo contents, instead of what was on the virtual server when the empanada image was cut.
+```
+TASK: [local_dev | create login scripts] ************************************** 
+fatal: [localhost] => input file not found at /edx/app/edx_ansible/edx_ansible/playbooks/roles/local_dev/templates/edxapp_bashrc.j2 or /edx/app/edx_ansible/edx_ansible/playbooks/edxapp_bashrc.j2
+
+FATAL: all hosts have already failed -- aborting
+
+PLAY RECAP ******************************************************************** 
+           to retry, use: --limit @/root/vagrant-devstack.retry
+
+localhost                  : ok=172  changed=64   unreachable=1    failed=0 
+```
+
+
 * If the `/edx/app/edx/edx-platform` directory in the Vagrant image is empty, it means the provisioning scripts did not complete successfully.  Try re-running the provisioning scripts using `vagrant provision`.
 
 * If `vagrant up` shows directories not existing, such as:
