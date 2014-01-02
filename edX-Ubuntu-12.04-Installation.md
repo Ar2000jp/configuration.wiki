@@ -38,7 +38,7 @@ sudo pip install -r requirements.txt
 cd /var/tmp/configuration/playbooks
 
 sudo ansible-playbook -c local ./edx_sandbox.yml \
- -i "localhost," -e "edx_platform_version=master"
+ -i "localhost,"
 
 ```
 **Note: If you are running on an older version of the configuration repo, use the variable 'edx_platform_commit' instead.**
@@ -47,7 +47,7 @@ sudo ansible-playbook -c local ./edx_sandbox.yml \
 
 After installation connect your web browser to the following ports:
 
-* LMS - 18000
+* LMS - 80
 * Studio - 18010
 
 
