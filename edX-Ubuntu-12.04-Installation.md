@@ -43,15 +43,14 @@ sudo pip install -r requirements.txt
 
 cd /var/tmp/configuration/playbooks
 
-sudo ansible-playbook -c local ./edx_sandbox.yml \
- -i "localhost,"
+sudo ansible-playbook -c local ./edx_sandbox.yml -i "localhost,"
 
 ```
 **Note: If you are running on an older version of the configuration repo, use the variable 'edx_platform_commit' instead.**
 
 **Note: If you get npm Error: failed to fetch from registry: coffee-script, put
 ```
- registry = "http://registry.npmjs.org/"
+registry = "http://registry.npmjs.org/"
 ```
 to /usr/share/npm/npmrc and retry the installation.
 
