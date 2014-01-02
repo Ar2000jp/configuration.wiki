@@ -54,3 +54,9 @@ Then change /usr/share/ansible/packaging/apt_repository:
 => need:
 
     cd /usr/bin && sudo ln -s nodejs node
+
+##### Tips
+You can add the follwing args to ansible-playbook to speedup the install process:
+```--forks=12 --start-at-task=<task_name>```
+
+And/Or: remove all ```update_cache=yes``` in configuration/playbooks/roles/
