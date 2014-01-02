@@ -49,6 +49,12 @@ sudo ansible-playbook -c local ./edx_sandbox.yml \
 ```
 **Note: If you are running on an older version of the configuration repo, use the variable 'edx_platform_commit' instead.**
 
+**Note: If you get npm Error: failed to fetch from registry: coffee-script, put
+```
+ registry = "http://registry.npmjs.org/"
+```
+to /usr/share/npm/npmrc and retry the installation.
+
 * If ansible stops at some point, look at log files. See locations of log files in the FAQ page.
 
 After installation connect your web browser to the following ports:
