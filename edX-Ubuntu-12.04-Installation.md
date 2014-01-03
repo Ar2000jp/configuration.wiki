@@ -7,13 +7,13 @@
 * Update your Ubuntu package sources
 ```
 sudo apt-get update -y
-sudo apt-get upgrade -y
+sudo apt-get upgrade -y
 reboot
 ```
 
 * Install the following packages on the server you are provisioning:
 ```
-sudo apt-get install -y python-pip python-apt git-core build-essential python-dev libxml2-dev libxslt-dev curl 
+sudo apt-get install -y python-pip python-apt git-core build-essential python-dev libxml2-dev libxslt-dev curl
 sudo apt-get install software-properties-common python-software-properties
 
 sudo pip install --upgrade pip
