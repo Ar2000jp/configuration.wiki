@@ -38,26 +38,6 @@ file to an S3 Bucket.  The easiest way to do this is to use `s3cmd`.
 s3cmd put /path/to/edx-reference-architecture.json s3://<bucket_name>
 aws cloudformation create-stack --stack-name <stack_name> --template-url https://s3.amazonaws.com/<bucket_name>/edx-reference-architecture.json --capabilities CAPABILITY_IAM
 ```
-### Post Bringup Manual Commands
-
-Unfortunately there is some infrastructure that we need that is currently not supported
-by CloudFormation.  So once your stack is created by CloudFormation you need to run
-a few manual commands to fill in those gaps.
-
-This requires that you've installed the command line utilities for [ElastiCache][cachecli]
-and [EC2][ec2cli].  Note that we require at least version 1.8 of the ElastiCache CLI due
-to some newer commands that we rely on.
-
-  [cachecli]: http://aws.amazon.com/developertools/2310261897259567
-  [ec2cli]: http://aws.amazon.com/developertools/351
-
-At the end of the CloudFormation run you should check the "Outputs" tab in
-Amazon UI and that will have the commands you need to run (see
-screenshot).
-
-![CloudFormation Output (Amazon console)](https://raw.github.com/edx/configuration/master/doc/cfn-output-example.png?raw=true)
-
-Run the commands shown here before moving onto the next step.
 
 ### Connecting to Hosts in the Stack
 
