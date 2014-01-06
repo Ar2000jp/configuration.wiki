@@ -17,6 +17,7 @@ The ***fullstack*** configuration has the following components:
 mkdir fullstack
 cd fullstack
 curl https://raw.github.com/edx/configuration/master/vagrant/release/fullstack/Vagrantfile > Vagrantfile
+vagrant plugin install vagrant-hostsupdater
 vagrant up
 ```
 
@@ -48,4 +49,3 @@ A script is included that will use our Ansible scripts to update any of the foll
 
 ```
 Example: `./update edx-platform master`
-
