@@ -12,6 +12,19 @@ reboot
 ```
 
 * Install the following packages on the server you are provisioning:
+
+** One step installation
+
+Please read the contents of the script before running this to ensure you are aware of everything it will do; it is quite extensive.  The script requires that the running user can run commands as root via sudo.
+
+```
+wget https://raw.github.com/edx/configuration/67aad4211290b9e418521f738a9164514c2e5960/util/install/vagrant.sh -O - | bash
+```
+
+** Manual installation
+
+Perform the steps below
+
 ```
 sudo apt-get install -y python-pip python-apt git-core build-essential python-dev libxml2-dev libxslt-dev curl
 sudo apt-get install software-properties-common python-software-properties
