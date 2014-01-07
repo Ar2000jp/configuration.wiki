@@ -18,7 +18,7 @@ reboot
 Please read the contents of the script before running this to ensure you are aware of everything it will do; it is quite extensive.  The script requires that the running user can run commands as root via sudo.
 
 ```
-wget https://raw.github.com/edx/configuration/67aad4211290b9e418521f738a9164514c2e5960/util/install/vagrant.sh -O - | bash
+wget https://raw.github.com/edx/configuration/577971d472ffc50f83820d139194dc3b6353f778/util/install/vagrant.sh -O - | bash
 ```
 
   * Manual installation
