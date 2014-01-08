@@ -5,9 +5,9 @@ The following server requirements will be fine for supporting hundreds of regist
 _Note that our single server install runs mysql, memcache, mongo, and all of the edX servers on a single server.  In production configurations we recommend that these services run on different servers and that a load balancer is added for redundancy.  Setting up production configurations is beyond the scope of this wiki page._
 
 * **Ubuntu 12.04**
-* **Minimum 2GB of memory, 50GB recommended for production servers**
+* **Minimum 2GB of memory, 4GB recommended for production servers**
 * **At least one 2.00GHz CPU or EC2 compute unit**
-* **Minimum 25GB of disk, 50GB recommended for production servers**
+* **Minimum 25GB of free disk, 50GB recommended for production servers**
 
 For hosting in Amazon we recommend an m1.medium server, see http://aws.amazon.com/ec2/pricing 
 
