@@ -2,7 +2,7 @@
 
 The following server requirements will be fine for supporting hundreds of registered student on a single server.  
 
-_Note that our single server install runs mysql, memcache, mongo, and all of the edX services (lms, studio, forums, ora/discern) on a single server.  In production configurations we recommend that these services run on different servers and that a load balancer is added for redundancy.  Setting up production configurations is beyond the scope of this wiki page._
+_Note: This will runs mysql, memcache, mongo, and all of the edX services (lms, studio, forums, ora/discern) on a single server.  In production configurations we recommend that these services run on different servers and that a load balancer is added for redundancy.  Setting up production configurations is beyond the scope of this wiki page._
 
 * **Ubuntu 12.04**
 * **Minimum 2GB of memory, 4GB recommended for production servers**
