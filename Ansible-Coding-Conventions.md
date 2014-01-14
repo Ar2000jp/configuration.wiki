@@ -74,7 +74,7 @@ edxapp_gem_bin: "{{ edxapp_gem_root }}/bin"
 
 ### Role naming conventions 
 
-* Role names - Terse, one word if possible,  user underscores if necessary.
+* Role names - Terse, one word if possible,  use underscores if necessary.
 * Role task names - Terse, descriptive, spaces are OK and should be prefixed with the role name.
 * Role handlers - Terse, descriptive, spaces are OK and should be prefixed with the role name
 
