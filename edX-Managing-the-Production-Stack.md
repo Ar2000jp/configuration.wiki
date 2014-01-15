@@ -42,7 +42,7 @@ Examples:
 * `sudo /edx/bin/update edx-platform master` - change edx-platform to use the latest on the master branch
 * `sudo /edx/bin/update cs_comments_service master` - change the forums service to use the latest on the master branch
 
-## Use a fork of edx-platform in place of the existing edx-platform repo
+## Using an edx-platform fork
 
 * `sudo rm -rf /edx/edxapp/edx-platform` - change the remote you need to remove the existing edx-platform checkout
 * Add the following line to `/edx/etc/server-vars.yml` - `edx_platform_repo: "https://github.com/<user>/edx-platform.git"`
