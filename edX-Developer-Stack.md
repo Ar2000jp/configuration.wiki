@@ -142,7 +142,7 @@ Don't know how to build task 'devstack'
 ```
     then you need to update your branch with the changes in origin/master.
 
-* Open a browser on your host machine and navigate to ``http://localhost:8000/`` to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
+* Open a browser on your host machine and navigate to ``http://localhost:8001/`` to load Studio.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
 
 * **OPTIONAL**: you can see what other commands are available on the server (such as creating users, collecting static files, etc) with:
 ```
