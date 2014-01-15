@@ -68,15 +68,15 @@ to your development machine's `/etc/hosts` file.  For example:
 ```
 $ cat /etc/hosts
 # Host Database
-127.0.0.1	localhost
-255.255.255.255	broadcasthost
+127.0.0.1   localhost
+255.255.255.255 broadcasthost
 ...
 $ # if preview.localhost doesn't already exist:
 $ sudo bash -c "echo '192.168.33.10  preview.localhost' >> /etc/hosts"
 $ cat /etc/hosts
 # Host Database
-127.0.0.1	localhost
-255.255.255.255	broadcasthost
+127.0.0.1   localhost
+255.255.255.255 broadcasthost
 ...
 192.168.33.10  preview.localhost
 ```
@@ -245,7 +245,7 @@ you need to add `--settings=devstack` to the command.  (The default settings ass
 ```
 pymongo.errors.ConnectionFailure: could not connect to localhost:27017: [Errno 111] Connection refused
 ```
-Then, from a *vagrant* user shell, you should `cd /edx/var/mongo/mongodb`, `sudo rm mongod.lock`, and then `sudo start mongodb`.  (You get this error if you shut down an instance of lms/studio/etc without letting Mongo delete its lock; this lets you forcibly delete the lock so you can run the server again.)
+Then, from a *vagrant* user shell, you should `sudo rm /edx/var/mongo/mongodb/mongod.lock`, and then `sudo start mongodb`.  (You get this error if you shut down an instance of lms/studio/etc without letting Mongo delete its lock; this lets you forcibly delete the lock so you can run the server again.)
 
 * **Ubuntu**: if you see this message:
 ```
