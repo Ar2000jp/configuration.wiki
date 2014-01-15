@@ -10,7 +10,7 @@ login to the server and change to the `/edx/app/edxapp/edx-platform` directory t
 * list all manage.py commands - `sudo /edx/bin/python.edxapp ./manage.py lms --settings aws help`
 * create a new user - `sudo /edx/bin/python.edxapp ./manage.py lms --settings aws create_user -e user@example.com`
 
-See the help and `help <cmd>` for more information!
+See `help` and `help <cmd>` for more information!
 
 
 ## See what services are running
