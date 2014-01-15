@@ -1,7 +1,5 @@
 **NOTE**: This is only for the production stack configuration, not for devstack.
 
-# Troubleshooting
-
 # Managing the server
 
 ## See what services are running
@@ -49,6 +47,29 @@ Examples:
 * `sudo /edx/bin/update edx-platform master` - update edx-platform using the forked repo
 
 
+
+# Troubleshooting 
+## Unable to connect to the LMS
+
+Check to see if nginx is running:
+
+* `sudo service nginx status`
+* `sudo service nginx start`
+
+NGINX logs are located in `/edx/var/log/nginx`
+NGINX configurations are located in `/edx/app/nginx/sites-enabled`
+
+
+Check to see if the lms/cms is running
+
+* `sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf status edxapp:`
+
+
+
+## Log files
+
+* The production stack sends all application logs to rsyslog which writes config files to the `/edx/var/log` directory.
+* Supervisor logs stderr and stdout, its logs are located in `/edx/var/log/supervisor`
 
 
 # Common commands
