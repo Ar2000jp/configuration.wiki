@@ -29,7 +29,7 @@ Please see our Ansible [coding conventions](https://github.com/edx/configuration
 running on a single server in a production like configuration
 * [edX Ubuntu 12.04 installation](https://github.com/edx/configuration/wiki/edX-Ubuntu-12.04-Installation) - this will install edX on an existing Ubuntu 12.04 server
 
-**For the production stack configurations see [edX-Managing-the-Production-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack) for how to manage and update the server once it is running**
+*For the production stack configurations see [edX-Managing-the-Production-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack) for how to manage and update the server once it is running*
 
 
 # Other links
