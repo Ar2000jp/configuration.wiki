@@ -24,28 +24,4 @@ vagrant up
  * Note: The first time you create the virtual machine (VM) instance, Vagrant will download the base box, which is about 2GB.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
-# Updating the fullstack VM
-
-A script is included that will use our Ansible scripts to update any of the following repos:
-* forums
-* ease
-* discern
-* xqueue
-* xserver
-* edx-platform
-* configuration
-* edx-ora
-
-```
-# cd /edx/bin
-# ./update -h
-
-    Usage: update <repo> <version>
-            -v        add verbosity to edx_ansible run
-            -h        this
-
-    <repo> - must be one of [forums,ease,discern,xqueue,xserver,edx-platform,configuration,edx-ora]
-    <version> - can be a commit or tag
-
-```
-Example: `./update edx-platform master`
+*See [edX-Managing-the-Production-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack) for how to manage and update the server once it is running*
