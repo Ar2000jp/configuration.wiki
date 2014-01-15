@@ -46,10 +46,18 @@ Examples:
 * Add the following line to `/edx/etc/server-vars.yml` - `edx_platform_repo: "https://github.com/<user>/edx-platform.git"`
 * `sudo /edx/bin/update edx-platform master` - update edx-platform using the forked repo
 
+## Compile assets manually
 
+To compile javascript and css outside of the update script run the following commands:
 
-## Troubleshooting 
-### Unable to connect to the LMS
+* `sudo -u edxapp bash`
+* `source /edx/app/edxapp/edxapp_env`
+* `cd /edx/app/edxapp/edx-platform`
+* rake lms:gather_assets:aws
+* rake cms:gather_assets:aws
+
+# Troubleshooting 
+## Unable to connect to the LMS
 
 Check to see if nginx is running:
 
@@ -66,17 +74,8 @@ Check to see if the lms/cms is running
 
 
 
-### Log files
+## Log files
 
 * The production stack sends all application logs to rsyslog which writes config files to the `/edx/var/log` directory.
 * Supervisor logs stderr and stdout, its logs are located in `/edx/var/log/supervisor`
 
-## Compile assets manually
-
-To compile javascript and css outside of the update script run the following commands:
-
-* `sudo -u edxapp bash`
-* `source /edx/app/edxapp/edxapp_env`
-* `cd /edx/app/edxapp/edx-platform`
-* rake lms:gather_assets:aws
-* rake cms:gather_assets:aws
