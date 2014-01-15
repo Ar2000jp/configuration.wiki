@@ -1,10 +1,10 @@
 **NOTE**: This is only for the production stack configuration, not for devstack.
 
-= Troubleshooting =
+# Troubleshooting
 
-= Managing the server =
+# Managing the server
 
-== See what services are running ==
+## See what services are running
 
 `sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf`
 
@@ -30,22 +30,22 @@ xqueue_consumer                  RUNNING    pid 19860, uptime 0:00:04
 xserver                          RUNNING    pid 19854, uptime 0:00:04
 ```
 
-== restarting the LMS and CMS ==
+## Restarting the LMS and CMS
 
 `sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf restart edxapp:
 
-== restarting the workers ==
+## Restarting the workers
 
 `sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf restart edxapp_worker:
 
-== Updating Versions using edX repos ==
+## Updating Versions using edX repos
 
 Use the `/edx/bin/update` to update repo versions on the server.
 Examples:
 * `sudo /edx/bin/update edx-platform master` - change edx-platform to use the latest on the master branch
 * `sudo /edx/bin/update cs_comments_service master` - change the forums service to use the latest on the master branch
 
-== Use a fork of edx-platform in place of the existing edx-platform repo ==
+## Use a fork of edx-platform in place of the existing edx-platform repo
 
 * `sudo rm -rf /edx/edxapp/edx-platform` - change the remote you need to remove the existing edx-platform checkout
 * Add the following line to `/edx/etc/server-vars.yml` - `edx_platform_repo: "https://github.com/<user>/edx-platform.git"`
@@ -54,4 +54,4 @@ Examples:
 
 
 
-= Common commands = 
+# Common commands
