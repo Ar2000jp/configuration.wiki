@@ -91,27 +91,28 @@ sudo su edxapp
 ```
 *This will source the edxapp environment (`/edx/app/edxapp/edxapp_env`) so that the venv python, rbenv ruby and rake are in your search path.  It will also set the current working directory to the edx-platform repository (`/edx/app/edxapp/edx-platform`).*
 
-* Update Python and Ruby requirements:
-```
-pip install -r requirements/edx/base.txt 
-bundle install
-```
-*(You need to run this the first time you start the server and when Python or Ruby requirements change.)*
 
-* Compile Sass and CoffeeScript:
+* Update Python/Ruby requirements, compile Sass/CoffeeScript, and start the server:
 ```
-rake assets[lms,devstack]
+rake devstack[lms]
 ```
-*(You need to run this the first time you start the server and when Sass or CoffeeScript files change.)*
 
-* Start the server
+    There is a faster version of this command that starts the server without updating requirements or compiling assets.   To ONLY start the server:
 ```
-./manage.py lms runserver --settings=devstack 0.0.0.0:8000
+rake devstack:start[lms]
 ```
+
+    **NOTE**: The above commands were added to edx-platform on January 7, 2014.  If you see this error message:
+```
+rake aborted!
+Don't know how to build task 'devstack'
+```
+    then you need to update your branch with the changes in origin/master.
+
 
 * Open a browser on your host machine and navigate to ``http://localhost:8000/`` to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
 
-  * **OPTIONAL** - you can see what other commands are available on the server (such as creating users, collecting static files, etc) with:
+* **OPTIONAL**: you can see what other commands are available on the server (such as creating users, collecting static files, etc) with:
 ```
 ./manage.py lms -h --settings=devstack
 ```
@@ -124,27 +125,26 @@ sudo su edxapp
 ```
 *This will source the edxapp environment (`/edx/app/edxapp/edxapp_env`) so that the venv python, rbenv ruby and rake are in your search path.  It will also set the current working directory to the edx-platform repository (`/edx/app/edxapp/edx-platform`).*
 
-* Update Python and Ruby requirements.
+* Update Python/Ruby requirements, compile Sass/CoffeeScript, and start the server:
 ```
-pip install -r requirements/edx/base.txt 
-bundle install
-```
-*(You need to run this the first time you start the server and when Python or Ruby requirements change.)*
-
-* Compile Sass and CoffeeScript:
-```
-rake assets[cms,devstack]
-```
-*(You need to run this the first time you start the server and when Sass or CoffeeScript files change.)*
-
-* Start the server
-```
-./manage.py cms runserver --settings=devstack 0.0.0.0:8001
+rake devstack[studio]
 ```
 
-* Open a browser on your host machine and navigate to ``http://localhost:8001/`` to load Studio.  (Vagrant will forward port 8001 to the Studio server running in the VM.)
+    There is a faster version of this command that starts the server without updating requirements or compiling assets.   To ONLY start the server:
+```
+rake devstack:start[studio]
+```
 
-  * **OPTIONAL** - you can see what other commands are available on the server (such as creating users, collecting static files, etc) with:
+    **NOTE**: The above commands were added to edx-platform on January 7, 2014.  If you see this error message:
+```
+rake aborted!
+Don't know how to build task 'devstack'
+```
+    then you need to update your branch with the changes in origin/master.
+
+* Open a browser on your host machine and navigate to ``http://localhost:8000/`` to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
+
+* **OPTIONAL**: you can see what other commands are available on the server (such as creating users, collecting static files, etc) with:
 ```
 ./manage.py cms -h --settings=devstack
 ```
