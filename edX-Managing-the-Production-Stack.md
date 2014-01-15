@@ -48,8 +48,8 @@ Examples:
 
 
 
-# Troubleshooting 
-## Unable to connect to the LMS
+## Troubleshooting 
+### Unable to connect to the LMS
 
 Check to see if nginx is running:
 
@@ -66,10 +66,8 @@ Check to see if the lms/cms is running
 
 
 
-## Log files
+### Log files
 
 * The production stack sends all application logs to rsyslog which writes config files to the `/edx/var/log` directory.
 * Supervisor logs stderr and stdout, its logs are located in `/edx/var/log/supervisor`
 
-
-# Common commands
