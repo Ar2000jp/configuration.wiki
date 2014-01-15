@@ -71,3 +71,12 @@ Check to see if the lms/cms is running
 * The production stack sends all application logs to rsyslog which writes config files to the `/edx/var/log` directory.
 * Supervisor logs stderr and stdout, its logs are located in `/edx/var/log/supervisor`
 
+## Compile assets manually
+
+To compile javascript and css outside of the update script run the following commands:
+
+* `sudo -u edxapp bash`
+* `source /edx/app/edxapp/edxapp_env`
+* `cd /edx/app/edxapp/edx-platform`
+* rake lms:gather_assets:aws
+* rake cms:gather_assets:aws
