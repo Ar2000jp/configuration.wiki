@@ -1,6 +1,17 @@
 **NOTE**: This is only for the production stack configuration, not for devstack.
 
+
 # Managing the server
+
+## Using manage.py
+
+login to the server and change to the `/edx/app/edxapp/edx-platform` directory to use manage.py
+
+* list all manage.py commands - `sudo /edx/bin/python.edxapp ./manage.py lms --settings aws help`
+* create a new user - `sudo /edx/bin/python.edxapp ./manage.py lms --settings aws create_user -e user@example.com`
+
+See the help and `help <cmd>` for more information!
+
 
 ## See what services are running
 
@@ -78,4 +89,3 @@ Check to see if the lms/cms is running
 
 * The production stack sends all application logs to rsyslog which writes config files to the `/edx/var/log` directory.
 * Supervisor logs stderr and stdout, its logs are located in `/edx/var/log/supervisor`
-
