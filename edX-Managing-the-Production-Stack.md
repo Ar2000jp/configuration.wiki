@@ -30,13 +30,10 @@ xqueue_consumer                  RUNNING    pid 19860, uptime 0:00:04
 xserver                          RUNNING    pid 19854, uptime 0:00:04
 ```
 
-## Restarting the LMS and CMS
+## Restarting Services
 
-`sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf restart edxapp:
-
-## Restarting the workers
-
-`sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf restart edxapp_worker:
+* LMS/CMS - `sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf restart edxapp:`
+* Workers - `sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf restart edxapp_worker:`
 
 ## Updating Versions using edX repos
 
