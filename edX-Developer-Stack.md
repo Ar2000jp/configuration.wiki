@@ -266,7 +266,7 @@ you need to add `--settings=devstack` to the command.  (The default settings ass
 ```
 pymongo.errors.ConnectionFailure: could not connect to localhost:27017: [Errno 111] Connection refused
 ```
-Then, from a *vagrant* user shell, you should `sudo rm /edx/var/mongo/mongodb/mongod.lock`, and then `sudo start mongodb`.  (You get this error if you shut down an instance of lms/studio/etc without letting Mongo delete its lock; this lets you forcibly delete the lock so you can run the server again.)
+Then, from a *vagrant* user shell, you should `sudo rm /edx/var/mongo/mongodb/mongod.lock`, and then `sudo start mongodb`.  (You get this error if the Vagrant instance does not shut down properly.  Use `vagrant halt` to safely stop the Vagrant instance.)
 
 * **Ubuntu**: if you see this message:
 ```
