@@ -23,7 +23,7 @@ Please see our Ansible [coding conventions](https://github.com/edx/configuration
 * For FAQ's, see:
   * devstack [Issues & Workarounds](edX-Developer-Stack#issues--workarounds) section;
   * [edX-Managing-the-Production-Stack](edX-Managing-the-Production-Stack);
-  * general information and faq's on the [edx-platform wiki](https://github.com/edx/edx-platform/wiki).
+  * general information and FAQ's on the [edx-platform wiki](https://github.com/edx/edx-platform/wiki).
 
 # Installation 
 
