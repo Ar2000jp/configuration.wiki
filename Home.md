@@ -21,7 +21,7 @@ Please see our Ansible [coding conventions](https://github.com/edx/configuration
 * The Mailing list 'edx-code' on googlegroups.
 * The IRC is '#edx-code' on freenode.
 * For FAQ's, see:
-  * devstack [Issues & Workarounds](edX-Developer-Stack#issues--workarounds) section);
+  * devstack [Issues & Workarounds](edX-Developer-Stack#issues--workarounds) section;
   * [edX-Managing-the-Production-Stack](edX-Managing-the-Production-Stack);
   * General information and faq's on the [edx-platform wiki](https://github.com/edx/edx-platform/wiki).
 
