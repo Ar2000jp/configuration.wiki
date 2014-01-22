@@ -24,47 +24,46 @@ sudo apt-get upgrade -y
 reboot
 ```
 
-* One step installation
+  * One step installation
 
-Please read the contents of the script before running this to ensure you are aware of everything it will do; it is quite extensive.  The script requires that the running user can run commands as root via sudo.
+    Please read the contents of the script before running this to ensure you are aware of everything it will do; it is quite extensive.  The script requires that the running user can run commands as root via sudo.
 
-```
+    ```
 wget https://raw.github.com/edx/configuration/577971d472ffc50f83820d139194dc3b6353f778/util/install/vagrant.sh -O - | bash
-```
+    ```
 
   * Manual installation
 
-Perform the steps below
+    Perform the steps below
 
-```
+    ```
 sudo apt-get install -y python-pip python-apt git-core build-essential python-dev libxml2-dev libxslt-dev curl
 sudo apt-get install -y software-properties-common python-software-properties
 sudo apt-get install -y python-pip python-dev build-essential
 wget https://bitbucket.org/pypa/setuptools/raw/0.8/ez_setup.py -O - | sudo python
 sudo pip install --upgrade pip
 sudo pip install --upgrade virtualenv
-```
+    ```
 
-* On the new server, clone the configuration repo:
+      On the new server, clone the configuration repo:
 
-```
+      ```
 cd /var/tmp
 git clone https://github.com/edx/configuration
-```
+      ```
 
-* Install the ansible requirements
+      Install the ansible requirements
 
-```
+      ```
 cd /var/tmp/configuration
 sudo pip install -r requirements.txt
-```
+      ```
 
-* Run the edx_sandbox.yml playbook in the configuration/playbooks directory
-
-```
+      Run the edx_sandbox.yml playbook in the configuration/playbooks directory
+        ```
 cd /var/tmp/configuration/playbooks
 sudo ansible-playbook -c local ./edx_sandbox.yml -i "localhost,"
-```
+        ```
 
 **Note: If you are running on an older version of the configuration repo, use the variable 'edx_platform_commit' instead.**
 
