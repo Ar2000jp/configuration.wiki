@@ -4,7 +4,7 @@ Ansible Coding Conventions
 ## General
 
 * YAML files - All yaml files should use 2 space indents and end with `.yml`
-* Variables - Use jinja variable syntax over deprecated variable syntax.  '{{ var }}' not `$var`
+* Variables - Use jinja variable syntax over deprecated variable syntax.  `{{ var }}` not `$var`
 * Use spaces around jinja variable names. `{{ var }}` not `{{var}}`
 * Variables that are environment specific and that need to be overridden should be in ALL CAPS.
 * Variables that are internal to the role should be lowercase.
