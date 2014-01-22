@@ -48,30 +48,26 @@ sudo pip install --upgrade virtualenv
 ```
 
 * On the new server, clone the configuration repo:
+
 ```
-
 cd /var/tmp
-
 git clone https://github.com/edx/configuration
-
 ```
 
 * Install the ansible requirements
+
 ```
-
 cd /var/tmp/configuration
-
 sudo pip install -r requirements.txt
-
 ```
 
 * Run the edx_sandbox.yml playbook in the configuration/playbooks directory
-```
 
+```
 cd /var/tmp/configuration/playbooks
 sudo ansible-playbook -c local ./edx_sandbox.yml -i "localhost,"
-
 ```
+
 **Note: If you are running on an older version of the configuration repo, use the variable 'edx_platform_commit' instead.**
 
 * Note: If you get npm Error: failed to fetch from registry: coffee-script, put
