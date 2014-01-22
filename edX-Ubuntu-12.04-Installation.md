@@ -29,7 +29,7 @@ reboot
     Please read the contents of the script before running this to ensure you are aware of everything it will do; it is quite extensive.  The script requires that the running user can run commands as root via sudo.
 
     ```
-wget https://raw.github.com/edx/configuration/577971d472ffc50f83820d139194dc3b6353f778/util/install/vagrant.sh -O - | bash
+wget https://raw2.github.com/edx/configuration/master/util/install/vagrant.sh -O - | bash
     ```
 
   * Manual installation
@@ -37,9 +37,7 @@ wget https://raw.github.com/edx/configuration/577971d472ffc50f83820d139194dc3b63
     Perform the steps below
 
     ```
-sudo apt-get install -y python-pip python-apt git-core build-essential python-dev libxml2-dev libxslt-dev curl
-sudo apt-get install -y software-properties-common python-software-properties
-sudo apt-get install -y python-pip python-dev build-essential
+sudo apt-get install -y build-essential software-properties-common python-software-properties curl git-core libxml2-dev libxslt1-dev python-pip python-apt python-dev
 wget https://bitbucket.org/pypa/setuptools/raw/0.8/ez_setup.py -O - | sudo python
 sudo pip install --upgrade pip
 sudo pip install --upgrade virtualenv
