@@ -87,6 +87,16 @@ Check to see if the lms/cms is running
 * `sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf status edxapp:`
 
 
+Kill all webserver process and restart
+
+* `sudo nginx stop`
+* `sudo supervisor stop`
+* `sudo supervisor.devpi stop`
+* `pkill -u www-data`
+* `sudo nginx start`
+* `sudo supervisor start`
+* `sudo supervisor.devpi start`
+
 
 ## Log files
 
