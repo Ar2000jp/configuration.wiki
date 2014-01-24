@@ -67,8 +67,8 @@ To compile javascript and css outside of the update script run the following com
 * `sudo -u edxapp bash`
 * `source /edx/app/edxapp/edxapp_env`
 * `cd /edx/app/edxapp/edx-platform`
-* rake lms:gather_assets:aws
-* rake cms:gather_assets:aws
+* `rake lms:gather_assets:aws`
+* `rake cms:gather_assets:aws`
 
 # Troubleshooting 
 ## Unable to connect to the LMS
