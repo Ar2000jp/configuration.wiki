@@ -268,6 +268,13 @@ pymongo.errors.ConnectionFailure: could not connect to localhost:27017: [Errno 1
 ```
 Then, from a *vagrant* user shell, you should `sudo rm /edx/var/mongo/mongodb/mongod.lock`, and then `sudo start mongodb`.  (You get this error if the Vagrant instance does not shut down properly.  Use `vagrant halt` to safely stop the Vagrant instance.)
 
+* If you see a database error something like this when running the server:
+```
+DatabaseError: (1146, "Table 'edxapp.dark_lang_darklangconfig' doesn't exist")
+```
+
+Then this means that your database is outdated and needs to be migrated. From a *vagrant* user shell, you should `./manage.py lms syncdb --migrate --settings=devstack`, and then do the same thing for Studio with `./manage.py cms syncdb --migrate --settings=devstack`.
+
 * **Ubuntu**: if you see this message:
 ```
 * It appears your machine doesn't support NFS, or there is not an
