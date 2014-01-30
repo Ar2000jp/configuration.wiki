@@ -31,6 +31,7 @@ Before installing and using the edX Developer Stack, you should:
 $ cd $HOME/my-workspace/my-edx-workspace
 $ # This is where you have previously 'git cloned' these repositories:
 $ ls -F
+$ #  You might optionally need to rename edx-ora to ora
 cs_comments_service/   edx-platform/   ora/
 $ # Now, set the environment for vagrant
 $ # (you may want to put this in a file, and 'source' it instead)
