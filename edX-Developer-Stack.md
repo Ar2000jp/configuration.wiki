@@ -112,6 +112,14 @@ Don't know how to build task 'devstack'
     *Note*, however, that if you are building with any environment other than `devstack`, you
     will need to use the commands below.
 
+* The latest version of devstack has the demo course pre-loaded and dummy accounts, you can login to the website as:
+```
+ staff@example.com / edx
+ verified@example.com / edx
+ audit@example.com /edx
+ honor@example.com /edx
+```
+
 * If you are bringing up LMS with your custom configuration (I'll call it `devstack_mod`, but you name yours as you require):
 
   * On first server bringup, or when Python or Ruby requirements change:
