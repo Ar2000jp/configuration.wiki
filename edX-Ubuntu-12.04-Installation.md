@@ -4,6 +4,7 @@
 * After launching the server you can connect to the LMS on **port 80** and Studio on **port 18010**
 * The default login is user: staff@example.com password: edx
 
+*Once the server is launched see [edX-Managing-the-Production-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack) for how to manage and update the server once it is running*
 
 ## Hardware requirements
 
