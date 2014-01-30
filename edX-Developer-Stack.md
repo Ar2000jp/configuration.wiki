@@ -187,7 +187,7 @@ bundle install
 
 * Start the server
 ```
-ruby app.rb
+ruby app.rb -p 18080
 ```
 
 * Access the API at ``localhost:4567`` (Vagrant will forward port 4567 to the Forum server running in the VM.)
