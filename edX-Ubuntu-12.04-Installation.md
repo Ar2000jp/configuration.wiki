@@ -1,4 +1,3 @@
-
 ## Running the openedx platform on a single server in AWS
 
 * The latest public AMI is **ami-dbd0eeb2**.  We recommend selecting an m1.medium instance.
@@ -22,7 +21,7 @@ For hosting in Amazon we recommend an m1.medium server, see http://aws.amazon.co
 
 Community Ubuntu AMIs have 8GB on the root directory, make sure to expand it before installing.
 
-## Installing edX on a single Ubuntu 12.04 (Precise) server
+## Installing edX on a single Ubuntu 12.04 (Precise) server from scratch
 
 ***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. 
 
