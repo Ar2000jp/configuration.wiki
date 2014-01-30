@@ -3,12 +3,13 @@
 
 # Managing the server
 
-## Using manage.py
+## manage.py commands
 
-login to the server and change to the `/edx/app/edxapp/edx-platform` directory to use manage.py
+_login to the server and change to the `/edx/app/edxapp/edx-platform` directory to use manage.py_
 
-* list all manage.py commands - `sudo /edx/bin/python.edxapp ./manage.py lms --settings aws help`
-* create a new user - `sudo /edx/bin/python.edxapp ./manage.py lms --settings aws create_user -e user@example.com`
+* **list all manage.py commands** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws help`
+* **create a new user** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws create_user -e user@example.com`
+* **launch the django shell** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws shell -e user@example.com`
 
 See `help` and `help <cmd>` for more information!
 
