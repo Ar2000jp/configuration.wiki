@@ -89,11 +89,11 @@ Check to see if the lms/cms is running
 
 Kill all webserver processes and restart
 
-* `sudo service nginx stop`
+* `sudo nginx stop`
 * `sudo supervisor stop`
 * `sudo supervisor.devpi stop`
 * `sudo pkill -u www-data`
-* `sudo service nginx start`
+* `sudo nginx start`
 * `sudo supervisor start`
 * `sudo supervisor.devpi start`
 
