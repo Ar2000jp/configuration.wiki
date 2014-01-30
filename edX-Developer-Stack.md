@@ -288,10 +288,13 @@ you need to install nfs using this command:
 ```
 sudo apt-get install nfs-common nfs-kernel-server
 ```
-
 * If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox (4.3.2 seems to solve this on OS/X Mavericks).
 
-* If you are working on an Ubuntu workstation and your home directory is encrypted you will likely run into NFS problems. To work around the issue set `VAGRANT_MOUNT_BASE` to a dir outside the encrypted volume.
+* **Ubuntu**: if you see this message:
+```
+exportfs: Warning: ... does not support NFS export.
+```
+If you are working on an Ubuntu workstation and your home directory is encrypted you will likely run into NFS problems. To work around the issue set `VAGRANT_MOUNT_BASE` to a dir outside the encrypted volume.
 
 * **Mac OS X**: Sometimes, NFS fails the first time you start Vagrant on Mac OS X.  If you see this message: 
 ```
