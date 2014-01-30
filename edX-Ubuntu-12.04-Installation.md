@@ -1,4 +1,13 @@
+
+## Running the openedx platform on a single server in AWS
+
+* The latest public AMI is **ami-dbd0eeb2**.  We recommend selecting an m1.medium instance.
+* After launching the server you can connect to the LMS on **port 80** and Studio on **port 18010**
+* The default login is user: staff@example.com password: edx
+
+
 ## Hardware requirements
+
 
 The following server requirements will be fine for supporting hundreds of registered student on a single server.  
 
