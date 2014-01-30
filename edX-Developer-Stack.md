@@ -308,3 +308,41 @@ then reload and re-provision the instance using these commands:
 vagrant reload
 vagrant provision
 ```
+
+
+
+
+
+
+* **Signing up a new user (activation message problems)**:
+
+When signing up as a new user, this message is shown in the browser:
+
+
+     We need to verify your email address
+
+     Almost there! In order to complete your sign up we need you to verify your email address. 
+     An activation message and next steps should be waiting for you there. 
+
+
+However, when running the stack locally, there is no email message sent. Rather the message comes out on the console, giving the activation key to use:
+
+     Thank you for signing up for edX Studio! To activate your account, please copy and paste this address 
+     into your web browser's address bar:
+
+            http://localhost/activate/0699e17df6024fb382fadfabed100691
+
+     If you didn't request this, you don't need to do anything; you won't receive any more email from us. Please do 
+     not reply to this e-mail; if you require assistance, check the help section of the edX web site. 
+
+Using the domain address ‘http://localhost/activate/… may not work when you copy this address into the web browser’s address field as instructed. if a ’Server not found’ message comes up in the browser, substitute 
+
+     http://127.0.0.1:8001
+
+for localhost. For example:
+
+     http://localhost/activate/a19de8c6330f4213ac3313c147297990
+
+becomes
+
+     http://127.0.0.1:8001/activate/a19de8c6330f4213ac3313c147297990
