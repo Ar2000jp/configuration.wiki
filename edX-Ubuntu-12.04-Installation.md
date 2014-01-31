@@ -1,6 +1,11 @@
 ## Running the openedx platform on a single server in AWS
 
-* The latest public AMI is **ami-dbd0eeb2** (available in the N. Virginia AWS region).  We recommend selecting an m1.medium instance.
+* The latest public AMIs are available in the following regions:
+    * us-east-1: **ami-dbd0eeb2**
+    * eu-west-1: **ami-aab442dd**
+    * ap-southeast-1: **ami-9c7a2cce**
+    * us-west-1: **ami-704d7035**
+* We recommend selecting an m1.medium instance.
 * After launching the server you can connect to the LMS on **port 80** and Studio on **port 18010**
 * The default login is user: staff@example.com password: edx
 
