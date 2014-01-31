@@ -16,7 +16,7 @@ See `help` and `help <cmd>` for more information!
 
 ## See what services are running
 
-`sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf`
+`sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf status`
 
 you should see something like the following:
 ```
