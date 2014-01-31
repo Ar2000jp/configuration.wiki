@@ -11,7 +11,10 @@
 
 *Once the server is launched see [edX-Managing-the-Production-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack) for how to manage and update the server once it is running*
 
-## Hardware requirements
+
+## Installing edX on a single Ubuntu 12.04 (Precise) server from scratch
+
+### Hardware requirements
 
 
 The following server requirements will be fine for supporting hundreds of registered student on a single server.  
@@ -27,7 +30,8 @@ For hosting in Amazon we recommend an m1.medium server, see http://aws.amazon.co
 
 Community Ubuntu AMIs have 8GB on the root directory, make sure to expand it before installing.
 
-## Installing edX on a single Ubuntu 12.04 (Precise) server from scratch
+
+### Installation instructions
 
 ***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. 
 
