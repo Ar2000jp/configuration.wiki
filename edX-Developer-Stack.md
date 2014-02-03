@@ -25,19 +25,6 @@ Before installing and using the edX Developer Stack, you should:
 
 * Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) >= 4.2.12
 * Install [Vagrant >= 1.3.4](https://github.com/edx/configuration/wiki/Installing-Vagrant)
-
-  * **OPTIONAL** - set the `VAGRANT_MOUNT_BASE` env var which sets the base dir for the edx-platform and cs_comments_service.  By default it will be wherever you run `vagrant up`.  *Example:*
-```
-$ cd $HOME/my-workspace/my-edx-workspace
-$ # This is where you have previously 'git cloned' these repositories:
-$ ls -F
-$ #  You might optionally need to rename edx-ora to ora
-cs_comments_service/   edx-platform/   ora/
-$ # Now, set the environment for vagrant
-$ # (you may want to put this in a file, and 'source' it instead)
-$ export VAGRANT_MOUNT_BASE=$PWD
-```
-
 * Download the Vagrantfile and create the Vagrant instance:
 ```
 mkdir devstack
@@ -80,6 +67,18 @@ $ cat /etc/hosts
 255.255.255.255 broadcasthost
 ...
 192.168.33.10  preview.localhost
+```
+
+  * **OPTIONAL** - if you wish to customize the location of the source code that gets cloned during devstack provisioning, or if you prefer to work on source trees that already exist on your system, you can set the `VAGRANT_MOUNT_BASE` env var, which sets the base dir for the edx-platform and cs_comments_service.  By default it will be wherever you run `vagrant up`.  *Example:*
+```
+$ cd $HOME/my-workspace/my-edx-workspace
+$ # This is where you have previously 'git cloned' these repositories:
+$ ls -F
+$ #  You might optionally need to rename edx-ora to ora
+cs_comments_service/   edx-platform/   ora/
+$ # Now, set the environment for vagrant
+$ # (you may want to put this in a file, and 'source' it instead)
+$ export VAGRANT_MOUNT_BASE=$PWD
 ```
 
 # Using the edX devstack
