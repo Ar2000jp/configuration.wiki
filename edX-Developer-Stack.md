@@ -85,33 +85,24 @@ $ export VAGRANT_MOUNT_BASE=$PWD
 
 ## LMS Workflow
 
-* Within the VM instance, switch to the edxapp account:
+Within the VM instance, switch to the edxapp account:
 ```
 sudo su edxapp
 ```
 *This will source the edxapp environment (`/edx/app/edxapp/edxapp_env`) so that the venv python, rbenv ruby and rake are in your search path.  It will also set the current working directory to the edx-platform repository (`/edx/app/edxapp/edx-platform`).*
 
-* If you are running the developer stack with the standard environment file, `lms/envs/devstack.py`, then you can use these single commands:
-
-  * Update Python/Ruby requirements, compile Sass/CoffeeScript, and start the server:
+If you are running the developer stack with the standard environment file, `lms/envs/devstack.py`, then you can use this command:
 ```
 rake devstack[lms]
 ```
-
-  * Alternately, to start the server without updating requirements or compiling assets (faster):
+There is a faster version of this command that starts the server without updating requirements or compiling assets.   To ONLY start the server:
 ```
 rake devstack:start[lms]
 ```
-    **NOTE**: The above commands were added to edx-platform on January 7, 2014.  If you see this error message:
-```
-rake aborted!
-Don't know how to build task 'devstack'
-```
-    then you need to update your branch with the changes in origin/master.
-    *Note*, however, that if you are building with any environment other than `devstack`, you
-    will need to use the commands below.
 
-* The latest version of devstack has the demo course pre-loaded and dummy accounts, you can login to the website as:
+Open a browser on your host machine and navigate to ``http://localhost:8000/`` to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
+
+The latest version of devstack has the demo course pre-loaded and dummy accounts, you can login to the website as:
 ```
  staff@example.com / edx
  verified@example.com / edx
@@ -119,7 +110,7 @@ Don't know how to build task 'devstack'
  honor@example.com /edx
 ```
 
-* If you are bringing up LMS with your custom configuration (I'll call it `devstack_mod`, but you name yours as you require):
+If you are bringing up LMS with your custom configuration (I'll call it `devstack_mod`, but you name yours as you require):
 
   * On first server bringup, or when Python or Ruby requirements change:
 ```
@@ -139,13 +130,9 @@ rake assets[lms,devstack_mod]
    *Note*:  `./manage.py lms -h --settings=devstack_mod` will show other available commands on the server.
 
 
-* Open a browser on your host machine and navigate to ``http://localhost:8000/`` to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
-
-
-
 ## Studio Workflow
 
-* Within the VM instance, switch to the edxapp account:
+Within the VM instance, switch to the edxapp account:
 ```
 sudo su edxapp
 ```
@@ -154,24 +141,16 @@ sudo su edxapp
 **Note:** the following steps are for running with the standard configuration file.
 To run Studio with a custom configuration, follow the instructions as for LMS, above, replacing `lms` with `cms` in the commands.
 
-* Update Python/Ruby requirements, compile Sass/CoffeeScript, and start the server:
+If you are running the developer stack with the standard environment file, `cms/envs/devstack.py`, then you can use this command:
 ```
 rake devstack[studio]
 ```
-
-    There is a faster version of this command that starts the server without updating requirements or compiling assets.   To ONLY start the server:
+There is a faster version of this command that starts the server without updating requirements or compiling assets.   To ONLY start the server:
 ```
 rake devstack:start[studio]
 ```
 
-    **NOTE**: The above commands were added to edx-platform on January 7, 2014.  If you see this error message:
-```
-rake aborted!
-Don't know how to build task 'devstack'
-```
-    then you need to update your branch with the changes in origin/master.
-
-* Open a browser on your host machine and navigate to ``http://localhost:8001/`` to load Studio.  (Vagrant will forward port 800 to the Studio server running in the VM.)
+Open a browser on your host machine and navigate to ``http://localhost:8001/`` to load Studio.  (Vagrant will forward port 800 to the Studio server running in the VM.)
 
 * **OPTIONAL**: you can see what other commands are available on the server (such as creating users, collecting static files, etc) with:
 ```
