@@ -336,3 +336,14 @@ for localhost. For example:
 becomes
 
      http://127.0.0.1:8001/activate/a19de8c6330f4213ac3313c147297990
+
+
+* **Rake: No such file or directory**: If you see this error message in the console:
+```
+bash: /edx/app/edxapp/edx-platform/bin/rake: No such file or directory
+```
+then you probably used `git clean`, which deletes "binstubs" required to run Rake.  To re-create them, run:
+```
+bundle install --binstubs
+```
+from within the edx-platform directory.
