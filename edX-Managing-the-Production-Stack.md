@@ -10,6 +10,7 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
 * **list all manage.py commands** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws help`
 * **create a new user** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws create_user -e user@example.com`
 * **launch the django shell** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws shell -e user@example.com`
+* **run migrations** - `/edx/bin/python.edxapp manage.py lms syncdb --migrate --settings=aws`
 
 See `help` and `help <cmd>` for more information!
 
