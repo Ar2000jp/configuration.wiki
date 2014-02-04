@@ -98,6 +98,15 @@ Kill all webserver processes and restart
 * `sudo service supervisor start`
 * `sudo service supervisor.devpi start`
 
+Stop everything except the LMS and the CMS:
+
+* `sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf stop discern discern_celery forum ora ora_celery xqueue xqueue_consumer xserver`
+
+Tail all relevant log files while you try to connect to the LMS
+
+* `sudo tail -f /edx/var/log/{lms,cms,nginx}/*log`
+
+
 
 ## Log files
 
