@@ -88,7 +88,7 @@ Check to see if the lms/cms is running
 * `sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf status edxapp:`
 
 
-Kill all webserver processes and restart
+If you are still unable to connect to the LMS run the following commands:
 
 * `sudo service nginx stop`
 * `sudo service supervisor stop`
@@ -97,16 +97,10 @@ Kill all webserver processes and restart
 * `sudo service nginx start`
 * `sudo service supervisor start`
 * `sudo service supervisor.devpi start`
-
-Stop everything except the LMS and the CMS:
-
 * `sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf stop discern discern_celery forum ora ora_celery xqueue xqueue_consumer xserver`
-
-Tail all relevant log files while you try to connect to the LMS
-
 * `sudo tail -f /edx/var/log/{lms,cms,nginx}/*log`
 
-
+_While tailing the log files try to connect your browser to the LMS or Studio_
 
 ## Log files
 
