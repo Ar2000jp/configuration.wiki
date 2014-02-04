@@ -97,7 +97,11 @@ If you are still unable to connect to the LMS run the following commands:
 * `sudo service nginx start`
 * `sudo service supervisor start`
 * `sudo service supervisor.devpi start`
-* `sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf stop discern discern_celery forum ora ora_celery xqueue xqueue_consumer xserver`
+* stop everything except the LMS and CMS
+```
+sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf stop discern discern_celery \
+  forum ora ora_celery xqueue xqueue_consumer xserver
+```
 * `sudo tail -f /edx/var/log/{lms,cms,nginx}/*log`
 
 _While tailing the log files try to connect your browser to the LMS or Studio_
