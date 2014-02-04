@@ -111,16 +111,11 @@ The latest version of devstack has the demo course pre-loaded and dummy accounts
  honor@example.com /edx
 ```
 
-If you are bringing up LMS with your custom configuration (I'll call it `devstack_mod`, but you name yours as you require):
+If you are bringing up LMS with a custom configuration (I'll call it `devstack_mod`, but you name yours as you require):
 
-  * On first server bringup, or when Python or Ruby requirements change:
+  * Update requirements, and compile Sass and CoffeeScript:
 ```
-pip install -r requirements/edx/base.txt
-bundle install
-```
-  * Compile Sass and CoffeeScript:
-```
-rake assets[lms,devstack_mod]
+rake lms:gather_assets:devstack_mod
 ```
    *Note*:  `rake -T` will show other available commands
 
