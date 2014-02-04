@@ -72,7 +72,7 @@ $ cat /etc/hosts
   * **OPTIONAL** - if you wish to customize the location of the source code that gets cloned during devstack provisioning, or if you prefer to work on source trees that already exist on your system, you can set the `VAGRANT_MOUNT_BASE` env var, which sets the base dir for the edx-platform and cs_comments_service.  By default it will be wherever you run `vagrant up`.  *Example:*
 ```
 $ cd $HOME/my-workspace/my-edx-workspace
-$ # This is where you either you want vagrant provisioning to clone,
+$ # This is where you either want vagrant provisioning to clone,
 $ #  or you have existing repositories (although note that vagrant provision will overwrite them):
 $ ls -F
 $ #  You might optionally need to rename edx-ora to ora
