@@ -100,7 +100,7 @@ If you are still unable to connect to the LMS run the following commands:
 * stop everything except the LMS and CMS
 ```
 sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf stop discern discern_celery \
-  forum ora ora_celery xqueue xqueue_consumer xserver
+  forum ora ora_celery xqueue xqueue_consumer xserver edxapp_worker:
 ```
 * `sudo tail -f /edx/var/log/{lms,cms,nginx}/*log`
 
