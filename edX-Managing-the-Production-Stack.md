@@ -46,6 +46,9 @@ xserver                          RUNNING    pid 19854, uptime 0:00:04
 * LMS/CMS - `sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf restart edxapp:`
 * Workers - `sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf restart edxapp_worker:`
 
+(*Note:* the colon character `:` at the end of the line is mandatory!)
+
+
 ## Updating Versions using edX repos
 
 Use the `/edx/bin/update` to update repo versions on the server.
@@ -72,7 +75,7 @@ To compile javascript and css outside of the update script run the following com
 * `rake lms:gather_assets:aws`
 * `rake cms:gather_assets:aws`
 
-# Troubleshooting 
+# Troubleshooting
 ## Unable to connect to the LMS
 
 Check to see if nginx is running:
