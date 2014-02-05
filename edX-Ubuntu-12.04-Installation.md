@@ -17,7 +17,7 @@
 ### Hardware requirements
 
 
-The following server requirements will be fine for supporting hundreds of registered student on a single server.  
+The following server requirements will be fine for supporting hundreds of registered student on a single server.
 
 _Note: This will runs mysql, memcache, mongo, and all of the edX services (lms, studio, forums, ora/discern) on a single server.  In production configurations we recommend that these services run on different servers and that a load balancer is added for redundancy.  Setting up production configurations is beyond the scope of this wiki page._
 
@@ -26,14 +26,14 @@ _Note: This will runs mysql, memcache, mongo, and all of the edX services (lms, 
 * **At least one 2.00GHz CPU or EC2 compute unit**
 * **Minimum 25GB of free disk, 50GB recommended for production servers**
 
-For hosting in Amazon we recommend an m1.medium server, see http://aws.amazon.com/ec2/pricing 
+For hosting in Amazon we recommend an m1.medium server, see http://aws.amazon.com/ec2/pricing
 
 Community Ubuntu AMIs have 8GB on the root directory, make sure to expand it before installing.
 
 
 ### Installation instructions
 
-***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. 
+***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine.
 
 * Launch an Ubuntu 12.04 server and login to it as a user that has full sudo privileges. If you use EC2, use at least m1.large type with EBS and appropriate ~50 GB to the root user.
 
@@ -67,7 +67,7 @@ sudo pip install --upgrade virtualenv
 
       ```
 cd /var/tmp
-git clone https://github.com/edx/configuration
+git clone -b release https://github.com/edx/configuration
       ```
 
       Install the ansible requirements
