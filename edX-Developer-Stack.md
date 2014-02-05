@@ -207,20 +207,6 @@ Use `vagrant provision` to update the configuration and all repositories to the 
 
 ## Issues / Workarounds
 
-* If you are using empanada and get a message like this when running `vagrant up` for the first time, then run `vagrant provision`. This will reprovision the virtual machine with the latest configuration repo contents, instead of what was on the virtual server when the empanada image was cut.
-```
-TASK: [local_dev | create login scripts] ************************************** 
-fatal: [localhost] => input file not found at /edx/app/edx_ansible/edx_ansible/playbooks/roles/local_dev/templates/edxapp_bashrc.j2 or /edx/app/edx_ansible/edx_ansible/playbooks/edxapp_bashrc.j2
-
-FATAL: all hosts have already failed -- aborting
-
-PLAY RECAP ******************************************************************** 
-           to retry, use: --limit @/root/vagrant-devstack.retry
-
-localhost                  : ok=172  changed=64   unreachable=1    failed=0 
-```
-
-
 * If the `/edx/app/edx/edx-platform` directory in the Vagrant image is empty, it means the provisioning scripts did not complete successfully.  Try re-running the provisioning scripts using `vagrant provision`.
 
 * If `vagrant up` shows directories not existing, such as:
@@ -295,11 +281,6 @@ vagrant reload
 vagrant provision
 ```
 
-
-
-
-
-
 * **Signing up a new user (activation message problems)**:
 
 When signing up as a new user, this message is shown in the browser:
@@ -343,3 +324,17 @@ then you probably used `git clean`, which deletes "binstubs" required to run Rak
 bundle install --binstubs
 ```
 from within the edx-platform directory.
+
+* **Database migrations**: If you update the platform code, then when using the application you get an error message in your browser like this:
+```
+Exception Type:   DatabaseError
+Exception Value:  
+
+(1146, "Table 'edxapp.new_foo' doesn't exist")
+
+Exception Location:   /edx/app/edxapp/venvs/edxapp/local/lib/python2.7/site-packages/MySQLdb/connections.py in defaulterrorhandler, line 36
+```
+there have been database migrations that you need to perform. Note this will *not* destroy your data. You can use the following rake task:
+```
+rake resetdb[devstack]
+```
