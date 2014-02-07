@@ -175,6 +175,10 @@ ruby app.rb -p 18080
 * Access the API at ``localhost:4567`` (Vagrant will forward port 4567 to the Forum server running in the VM.)
 
 
+## Developing on devstack
+
+See [Developing on the edX Developer Stack](https://github.com/edx/edx-platform/wiki/Developing-on-the-edX-Developer-Stack) once you are ready to start developing on devstack.
+
 ## Running LMS/Studio Tests
 
 * Within the VM instance, switch to the ``edxapp`` account
