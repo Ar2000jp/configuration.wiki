@@ -201,7 +201,7 @@ rake test:js
 rake test:acceptance
 ```
 
-See [the docs on testing edx-platform](https://github.com/edx/edx-platform/blob/master/docs/internal/testing.md) for detailed information about writing and running tests.
+See [the docs on testing edx-platform](https://github.com/edx/edx-platform/blob/master/docs/en_us/internal/testing.md) for detailed information about writing and running tests.
 
 
 ## Updating Application Versions
