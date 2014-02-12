@@ -146,7 +146,7 @@ There is a faster version of this command that starts the server without updatin
 rake devstack:start[studio]
 ```
 
-Open a browser on your host machine and navigate to ``http://localhost:8001/`` to load Studio.  (Vagrant will forward port 800 to the Studio server running in the VM.)
+Open a browser on your host machine and navigate to ``http://localhost:8001/`` to load Studio.  (Vagrant will forward port 8001 to the Studio server running in the VM.)
 
 * **OPTIONAL**: you can see what other commands are available on the server (such as creating users, collecting static files, etc) with:
 ```
