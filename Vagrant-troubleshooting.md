@@ -82,16 +82,17 @@ Finally, from the `edx-platform` directory, run:
 $ vagrant destroy -f && vagrant up
 ```
 
-== Dealing with line endings and symlinks under Windows ==
+## Dealing with line endings and symlinks under Windows ##
 
 Under Windows, before running `vagrant up` you will need to:
-# Install a '''recent''' version of [http://cygwin.com/install.html cygwin]
-# Type the commands below from the Cygwin terminal
+* Install a '''recent''' version of [http://cygwin.com/install.html cygwin]
+* Type the commands below from the Cygwin terminal
 
 If this sounds a bit scary, note that you can use the [https://people.csail.mit.edu/ichuang/edx/ MITx Vagrant box] instead. It will be less handy to contribute to the code source, but that might be easier if all you want is to get up and running under Windows.
 
 To type the commands, go to the root `edx-platform` folder and enter:
 
+```
  # You need to run this from cygwin, not the Windows command-line (see above)
  git rm --cached -r . && git reset --hard
  git config --global alias.add-symlink '!__git_add_symlink(){ dst=$(echo "$2")/../$(echo "$1"); if [ -e "$dst" ]; then hash=$(echo "$1" | git hash-object -w --stdin); git update-index --add --cacheinfo 120000 "$hash" "$2"; git checkout -- "$2"; else echo "ERROR: Target $dst does not exist!"; echo "       Not creating invalid symlink."; fi; }; __git_add_symlink "$1" "$2"'
@@ -99,6 +100,7 @@ To type the commands, go to the root `edx-platform` folder and enter:
  git config --global alias.rm-symlinks '!__git_rm_symlinks(){ for symlink in `git ls-files -s | grep -E "^120000" | cut -f2`; do git rm-symlink "$symlink"; git update-index --assume-unchanged "$symlink"; done; }; __git_rm_symlinks'
  git config --global alias.checkout-symlinks '!__git_checkout_symlinks(){ POS=$'\''/'\''; DOS=$'\''\\\\'\''; for symlink in `git ls-files -s | grep -E "^120000" | cut -f2`; do git update-index --no-assume-unchanged "$symlink"; if [ -d "$symlink" ]; then dossymlink=${symlink//$POS/$DOS}; cmd //C rmdir //S //Q "$dossymlink"; fi; git  checkout -- "$symlink"; echo "Restored git symlink $symlink <<===>> `cat $symlink`"; done; }; __git_checkout_symlinks'
  git rm-symlinks
+```
 
 The first line will ensure all files have the proper line endings. By default, 
 git under Windows converts them to the Windows CRLF format, this will reset the 
