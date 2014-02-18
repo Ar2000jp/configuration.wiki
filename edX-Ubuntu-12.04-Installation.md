@@ -17,7 +17,7 @@
 ### Hardware requirements
 
 
-The following server requirements will be fine for supporting hundreds of registered student on a single server.
+The following server requirements will be fine for supporting hundreds of registered students on a single server.
 
 _Note: This will runs mysql, memcache, mongo, and all of the edX services (lms, studio, forums, ora/discern) on a single server.  In production configurations we recommend that these services run on different servers and that a load balancer is added for redundancy.  Setting up production configurations is beyond the scope of this wiki page._
 
