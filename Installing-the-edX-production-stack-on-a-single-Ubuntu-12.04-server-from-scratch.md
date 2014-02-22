@@ -1,4 +1,3 @@
-## Installing the edX production stacj on a single Ubuntu 12.04 (Precise) server from scratch
 
 ### Hardware requirements
 
