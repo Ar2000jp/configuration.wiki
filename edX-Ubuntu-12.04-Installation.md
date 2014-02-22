@@ -1,4 +1,4 @@
-This page describes how to install the [edX Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) on a single Ubuntu 12.04 server from scratch.
+This page describes how to install the [edX Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) on a single Ubuntu 12.04 server from scratch. For AWS installation using Amazon Machine Images, see [here](https://github.com/edx/configuration/wiki/Single-AWS-server-installation-using-Amazon-Machine-Image)
 
 ### Hardware requirements
 
