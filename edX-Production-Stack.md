@@ -11,7 +11,7 @@ The ***fullstack*** configuration has the following components:
 *For a comparison, look at the [Developer Stack](https://github.com/edx/configuration/wiki/edX-Developer-Stack) page*
 
 There are two documented ways to install the edX Production Stack:
-* [using Vagrant and Virtualbox](https://github.com/edx/configuration/wiki/Installation-instructions-for-edx-Production-stack--using-Vagrant-image-and-Virtualbox)
+* [using Vagrant and Virtualbox](https://github.com/edx/configuration/wiki/edx-Production-stack--installation-using-Vagrant-Virtualbox)
 * [from scratch on a single Ubuntu 12.04 server](https://github.com/edx/configuration/wiki/edX-Ubuntu-12.04-Installation)
 
 *Either way, see [edX-Managing-the-Production-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack) for how to manage and update the server once it is running*
