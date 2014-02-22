@@ -1,4 +1,4 @@
-**NOTE**: This is only for the production stack configuration, not for devstack.
+**NOTE**: These are instructions for the [Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) configuration, not the [Developer Stack](https://github.com/edx/configuration/wiki/edX-Developer-Stack). 
 
 
 # Managing the server
