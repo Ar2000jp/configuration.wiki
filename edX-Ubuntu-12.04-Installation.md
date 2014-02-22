@@ -1,4 +1,4 @@
-This page describes how to install the edX production stack on a single Ubuntu 12.04 server from scratch.
+This page describes how to install the [edX Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) on a single Ubuntu 12.04 server from scratch.
 
 ### Hardware requirements
 
