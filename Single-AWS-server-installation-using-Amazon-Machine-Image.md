@@ -1,3 +1,4 @@
+These are installation instructions for the [edX Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) using a pre-installed AMI for Amazon Web Services. For other Production Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Production-Stack).
 
 * The latest public AMIs are available in the following regions:
     * us-east-1: **ami-dbd0eeb2**
