@@ -31,7 +31,7 @@ Before installing and using the edX Developer Stack, you should:
 ```
 mkdir devstack
 cd devstack
-curl https://raw.github.com/edx/configuration/master/vagrant/release/devstack/Vagrantfile > Vagrantfile
+curl https://raw.githubusercontent.com/edx/configuration/master/vagrant/release/devstack/Vagrantfile > Vagrantfile
 vagrant up
 ```
 
