@@ -93,7 +93,7 @@ Example where preview.example.com, example.com and studio.example.com all point 
 ```
 cd /var/tmp/configuration/playbooks/edx-east
 
-ansible-playbook -c local --limit "localhost:127.0.0.1" edx_sandbox.yml \
+ansible-playbook -c local --limit "localhost:127.0.0.1" ../edx_sandbox.yml \
 -i "localhost," -e 'EDXAPP_PREVIEW_LMS_BASE=preview.example.com  EDXAPP_LMS_BASE=example.com  EDXAPP_LMS_PREVIEW_NGINX_PORT=80 EDXAPP_CMS_NGINX_PORT=80 EDXAPP_LMS_NGINX_PORT=80 edx_platform_version=master '
 ```
 
