@@ -11,7 +11,7 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
 * **create a new user** - `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py lms --settings aws create_user -e user@example.com`
 * **launch the django shell** - `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py lms --settings aws shell -e user@example.com`
 * **run migrations** - `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py lms syncdb --migrate --settings aws`
-
+* **delete course** - `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py　cms --settings aws delete_course Organization/Course Number/Course Number/  commit`
 See `help` and `help <cmd>` for more information!
 
 
@@ -114,3 +114,4 @@ _While tailing the log files try to connect your browser to the LMS or Studio_
 
 * The production stack sends all application logs to rsyslog which writes config files to the `/edx/var/log` directory.
 * Supervisor logs stderr and stdout, its logs are located in `/edx/var/log/supervisor`
+
