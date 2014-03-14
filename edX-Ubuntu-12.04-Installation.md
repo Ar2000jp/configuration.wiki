@@ -1,4 +1,4 @@
-This page describes how to install the [edX Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) on a single Ubuntu 12.04 server from scratch. For other Production Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Production-Stack).
+This page describes how to install the [edX Production Stack](http://github.com/edx/configuration/wiki/edX-Production-Stack) on a single Ubuntu 12.04 server from scratch. For other Production Stack installation instructions, see [here](http://github.com/edx/configuration/wiki/edX-Production-Stack).
 
 ### Hardware requirements
 
@@ -35,7 +35,7 @@ reboot
     Please read the contents of the script before running this to ensure you are aware of everything it will do; it is quite extensive.  The script requires that the running user can run commands as root via sudo.
 
     ```
-wget https://raw.github.com/edx/configuration/master/util/install/vagrant.sh -O - | bash
+wget http://raw.github.com/edx/configuration/master/util/install/vagrant.sh -O - | bash
     ```
 
   * Manual installation (without vagrant)
@@ -44,7 +44,7 @@ wget https://raw.github.com/edx/configuration/master/util/install/vagrant.sh -O 
 
     ```
 sudo apt-get install -y build-essential software-properties-common python-software-properties curl git-core libxml2-dev libxslt1-dev python-pip python-apt python-dev
-wget https://bitbucket.org/pypa/setuptools/raw/0.8/ez_setup.py -O - | sudo python
+wget http://bitbucket.org/pypa/setuptools/raw/0.8/ez_setup.py -O - | sudo python
 sudo pip install --upgrade pip
 sudo pip install --upgrade virtualenv
     ```
@@ -53,7 +53,7 @@ sudo pip install --upgrade virtualenv
 
       ```
 cd /var/tmp
-git clone -b release https://github.com/edx/configuration
+git clone -b release http://github.com/edx/configuration
       ```
 
       Install the ansible requirements
@@ -97,5 +97,5 @@ sudo ansible-playbook -c local --limit "localhost:127.0.0.1" ../edx_sandbox.yml 
 -i "localhost," -e 'EDXAPP_PREVIEW_LMS_BASE=preview.example.com  EDXAPP_LMS_BASE=example.com  EDXAPP_LMS_PREVIEW_NGINX_PORT=80 EDXAPP_CMS_NGINX_PORT=80 EDXAPP_LMS_NGINX_PORT=80 edx_platform_version=master '
 ```
 
-*See [edX-Managing-the-Production-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack) for how to manage and update the server once it is running*
+*See [edX-Managing-the-Production-Stack](http://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack) for how to manage and update the server once it is running*
 
