@@ -45,7 +45,7 @@ Preparing to edit /etc/exports. Administrator privileges will be required...
 Password:
 ```
 
-* Once the VM is created, login to the VM via the command
+* Once the VM is created, log in to the VM via the command
 ```
 vagrant ssh
 ```
@@ -105,7 +105,7 @@ rake devstack:start[lms]
 
 Open a browser on your host machine and navigate to ``http://localhost:8000/`` to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
 
-The latest version of devstack has the demo course pre-loaded and dummy accounts, you can login to the website as:
+The latest version of devstack has the demo course pre-loaded and dummy accounts, you can log in to the website as:
 ```
  staff@example.com / edx
  verified@example.com / edx
