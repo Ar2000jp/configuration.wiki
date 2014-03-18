@@ -210,6 +210,8 @@ See [the docs on testing edx-platform](https://github.com/edx/edx-platform/blob/
 
 Use `vagrant provision` to update the configuration and all repositories to the `master` branch.  NOTE: this will perform a `git clean` on your repositories, so make sure you have committed any changes you want to save.
 
+## Logs
+Logs for the running applications can be found in various application specific folders in `/edx/var/log`.
 
 ## Issues / Workarounds
 
