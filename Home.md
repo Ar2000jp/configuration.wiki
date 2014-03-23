@@ -35,4 +35,4 @@ running on a single server in a production like configuration
 
 # Other links
 * [Stanford notes](https://github.com/edx/configuration/wiki/Stanford-Notes)
-* [AWS Installation Notes](https://github.com/edx/configuration/wiki/AWS-Installation)
+* [AWS Installation Notes](Single-AWS-server-installation-using-Amazon-Machine-Image)
