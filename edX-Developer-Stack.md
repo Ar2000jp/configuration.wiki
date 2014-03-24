@@ -272,6 +272,41 @@ exportfs: Warning: ... does not support NFS export.
 ```
 If you are working on an Ubuntu workstation and your home directory is encrypted you will likely run into NFS problems. To work around the issue set `VAGRANT_MOUNT_BASE` to a dir outside the encrypted volume.
 
+* **Windows**: NPM might fail because of symlinks.  If you see this message: 
+```
+TASK: [edxapp | Install edx-platform npm dependencies] ************************
+
+failed: [localhost] => {"changed": true, "cmd": "npm install ", "delta": "0:00:0
+3.358306", "end": "2014-03-24 16:51:37.509494", "item": "", "rc": 1, "start": "2
+014-03-24 16:51:34.151188"}
+stderr: npm http GET http://registry.npmjs.org/coffee-script
+npm http 200 http://registry.npmjs.org/coffee-script
+npm ERR! error installing coffee-script@1.6.1
+
+npm ERR! Error: UNKNOWN, unknown error '../coffee-script/bin/coffee'
+npm ERR! You may report this log at:
+npm ERR!     <http://bugs.debian.org/npm>
+npm ERR! or use
+npm ERR!     reportbug --attach /edx/app/edxapp/edx-platform/npm-debug.log npm
+npm ERR!
+npm ERR! System Linux 3.2.0-23-generic
+npm ERR! command "node" "/usr/bin/npm" "install"
+npm ERR! cwd /edx/app/edxapp/edx-platform
+npm ERR! node -v v0.6.12
+npm ERR! npm -v 1.1.4
+npm ERR! path ../coffee-script/bin/coffee
+npm ERR! code UNKNOWN
+npm ERR! message UNKNOWN, unknown error '../coffee-script/bin/coffee'
+npm ERR! errno {}
+npm ERR!
+npm ERR! Additional logging details can be found in:
+npm ERR!     /edx/app/edxapp/edx-platform/npm-debug.log
+npm not ok
+
+FATAL: all hosts have already failed -- aborting
+```
+Go to https://github.com/edx/configuration/wiki/Vagrant-troubleshooting and follow the instructions towards the bottom of the page about this error.
+
 * **Mac OS X**: Sometimes, NFS fails the first time you start Vagrant on Mac OS X.  If you see this message: 
 ```
 [default] Mounting NFS shared folders...
