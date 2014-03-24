@@ -1,0 +1,8 @@
+Once you have a functioning instance of open edX, you may want to customize the look and feel of the site. Stanford has done most of the work in getting that going; these are instructions for applying their changes so that you can make your own modifications to the theme.
+
+* Use the provisioning method laid out here `Stanford Theming <https://github.com/edx/edx-platform/wiki/Stanford-Theming/>`_.
+* You may need to install rake on your machine (the focaccia AMI does not have it installed)::
+      apt-get install rake
+* Apply PR#2387 (https://github.com/edx/edx-platform/pull/2387)
+* If you're on devstack: rake devstack[lms] command
+* If you're on the production stack, run the commands at https://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack#compile-assets-manually (for fullstack)
