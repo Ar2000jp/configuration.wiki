@@ -7,12 +7,45 @@
 
 _login to the server and change to the `/edx/app/edxapp/edx-platform` directory to use manage.py_
 
-* **list all manage.py commands** - `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py lms --settings aws help`
-* **create a new user** - `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py lms --settings aws create_user -e user@example.com`
-* **set user to staff** - `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py lms --settings aws set_staff user@example.com`
-* **launch the django shell** - `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py lms --settings aws shell -e user@example.com`
-* **run migrations** -  `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py lms syncdb --migrate --settings aws`
-* **delete course** - `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py　cms --settings aws delete_course Organization/CourseNumber/CourseNumber commit`
+* **list all manage.py commands** - 
+
+  `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws help`
+
+* **create a new user** - 
+
+  `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws create_user -e user@example.com`
+
+* **set or change password** - 
+
+  `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws changepassword user`
+
+* **set user to staff** - 
+
+  `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws set_staff user@example.com`
+
+* **launch the django shell** - 
+
+  `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws shell`
+
+* **create superuser** - 
+
+  ```
+  sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws create_user -e user@example.com
+  sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws shell
+
+  from django.contrib.auth.models import User
+  me = User.objects.get(username="user")
+  me.is_superuser = True
+  me.save()
+  ``` 
+* **run migrations** -  
+
+  `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms syncdb --migrate --settings aws`
+
+* **delete course** - 
+
+  `sudo -u www-data /edx/bin/python.edxapp ./manage.py　cms --settings aws delete_course Organization/CourseNumber/CourseNumber commit`
+
 See `help` and `help <cmd>` for more information!
 
 
