@@ -37,7 +37,7 @@ Vagrant assumes that this means the command failed!
 mount -o vers=3 192.168.20.1:'/Users/Bluelysium/edx-platform' /edx/edx-platform
 ```
 
-Under MacOs, try to re-run - Vagrant is known to sometimes fail on the first attempt to mount a NFS folder: 
+Under MacOS, make sure your version of VirtualBox matches the Guest Additions installed on the release, currently 4.2. If that is the case, try to re-run - Vagrant is known to sometimes fail on the first attempt to mount a NFS folder: 
 
 ```
 $ vagrant halt ; vagrant up
