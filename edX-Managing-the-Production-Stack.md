@@ -31,6 +31,7 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
 
   ```
   sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws create_user -e user@example.com
+  sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws changepassword user
   sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws shell
 
   from django.contrib.auth.models import User
