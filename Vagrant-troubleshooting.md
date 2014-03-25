@@ -21,7 +21,7 @@ and reconfigure.
 No, not unless the VM you want to run this from supports nested virtualization, as Vagrant will need to instantiate a VM on his own. Note that this is for setting up a local development version, not a production
 environment - try it first on your local computer, ie on bare metal/not from inside a VM.
 
-See [https://github.com/edx/configuration edx/configuration] for production deployment on AWS.
+See [edX Configuration](https://github.com/edx/configuration edx/configuration) for production deployment on AWS.
 
 ## Mounting NFS shared folders
 
