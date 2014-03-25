@@ -9,6 +9,7 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
 
 * **list all manage.py commands** - `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py lms --settings aws help`
 * **create a new user** - `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py lms --settings aws create_user -e user@example.com`
+* **set user to staff** - `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py lms --settings aws set_staff user@example.com`
 * **launch the django shell** - `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py lms --settings aws shell -e user@example.com`
 * **run migrations** -  `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py lms syncdb --migrate --settings aws`
 * **delete course** - `sudo -u www-data /edx/app/edxapp/venvs/edxapp/bin/python ./manage.py　cms --settings aws delete_course Organization/CourseNumber/CourseNumber commit`
