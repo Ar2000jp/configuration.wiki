@@ -2,7 +2,7 @@
 
 ## Check versions of VirtualBox/Vagrant
 
-If you have any problem installing or starting the VM with Vagrant, first check that you have the required versions of [http://download.virtualbox.org/virtualbox/4.2.16/ VirtualBox 4.2.16] and [http://downloads.vagrantup.com/tags/v1.3.5 Vagrant 1.3.5].
+If you have any problem installing or starting the VM with Vagrant, first check that you have the required versions of [https://www.virtualbox.org/wiki/Download_Old_Builds_4_2](VirtualBox 4.2) and [https://www.vagrantup.com/downloads.html](Vagrant)
 
 ## Reinstalling
 
