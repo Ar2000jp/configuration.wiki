@@ -2,9 +2,9 @@ These are installation instructions for the [edX Production Stack](https://githu
 
 * The latest public AMIs are available in the following regions:
     * us-east-1: **ami-dbd0eeb2**
-    * eu-west-1: **ami-aab442dd**   <--- not found
-    * ap-southeast-1: **ami-9c7a2cce**
     * us-west-1: **ami-704d7035**
+    * eu-west-1: **ami-aab442dd**
+    * ap-southeast-1: **ami-9c7a2cce**
 * We recommend selecting an m1.medium instance.
 * After launching the server you can connect to the LMS on **port 80** and Studio on **port 18010**
 * The default login is user: staff@example.com password: edx
