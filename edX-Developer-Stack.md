@@ -103,8 +103,6 @@ paver devstack lms
 There is a faster version of this command that starts the server without updating requirements or compiling assets.   To ONLY start the server:
 ```
 paver devstack --fast lms
-
-# deprecated command:  rake devstack:start[lms]
 ```
 
 *Note: you can type `paver --help` to list commands, or `paver [command] --help` for command options.*
@@ -125,7 +123,7 @@ If you are bringing up LMS with a custom configuration (I'll call it `devstack_m
 ```
 paver update_assets --settings devstack_mod lms
 ```
-   *Note*:  `paver -h` will show other available commands, `rake -T will show available rake commands
+   *Note*:  `paver -h` will show other available commands, `rake -T` will show available rake commands
 
   * Start your custom configured server:
 ```
