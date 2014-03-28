@@ -25,7 +25,7 @@ Before installing and using the edX Developer Stack, you should:
 
 # Installing the edX Developer Stack
 
-* Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) >= 4.2.12,  not 4.3 (NFS Mounts were reported buggy under 4.3; people have been using 4.3.10 with success)
+* Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) >= 4.2.12,   (NFS Mounts were reported buggy under 4.3; people have been using 4.3.10 with success)
 * Install [Vagrant >= 1.3.5](https://github.com/edx/configuration/wiki/Installing-Vagrant)
 * Download the Vagrantfile and create the Vagrant instance:
 ```
