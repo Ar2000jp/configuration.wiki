@@ -124,10 +124,8 @@ If you are bringing up LMS with a custom configuration (I'll call it `devstack_m
   * Update requirements, and compile Sass and CoffeeScript:
 ```
 paver update_assets --settings devstack_mod lms
-
-# deprecated: rake lms:gather_assets:devstack_mod
 ```
-   *Note*:  `paver -h` will show other available commands
+   *Note*:  `paver -h` will show other available commands, `rake -T will show available rake commands
 
   * Start your custom configured server:
 ```
