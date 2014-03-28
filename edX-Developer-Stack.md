@@ -25,7 +25,7 @@ Before installing and using the edX Developer Stack, you should:
 
 # Installing the edX Developer Stack
 
-* Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) >= 4.2.12,  not 4.3 (Currently NFS Mounts are buggy under 4.3)
+* Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) >= 4.2.12,  not 4.3 (Currently NFS Mounts are buggy under 4.3, although people have been using 4.3.10 with success)
 * Install [Vagrant >= 1.3.5](https://github.com/edx/configuration/wiki/Installing-Vagrant)
 * Download the Vagrantfile and create the Vagrant instance:
 ```
@@ -96,12 +96,18 @@ sudo su edxapp
 
 If you are running the developer stack with the standard environment file, `lms/envs/devstack.py`, then you can use this command:
 ```
-rake devstack[lms]
+paver devstack lms
+
+# the deprecated command: rake devstack[lms] - will redirect to the correct paver command for now;
 ```
 There is a faster version of this command that starts the server without updating requirements or compiling assets.   To ONLY start the server:
 ```
-rake devstack:start[lms]
+paver devstack --fast lms
+
+# deprecated command:  rake devstack:start[lms]
 ```
+
+*Note: you can type `paver --help` to list commands, or `paver [command] --help` for command options.*
 
 Open a browser on your host machine and navigate to ``http://localhost:8000/`` to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
 
@@ -109,17 +115,19 @@ The latest version of devstack has the demo course pre-loaded and dummy accounts
 ```
  staff@example.com / edx
  verified@example.com / edx
- audit@example.com /edx
- honor@example.com /edx
+ audit@example.com / edx
+ honor@example.com / edx
 ```
 
 If you are bringing up LMS with a custom configuration (I'll call it `devstack_mod`, but you name yours as you require):
 
   * Update requirements, and compile Sass and CoffeeScript:
 ```
-rake lms:gather_assets:devstack_mod
+paver update_assets --settings devstack_mod lms
+
+# deprecated: rake lms:gather_assets:devstack_mod
 ```
-   *Note*:  `rake -T` will show other available commands
+   *Note*:  `paver -h` will show other available commands
 
   * Start your custom configured server:
 ```
@@ -141,11 +149,11 @@ To run Studio with a custom configuration, follow the instructions as for LMS, a
 
 If you are running the developer stack with the standard environment file, `cms/envs/devstack.py`, then you can use this command:
 ```
-rake devstack[studio]
+paver devstack studio
 ```
 There is a faster version of this command that starts the server without updating requirements or compiling assets.   To ONLY start the server:
 ```
-rake devstack:start[studio]
+paver devstack --fast studio
 ```
 
 Open a browser on your host machine and navigate to ``http://localhost:8001/`` to load Studio.  (Vagrant will forward port 8001 to the Studio server running in the VM.)
@@ -379,5 +387,5 @@ Exception Location:   /edx/app/edxapp/venvs/edxapp/local/lib/python2.7/site-pack
 ```
 there have been database migrations that you need to perform. Note this will *not* destroy your data. You can use the following rake task:
 ```
-rake resetdb[devstack]
+paver update_db -s devstack
 ```
