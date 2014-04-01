@@ -96,8 +96,8 @@ Examples:
 
 ## Using an edx-platform fork
 
-* `sudo rm -rf /edx/app/edxapp/edx-platform` - change the remote you need to remove the existing edx-platform checkout
-* Add the following line to `/edx/etc/server-vars.yml` - `edx_platform_repo: "https://github.com/<user>/edx-platform.git"`
+* `sudo rm -rf /edx/app/edxapp/edx-platform` - to change the remote you need to remove the existing edx-platform checkout
+* Add the following line to `/edx/app/edx_ansible/server-vars.yml` - `edx_platform_repo: "https://github.com/<user>/edx-platform.git"`
 * `sudo /edx/bin/update edx-platform master` - update edx-platform using the forked repo
 
 ## Compile assets manually
