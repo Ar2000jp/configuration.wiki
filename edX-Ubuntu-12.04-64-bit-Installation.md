@@ -1,4 +1,4 @@
-This page describes how to install the [edX Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) on a single Ubuntu 12.04 server from scratch. For other Production Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Production-Stack).
+This page describes how to install the [edX Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) on a single Ubuntu 12.04 64-bit server from scratch. For other Production Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Production-Stack).
 
 ### Hardware requirements
 
@@ -21,7 +21,7 @@ Community Ubuntu AMIs have 8GB on the root directory, make sure to expand it bef
 
 ***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine.
 
-* Launch an Ubuntu 12.04 server and login to it as a user that has full sudo privileges. If you use EC2, use at least m1.large type with EBS and appropriate ~50 GB to the root user.
+* Launch an Ubuntu 12.04 64-bit server and login to it as a user that has full sudo privileges. If you use EC2, use at least m1.large type with EBS and appropriate ~50 GB to the root user.
 
 * Update your Ubuntu package sources
 ```
