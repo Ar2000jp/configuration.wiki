@@ -22,7 +22,7 @@ Please see our Ansible [coding conventions](https://github.com/edx/configuration
 * [edX Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) - this is all edX services 
 running on a single server in a production like configuration
 * [edX AMIs](https://github.com/edx/configuration/wiki/Single-AWS-server-installation-using-Amazon-Machine-Image) - launch edX in AWS on a single server using a pre-installed image
-* [edX Ubuntu 12.04 installation](https://github.com/edx/configuration/wiki/edX-Ubuntu-12.04-Installation#wiki-installing-edx-on-a-single-ubuntu-1204-precise-server-from-scratch) - this will install edX on an existing Ubuntu 12.04 server
+* [edX Ubuntu 12.04 installation](https://github.com/edx/configuration/wiki/edX-Ubuntu-12.04-64-bit-Installation) - this will install edX on an existing Ubuntu 12.04 server
 
 *For the production stack configurations see [edX-Managing-the-Production-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack) for how to manage and update the server once it is running*
 
