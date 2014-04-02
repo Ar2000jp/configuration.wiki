@@ -25,13 +25,14 @@ Before installing and using the edX Developer Stack, you should:
 
 # Installing the edX Developer Stack
 
-* Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) >= 4.2.12   (NFS Mounts were reported buggy under 4.3; people have been using 4.3.10 with success)
+* Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) >= 4.2.12   
 * Install [Vagrant >= 1.3.5](https://github.com/edx/configuration/wiki/Installing-Vagrant)
 * Download the Vagrantfile and create the Vagrant instance:
 ```
 mkdir devstack
 cd devstack
 curl https://raw.github.com/edx/configuration/master/vagrant/release/devstack/Vagrantfile > Vagrantfile
+vagrant plugin install vagrant-vbguest
 vagrant up
 ```
 
@@ -218,6 +219,8 @@ Use `vagrant provision` to update the configuration and all repositories to the 
 Logs for the running applications can be found in various application specific folders in `/edx/var/log`.
 
 ## Issues / Workarounds
+
+* VirtualBox 4.3.10 Guest Additions has an NFS mounting bug and can be fixed with `vagrant up; vagrant ssh -c 'sudo ln -s /opt/VBoxGuestAdditions-4.3.10/lib/VBoxGuestAdditions /usr/lib/VBoxGuestAdditions'; vagrant reload` 
 
 * If the `/edx/app/edx/edx-platform` directory in the Vagrant image is empty, it means the provisioning scripts did not complete successfully.  Try re-running the provisioning scripts using `vagrant provision`.
 
