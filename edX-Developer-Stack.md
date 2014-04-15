@@ -28,56 +28,53 @@ Before installing and using the edX Developer Stack, you should:
 * Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) >= 4.2.12   
 * Install [Vagrant >= 1.3.5](https://github.com/edx/configuration/wiki/Installing-Vagrant)
 * Download the Vagrantfile and create the Vagrant instance:
-```
-mkdir devstack
-cd devstack
-curl https://raw.github.com/edx/configuration/master/vagrant/release/devstack/Vagrantfile > Vagrantfile
-vagrant plugin install vagrant-vbguest
-vagrant up
-```
+    
+        mkdir devstack
+        cd devstack
+        curl https://raw.github.com/edx/configuration/master/vagrant/release/devstack/Vagrantfile > Vagrantfile
+        vagrant plugin install vagrant-vbguest
+        vagrant up
 
  * Note: The first time you create the virtual machine (VM) instance, Vagrant will download the base box, which is about 2GB.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
  * After the VM is booted up, it mounts the shared folders so they can be accessed by both your host system and the virtual system. When it gets to this point it is asking for your password on the host system.
-```
-[default] Exporting NFS shared folders...
-Preparing to edit /etc/exports. Administrator privileges will be required...
-Password:
-```
+
+        [default] Exporting NFS shared folders...
+        Preparing to edit /etc/exports. Administrator privileges will be required...
+        Password:
 
 * Once the VM is created, log in to the VM via the command: `vagrant ssh`
 * Before continuing, install additional requirements by running rake: `rake`
 
 * **OPTIONAL** [pertains to unix/linux and mac hosts]: To use "preview" from within Studio, you will need to add a line, `192.168.33.10  preview.localhost` to your development machine's `/etc/hosts` file.  For example:
-```
-$ cat /etc/hosts
-# Host Database
-127.0.0.1   localhost
-255.255.255.255 broadcasthost
-...
-$ # if preview.localhost doesn't already exist:
-$ sudo bash -c "echo '192.168.33.10  preview.localhost' >> /etc/hosts"
-$ cat /etc/hosts
-# Host Database
-127.0.0.1   localhost
-255.255.255.255 broadcasthost
-...
-192.168.33.10  preview.localhost
-```
 
-  * **OPTIONAL** - if you wish to customize the location of the source code that gets cloned during devstack provisioning, or if you prefer to work on source trees that already exist on your system, you can set the `VAGRANT_MOUNT_BASE` env var, which sets the base dir for the edx-platform and cs_comments_service.  By default it will be wherever you run `vagrant up`.  *Example:*
-```
-$ cd $HOME/my-workspace/my-edx-workspace
-$ # This is where you either want vagrant provisioning to clone,
-$ #  or you have existing repositories (although note that vagrant provision will overwrite them):
-$ ls -F
-$ #  You might optionally need to rename edx-ora to ora
-cs_comments_service/   edx-platform/   ora/
-$ # Now, set the environment for vagrant
-$ # (you may want to put this in a file, and 'source' it instead)
-$ export VAGRANT_MOUNT_BASE=$PWD
-```
+        $ cat /etc/hosts
+        # Host Database
+        127.0.0.1   localhost
+        255.255.255.255 broadcasthost
+        ...
+        $ # if preview.localhost doesn't already exist:
+        $ sudo bash -c "echo '192.168.33.10  preview.localhost' >> /etc/hosts"
+        $ cat /etc/hosts
+        # Host Database
+        127.0.0.1   localhost
+        255.255.255.255 broadcasthost
+        ...
+        192.168.33.10  preview.localhost
+        ```
+
+* **OPTIONAL** - if you wish to customize the location of the source code that gets cloned during devstack provisioning, or if you prefer to work on source trees that already exist on your system, you can set the `VAGRANT_MOUNT_BASE` env var, which sets the base dir for the edx-platform and cs_comments_service.  By default it will be wherever you run `vagrant up`.  *Example:*
+
+        $ cd $HOME/my-workspace/my-edx-workspace
+        $ # This is where you either want vagrant provisioning to clone,
+        $ #  or you have existing repositories (although note that vagrant provision will overwrite them):
+        $ ls -F
+        $ #  You might optionally need to rename edx-ora to ora
+        cs_comments_service/   edx-platform/   ora/
+        $ # Now, set the environment for vagrant
+        $ # (you may want to put this in a file, and 'source' it instead)
+        $ export VAGRANT_MOUNT_BASE=$PWD
 
 # Using the edX devstack
 
