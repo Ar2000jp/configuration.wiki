@@ -218,48 +218,117 @@ Logs for the running applications can be found in various application specific f
 
 # Troubleshooting / Issues / Workarounds
 
-* VirtualBox 4.3.10 Guest Additions has an NFS mounting bug and can be fixed with `vagrant up; vagrant ssh -c 'sudo ln -s /opt/VBoxGuestAdditions-4.3.10/lib/VBoxGuestAdditions /usr/lib/VBoxGuestAdditions'; vagrant reload` 
+## VirtualBox 4.3.10 NFS Mounts
+
+* VirtualBox can have issues when Guest Additions don't match the version installed when it comes to NFS mounts.  In particular, VirtualBox 4.3.10 Guest Additions has an NFS mounting bug and can be fixed with `vagrant up; vagrant ssh -c 'sudo ln -s /opt/VBoxGuestAdditions-4.3.10/lib/VBoxGuestAdditions /usr/lib/VBoxGuestAdditions'; vagrant reload` 
+
+## General tips
+
+* If you want to build an edX devstack environment from a base precise64 image, you can do the following
+
+```
+git clone https://github.com/edx/configuration.git
+cd configuration/vagrant/base/devstack
+vagrant up
+```
 
 * If the `/edx/app/edx/edx-platform` directory in the Vagrant image is empty, it means the provisioning scripts did not complete successfully.  Try re-running the provisioning scripts using `vagrant provision`.
 
-* If `vagrant up` shows directories not existing, such as:
-```
-/tmp/vagrant-shell: line 1: /edx/app/edx_ansible/venvs/edx_ansible/bin/activate: No such file or directory
-```
-then there is possibly something not quite up to date with the base vagrant box (which is assumed to be properly configured, and is provided for you).  You can always try to build a current box yourself from the configuration/vagrant/base/devstack directory.  This will take longer, and require more setup on your part (such as checking out all the appropriate repositories in advance).
+## Signing up a new user (activation message problems):
 
-* If you see this message:
+* When signing up as a new user, this message is shown in the browser:
 ```
-    !! ERROR !!
+We need to verify your email address
 
-    The last command did not complete successfully,
-    For more details or trying running the
-    script again with the -v flag.
+Almost there! In order to complete your sign up we need you to verify your email address. 
+An activation message and next steps should be waiting for you there. 
 ```
-check that you are running Vagrant commands in the directory containing the devstack Vagrantfile, NOT from the `edx-platform` directory.  There is an older Vagrantfile in `edx-platform` that will eventually be deprecated in favor of devstack.
 
-* If you see this error when running a `manage.py` command:
+However, when running the stack locally, there is no email message sent. Rather the message comes out on the
+console, giving the activation key to use:
 ```
-[Errno 2] No such file or directory: u'/edx/app/edxapp/log/edx.log'
+Thank you for signing up for edX Studio! To activate your account, please copy and paste this address into 
+your web browser's address bar:
+
+            http://localhost/activate/0699e17df6024fb382fadfabed100691
+
+If you didn't request this, you don't need to do anything; you won't receive any more email from us. Please do
+not reply to this e-mail; if you require assistance, check the help section of the edX web site. 
 ```
-you need to add `--settings=devstack` to the command.  (The default settings assume a legacy directory structure.  Eventually, we may change the default settings to `devstack`.)
+
+Using the domain address ‘http://localhost/activate/… may not work when you copy this address into the web browser’s address field as instructed. if a ’Server not found’ message comes up in the browser, substitute 
+
+```
+http://127.0.0.1:8001
+```
+for localhost. For example:
+```
+http://localhost/activate/a19de8c6330f4213ac3313c147297990
+```
+becomes
+```
+http://127.0.0.1:8001/activate/a19de8c6330f4213ac3313c147297990
+```
+
+* Rake: No such file or directory: If you see this error message in the console:
+```
+bash: /edx/app/edxapp/edx-platform/bin/rake: No such file or directory
+```
+then you probably used `git clean`, which deletes "binstubs" required to run Rake.  To re-create them, run:
+```
+bundle install --binstubs
+```
+from within the edx-platform directory.
+
+* Database migrations: If you update the platform code, then when using the application you get an error message in your browser like this:
+```
+Exception Type:   DatabaseError
+Exception Value:  
+
+(1146, "Table 'edxapp.new_foo' doesn't exist")
+
+Exception Location:   /edx/app/edxapp/venvs/edxapp/local/lib/python2.7/site-packages/MySQLdb/connections.py in defaulterrorhandler, line 36
+```
+there have been database migrations that you need to perform. Note this will *not* destroy your data. You can use the following rake task:
+```
+paver update_db -s devstack
+```
 
 * If you see this error when attempting to run the server:
 ```
 pymongo.errors.ConnectionFailure: could not connect to localhost:27017: [Errno 111] Connection refused
 ```
-Then, from a *vagrant* user shell, you should `sudo rm /edx/var/mongo/mongodb/mongod.lock`, and then `sudo start mongodb`.  (You get this error if the Vagrant instance does not shut down properly.  Use `vagrant halt` to safely stop the Vagrant instance.)
+The Vagrant instance not shut down properly.  Use `vagrant halt` to safely stop the Vagrant instance. To fix this, try:
+```
+vagrant up
+vagrant ssh
+sudo rm /edx/var/mongo/mongodb/mongod.lock
+sudo start mongodb
+```  
 
 * If you see a database error something like this when running the server:
 ```
 DatabaseError: (1146, "Table 'edxapp.dark_lang_darklangconfig' doesn't exist")
 ```
 
-Then this means that your database is outdated and needs to be migrated. From a *vagrant* user shell, you should `./manage.py lms syncdb --migrate --settings=devstack`, and then do the same thing for Studio with `./manage.py cms syncdb --migrate --settings=devstack`.
-
-* **Ubuntu**: if you see this message:
+Then this means that your database is outdated and needs to be migrated.  
 ```
-* It appears your machine doesn't support NFS, or there is not an
+sudo su edxapp
+cd /edx/app/edx-platform
+./manage.py lms syncdb --migrate --settings=devstack
+```
+
+and then do the same thing for Studio with 
+```
+sudo su edxapp
+cd /edx/app/edx-platform
+./manage.py cms syncdb --migrate --settings=devstack`.
+```
+## Ubuntu: 
+
+* if you see this message:
+```
+It appears your machine doesn't support NFS, or there is not an
 adapter to enable NFS on this machine for Vagrant. Please verify
 that `nfsd` is installed on your machine, and try again. If you're
 on Windows, NFS isn't supported. If the problem persists, please
@@ -269,15 +338,17 @@ you need to install nfs using this command:
 ```
 sudo apt-get install nfs-common nfs-kernel-server
 ```
-* If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox (4.3.2 seems to solve this on OS/X Mavericks).
+* If you get an error such as `NS_ERROR_FAILURE`, try upgrading VirtualBox
 
-* **Ubuntu**: if you see this message:
+* If you are working on an Ubuntu workstation and your home directory is encrypted you will likely run into NFS problems. If you see this message:
 ```
 exportfs: Warning: ... does not support NFS export.
 ```
-If you are working on an Ubuntu workstation and your home directory is encrypted you will likely run into NFS problems. To work around the issue set `VAGRANT_MOUNT_BASE` to a dir outside the encrypted volume.
+To work around the issue set `VAGRANT_MOUNT_BASE` to a dir outside the encrypted volume.
 
-* **Windows**: NPM might fail because of symlinks.  If you see this message: 
+## Windows
+
+* NPM might fail because of symlinks.  If you see this message: 
 ```
 TASK: [edxapp | Install edx-platform npm dependencies] ************************
 
@@ -310,9 +381,11 @@ npm not ok
 
 FATAL: all hosts have already failed -- aborting
 ```
-Go to https://github.com/edx/configuration/wiki/Vagrant-troubleshooting and follow the instructions towards the bottom of the page about this error.
+Go to https://github.com/edx/configuration/wiki/Vagrant-troubleshooting and follow the instructions towards the bottom of the page about this and other symlink errors in Windows.
 
-* **Mac OS X**: Sometimes, NFS fails the first time you start Vagrant on Mac OS X.  If you see this message: 
+## Mac OS X
+
+Sometimes, NFS fails the first time you start Vagrant on Mac OS X.  If you see this message: 
 ```
 [default] Mounting NFS shared folders...
 The following SSH command responded with a non-zero exit status.
@@ -327,62 +400,4 @@ then reload and re-provision the instance using these commands:
 ```
 vagrant reload
 vagrant provision
-```
-
-* **Signing up a new user (activation message problems)**:
-
-When signing up as a new user, this message is shown in the browser:
-
-
-     We need to verify your email address
-
-     Almost there! In order to complete your sign up we need you to verify your email address. 
-     An activation message and next steps should be waiting for you there. 
-
-
-However, when running the stack locally, there is no email message sent. Rather the message comes out on the console, giving the activation key to use:
-
-     Thank you for signing up for edX Studio! To activate your account, please copy and paste this address 
-     into your web browser's address bar:
-
-            http://localhost/activate/0699e17df6024fb382fadfabed100691
-
-     If you didn't request this, you don't need to do anything; you won't receive any more email from us. Please do 
-     not reply to this e-mail; if you require assistance, check the help section of the edX web site. 
-
-Using the domain address ‘http://localhost/activate/… may not work when you copy this address into the web browser’s address field as instructed. if a ’Server not found’ message comes up in the browser, substitute 
-
-     http://127.0.0.1:8001
-
-for localhost. For example:
-
-     http://localhost/activate/a19de8c6330f4213ac3313c147297990
-
-becomes
-
-     http://127.0.0.1:8001/activate/a19de8c6330f4213ac3313c147297990
-
-
-* **Rake: No such file or directory**: If you see this error message in the console:
-```
-bash: /edx/app/edxapp/edx-platform/bin/rake: No such file or directory
-```
-then you probably used `git clean`, which deletes "binstubs" required to run Rake.  To re-create them, run:
-```
-bundle install --binstubs
-```
-from within the edx-platform directory.
-
-* **Database migrations**: If you update the platform code, then when using the application you get an error message in your browser like this:
-```
-Exception Type:   DatabaseError
-Exception Value:  
-
-(1146, "Table 'edxapp.new_foo' doesn't exist")
-
-Exception Location:   /edx/app/edxapp/venvs/edxapp/local/lib/python2.7/site-packages/MySQLdb/connections.py in defaulterrorhandler, line 36
-```
-there have been database migrations that you need to perform. Note this will *not* destroy your data. You can use the following rake task:
-```
-paver update_db -s devstack
 ```
