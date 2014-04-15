@@ -89,11 +89,9 @@ If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
 ## LMS Workflow
 
-Within the VM instance, switch to the edxapp account:
-```
-sudo su edxapp
-```
-*This will source the edxapp environment (`/edx/app/edxapp/edxapp_env`) so that the venv python, rbenv ruby and rake are in your search path.  It will also set the current working directory to the edx-platform repository (`/edx/app/edxapp/edx-platform`).*
+Within the VM instance, switch to the edxapp account: `sudo su edxapp`
+* This will source the edxapp environment (`/edx/app/edxapp/edxapp_env`) so that the venv python, rbenv ruby and rake are in your search path.  
+* It will also set the current working directory to the edx-platform repository (`/edx/app/edxapp/edx-platform`).
 
 If you are running the developer stack with the standard environment file, `lms/envs/devstack.py`, then you can use this command:
 ```
