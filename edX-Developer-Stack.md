@@ -46,16 +46,10 @@ Preparing to edit /etc/exports. Administrator privileges will be required...
 Password:
 ```
 
-* Once the VM is created, log in to the VM via the command
-```
-vagrant ssh
-```
+* Once the VM is created, log in to the VM via the command: `vagrant ssh`
+* Before continuing, install additional requirements by running rake: `rake`
 
-  * **OPTIONAL** [pertains to unix/linux and mac hosts]: To use "preview" from within Studio, you will need to add a line,
-```
-192.168.33.10  preview.localhost
-```
-to your development machine's `/etc/hosts` file.  For example:
+* **OPTIONAL** [pertains to unix/linux and mac hosts]: To use "preview" from within Studio, you will need to add a line, `192.168.33.10  preview.localhost` to your development machine's `/etc/hosts` file.  For example:
 ```
 $ cat /etc/hosts
 # Host Database
