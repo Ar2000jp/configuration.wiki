@@ -216,7 +216,7 @@ Use `vagrant provision` to update the configuration and all repositories to the 
 ## Logs
 Logs for the running applications can be found in various application specific folders in `/edx/var/log`.
 
-## Issues / Workarounds
+# Troubleshooting / Issues / Workarounds
 
 * VirtualBox 4.3.10 Guest Additions has an NFS mounting bug and can be fixed with `vagrant up; vagrant ssh -c 'sudo ln -s /opt/VBoxGuestAdditions-4.3.10/lib/VBoxGuestAdditions /usr/lib/VBoxGuestAdditions'; vagrant reload` 
 
