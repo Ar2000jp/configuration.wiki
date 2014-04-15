@@ -45,16 +45,16 @@ If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
             Password:
 
 * If this fails with [an error similar to this one](https://gist.github.com/singingwolfboy/10739329), try the following solution to make the VM find the Virtualbox Guest additions:
-```shell
-vagrant ssh
-sudo ln -s /opt/VBoxGuestAdditions-4.3.10/lib/VBoxGuestAdditions /usr/lib/VBoxGuestAdditions
-exit
-vagrant halt
-sudo nfsd restart
-vagrant up
-```
+
+    vagrant ssh
+    sudo ln -s /opt/VBoxGuestAdditions-4.3.10/lib/VBoxGuestAdditions /usr/lib/VBoxGuestAdditions
+    exit
+    vagrant halt
+    sudo nfsd restart
+    vagrant up
+
 * Once the VM is created, log in to the VM via the command: `vagrant ssh`
-* Before continuing, install additional requirements by running rake: `rake`
+* Before continuing, install additional requirements by running rake as user 'edxapp': `sudo su edxapp; rake`
 
 * **OPTIONAL** [pertains to unix/linux and mac hosts]: To use "preview" from within Studio, you will need to add a line, `192.168.33.10  preview.localhost` to your development machine's `/etc/hosts` file.  For example:
 
