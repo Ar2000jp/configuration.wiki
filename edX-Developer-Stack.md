@@ -35,14 +35,14 @@ Before installing and using the edX Developer Stack, you should:
         vagrant plugin install vagrant-vbguest
         vagrant up
 
- * Note: The first time you create the virtual machine (VM) instance, Vagrant will download the base box, which is about 2GB.
+    * Note: The first time you create the virtual machine (VM) instance, Vagrant will download the base box, which is about 2GB.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
- * After the VM is booted up, it mounts the shared folders so they can be accessed by both your host system and the virtual system. When it gets to this point it is asking for your password on the host system.
+    * After the VM is booted up, it mounts the shared folders so they can be accessed by both your host system and the virtual system. When it gets to this point it is asking for your password on the host system.
 
-        [default] Exporting NFS shared folders...
-        Preparing to edit /etc/exports. Administrator privileges will be required...
-        Password:
+            [default] Exporting NFS shared folders...
+            Preparing to edit /etc/exports. Administrator privileges will be required...
+            Password:
 
 * If this fails with [an error similar to this one](https://gist.github.com/singingwolfboy/10739329), try the following solution to make the VM find the Virtualbox Guest additions:
 ```shell
