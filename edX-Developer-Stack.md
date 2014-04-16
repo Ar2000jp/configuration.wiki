@@ -46,7 +46,10 @@ If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
             Password:
 
 * Once the VM is created, log in to the VM via the command: `vagrant ssh`
-* Before continuing, install additional requirements by running rake as user 'edxapp': `sudo su edxapp; rake`
+* Before continuing, install additional requirements by running rake as user 'edxapp': 
+
+        $ sudo su edxapp
+        $ rake
 
 * **OPTIONAL** [pertains to unix/linux and mac hosts]: To use "preview" from within Studio, you will need to add a line, `192.168.33.10  preview.localhost` to your development machine's `/etc/hosts` file.  For example:
 
