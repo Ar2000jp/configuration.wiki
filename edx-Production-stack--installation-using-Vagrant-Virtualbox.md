@@ -1,7 +1,7 @@
 These are installation instructions for the [edX Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) using a Vagrant image and Virtualbox. For other Production Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Production-Stack).
 
 * Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) >= 4.2.12
-* Install [Vagrant >= 1.5.3](https=://github.com/edx/configuration/wiki/Installing-Vagrant)
+* Install [Vagrant](https=://github.com/edx/configuration/wiki/Installing-Vagrant) >= 1.5.3
 * Download the Vagrantfile and create the Vagrant instance:
 ```
 mkdir fullstack
