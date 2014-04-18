@@ -78,6 +78,25 @@ Examples:
 
 ## Generate certificates after a course ends
 
+* Certificates should only be generated after the course ends. The reason for this is because we store a final grade in the certificate table.  To ensure your course has ended login to studio and confirm the end date
+![end date](https://raw.githubusercontent.com/edx/configuration/master/.wiki-images/set-end-date-studio.png)
+* Once the end date has passed for a course the users will see that 'final course details' are being wrapped up. 
+![final course details](https://raw.githubusercontent.com/edx/configuration/master/.wiki-images/wrapping-up-dashboard.png)
+* Next you will can either run the ungenerated_certs django admin command or the regenerate_user django admin command to generate certificates for an entire course or for a single user.  This command does the following:
+ * Grade the student
+ * Update the generated certificate table with the students score and certificate status
+ * Send a certificate request to the certificate process
+ * The certificate server will generate a pdf, sign it and copy it to the certificate publish directory
+ * The student's dashboard will update to show the link to the pdf and the validation page.
+
+These are the django commands to generate certificates for an entire course or a single student:
+
+```
+# Generate or regenerate a certificate for a singel user in a course
+sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws regenerate_user -u honor@example.com -c edX/Open_DemoX/edx_demo_course
+# Grade and generate certs for all users in a course
+sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws ungenerated_certs -c edX/Open_DemoX/edx_demo_course
+```
 
 ## Using an edx-platform fork
 
