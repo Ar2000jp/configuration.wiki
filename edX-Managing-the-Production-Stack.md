@@ -100,6 +100,9 @@ Examples:
 * `sudo /edx/bin/update edx-platform master` - change edx-platform to use the latest on the master branch
 * `sudo /edx/bin/update cs_comments_service master` - change the forums service to use the latest on the master branch
 
+## Generate certificates after a course ends
+
+
 ## Using an edx-platform fork
 
 * `sudo rm -rf /edx/app/edxapp/edx-platform` - to change the remote you need to remove the existing edx-platform checkout
