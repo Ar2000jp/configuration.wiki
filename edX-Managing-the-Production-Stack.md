@@ -8,27 +8,11 @@
 _login to the server and change to the `/edx/app/edxapp/edx-platform` directory to use manage.py_
 
 * **list all manage.py commands** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws help`
-* **create a final grade and generate a certificate for a single user**
-
-  *For the demo course, username honor@example.com*'
-
-  `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws regenerate_user -u honor@example.com -c edX/Open_DemoX/edx_demo_course`
-
-* **create a new user** - 
-
-  `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws create_user -e user@example.com`
-
-* **set or change password** - 
-
-  `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws changepassword user`
-
-* **set user to staff** - 
-
-  `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws set_staff user@example.com`
-
-* **launch the django shell** - 
-
-  `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws shell`
+* **create a final grade and generate a certificate for a single user** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws regenerate_user -u honor@example.com -c edX/Open_DemoX/edx_demo_course`
+* **create a new user** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws create_user -e user@example.com`
+* **set or change password** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws changepassword user`
+* **set user to staff** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws set_staff user@example.com`
+* **launch the django shell** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws shell`
 
 * **create superuser** - 
 
