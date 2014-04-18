@@ -11,6 +11,11 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
 
   `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws help`
 
+* **create a final grade and generate a certificate for a single user**
+
+  *For the demo course, username honor@example.com*
+  `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws regenerate_user -u honor@example.com -c edX/Open_DemoX/edx_demo_course`
+
 * **create a new user** - 
 
   `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws create_user -e user@example.com`
@@ -149,4 +154,3 @@ _While tailing the log files try to connect your browser to the LMS or Studio_
 
 * The production stack sends all application logs to rsyslog which writes config files to the `/edx/var/log` directory.
 * Supervisor logs stderr and stdout, its logs are located in `/edx/var/log/supervisor`
-
