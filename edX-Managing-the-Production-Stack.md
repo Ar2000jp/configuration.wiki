@@ -91,13 +91,14 @@ Examples:
  * The certificate server will generate a pdf, sign it and copy it to the certificate publish directory
  * The student's dashboard will update to show the link to the pdf and the validation page.
 
-These are the django commands to generate certificates for an entire course or a single student:
+These are the django commands to generate certificates for an entire course or a single student.
+Note the *--insecure* flag which is so that http is used for the lms callback url. It is not necessary if https is supported on the lms.
 
 ```
 # Generate or regenerate a certificate for a singel user in a course
-sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws regenerate_user -u honor@example.com -c edX/Open_DemoX/edx_demo_course
+sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws regenerate_user -u honor@example.com -c edX/Open_DemoX/edx_demo_course --insecure
 # Grade and generate certs for all users in a course
-sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws ungenerated_certs -c edX/Open_DemoX/edx_demo_course
+sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws ungenerated_certs -c edX/Open_DemoX/edx_demo_course --insecure
 ```
 
 ## Using an edx-platform fork
