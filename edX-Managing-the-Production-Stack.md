@@ -78,7 +78,7 @@ Examples:
 
 ## Generate certificates after a course ends
 
-*Note: the **honor@example.com** and **verified@example.com** users have been pre-added to the certificate whitelist in the vagrant image so you can generate a certificate even if they have not passed the course*
+*Note: the honor@example.com and verified@example.com users have been pre-added to the certificate whitelist in the vagrant image so you can generate a certificate even if they have not passed the course*
 
 * Certificates should only be generated after the course ends. The reason for this is because we store a final grade in the certificate table.  To ensure your course has ended login to studio and confirm the end date
 ![end date](https://raw.githubusercontent.com/edx/configuration/master/.wiki-images/set-end-date-studio.png)
