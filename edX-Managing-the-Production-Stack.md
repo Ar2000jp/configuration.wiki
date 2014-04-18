@@ -91,6 +91,8 @@ Examples:
  * The certificate server will generate a pdf, sign it and copy it to the certificate publish directory
  * The student's dashboard will update to show the link to the pdf and the validation page.
 
+![cert download](https://raw.githubusercontent.com/edx/configuration/master/.wiki-images/download-certificate.png)
+
 These are the django commands to generate certificates for an entire course or a single student.
 Note the *--insecure* flag which is so that http is used for the lms callback url. It is not necessary if https is supported on the lms.
 
