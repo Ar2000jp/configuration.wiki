@@ -13,7 +13,8 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
 
 * **create a final grade and generate a certificate for a single user**
 
-  *For the demo course, username honor@example.com*
+  *For the demo course, username honor@example.com*'
+
   `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws regenerate_user -u honor@example.com -c edX/Open_DemoX/edx_demo_course`
 
 * **create a new user** - 
