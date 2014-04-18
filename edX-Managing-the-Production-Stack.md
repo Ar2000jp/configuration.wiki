@@ -26,13 +26,8 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
   me.is_superuser = True
   me.save()
   ``` 
-* **run migrations** -  
-
-  `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms syncdb --migrate --settings aws`
-
-* **delete course** - 
-
-  `sudo -u www-data /edx/bin/python.edxapp ./manage.py　cms --settings aws delete_course Organization/CourseNumber/CourseNumber commit`
+* **run migrations** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms syncdb --migrate --settings aws`
+* **delete course** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py　cms --settings aws delete_course Organization/CourseNumber/CourseNumber commit`
 
 See `help` and `help <cmd>` for more information!
 
