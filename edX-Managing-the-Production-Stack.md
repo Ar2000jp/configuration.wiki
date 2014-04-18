@@ -7,10 +7,7 @@
 
 _login to the server and change to the `/edx/app/edxapp/edx-platform` directory to use manage.py_
 
-* **list all manage.py commands** - 
-
-  `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws help`
-
+* **list all manage.py commands** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws help`
 * **create a final grade and generate a certificate for a single user**
 
   *For the demo course, username honor@example.com*'
