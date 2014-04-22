@@ -24,6 +24,7 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
   from django.contrib.auth.models import User
   me = User.objects.get(username="user")
   me.is_superuser = True
+  me.is_staff = True
   me.save()
   ``` 
 * **run migrations** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms syncdb --migrate --settings aws`
