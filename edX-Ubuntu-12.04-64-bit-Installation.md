@@ -21,7 +21,7 @@ Community Ubuntu AMIs have 8GB on the root directory, make sure to expand it bef
 
 ***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine.
 
-* Launch an Ubuntu 12.04 64-bit server and login to it as a user that has full sudo privileges. If you use EC2, use at least m1.large type with EBS and appropriate ~50 GB to the root user.
+* Launch an Ubuntu 12.04 64-bit server and login to it as a user that has full sudo privileges. If you use EC2, use at least m1.large type with EBS and allocate ~50 GB to the root user.
 
 ***IMPORTANT NOTE:*** If using a proxy base network you need to complete the following steps:
 
