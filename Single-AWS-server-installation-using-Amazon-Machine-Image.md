@@ -1,6 +1,6 @@
 These are installation instructions for the [edX Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) using a pre-installed AMI for Amazon Web Services. For other Production Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Production-Stack).
 
-* The latest public AMIs are available in the following regions:
+* The public AMIs for the Injera release are available in the following regions:
     * us-east-1: **ami-b99e84d0**
     * us-west-1: **ami-48d1e90d**
     * eu-west-1: **ami-3b76b34c**
