@@ -160,9 +160,9 @@ Open a browser on your host machine and navigate to ``http://localhost:8001/`` t
 sudo su forum
 ```
 
-* Update Ruby requirements (Note that if you get a message for entering a password to install
-the bundled RubyGems to the system, you can safely ctrl-c out of that. The gems will still be 
-installed correctly for the forum user.)
+* Update Ruby requirements (**Note that if you get a message for entering a password to install**
+**the bundled RubyGems to the system, you can safely ctrl-c out of that. The gems will still be **
+**installed correctly for the forum user**.)
 ```
 bundle install
 ```
