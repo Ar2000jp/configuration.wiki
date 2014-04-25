@@ -21,6 +21,8 @@ Community Ubuntu AMIs have 8GB on the root directory, make sure to expand it bef
 
 ***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. By default ssh will only allow key based authentication.
 
+* If you are running your services behind a proxy, please see [here](https://github.com/edx/configuration/wiki/edX-proxy-instructions)
+
 * Launch an Ubuntu 12.04 64-bit server and login to it as a user that has full sudo privileges. If you use EC2, use at least m1.large type with EBS and allocate ~50 GB to the root user.
 
 * Update your Ubuntu package sources
@@ -32,13 +34,13 @@ reboot
 
 * One step installation with vagrant
 
-Please read the contents of the script before running this to ensure you are aware of everything it will do; it is quite extensive.  The script requires that the running user can run commands as root via sudo.
+   Please read the contents of the script before running this to ensure you are aware of everything it will do; it is quite extensive.  The script requires that the running user can run commands as root via sudo.
 
-    ```
+   ```
 wget https://raw.github.com/edx/configuration/master/util/install/vagrant.sh -O - | bash
     ```
 
-  * Manual installation (without vagrant)
+* Manual installation (without vagrant)
 
     Perform the steps below
 
