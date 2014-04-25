@@ -19,52 +19,9 @@ Community Ubuntu AMIs have 8GB on the root directory, make sure to expand it bef
 
 ### Installation instructions
 
-***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine.
+***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. By default ssh will only allow key based authentication.
 
 * Launch an Ubuntu 12.04 64-bit server and login to it as a user that has full sudo privileges. If you use EC2, use at least m1.large type with EBS and allocate ~50 GB to the root user.
-
-***IMPORTANT NOTE:*** If using a proxy base network you need to complete the following steps:
-
-* Add the proxy setting to the /etc/enviroment file
-```
-sudo vi /etc/enviroment
-```
-
-* Add the following lines, remember to change proxy.local.com for your url and PORT for the port used:
-```
-http_proxy=http://proxy.local.com:PORT
-https_proxy=http://proxy.local.com:PORT
-ftp_proxy=http://proxy.local.com:PORT
-socks_proxy=http://proxy.local.com:PORT
-no_proxy=localhost
-```
-
-* Save the file. 
-* Let's make the Proxy available every time that we use sudo 
-* Edit the /ect/sudoers file 
-```
-sudo vi /etc/sudoers
-```
-* Find entry: 
-```
-Defaults        env_reset
-```
-* Below add 
-```
-Defaults        env_keep += "http_proxy https_proxy ftp_proxy socks_proxy no_proxy"
-```
-* Edit the /etc/apt/apt.conf file 
-```
-sudo vi /etc/apt/apt.conf 
-```
-* Add the following lines, remember to change proxy.local.com for your url and PORT for the port used 
-```
-Acquire::http::proxy "http://proxy.local.com:PORT";
-Acquire::https::proxy "http://proxy.local.com:PORT";
-```
-* Logout
-
-***END IMPORTANT NOTE***
 
 * Update your Ubuntu package sources
 ```
@@ -73,9 +30,9 @@ sudo apt-get upgrade -y
 reboot
 ```
 
-  * One step installation with vagrant
+* One step installation with vagrant
 
-    Please read the contents of the script before running this to ensure you are aware of everything it will do; it is quite extensive.  The script requires that the running user can run commands as root via sudo.
+Please read the contents of the script before running this to ensure you are aware of everything it will do; it is quite extensive.  The script requires that the running user can run commands as root via sudo.
 
     ```
 wget https://raw.github.com/edx/configuration/master/util/install/vagrant.sh -O - | bash
