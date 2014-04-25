@@ -170,7 +170,7 @@ bundle install
 ruby app.rb -p 18080
 ```
 
-* Access the API at ``localhost:4567`` (Vagrant will forward port 4567 to the Forum server running in the VM.)
+* Access the API at ``localhost:18080`` (Vagrant will forward port 18080 to the Forum server running in the VM.)
 
 
 ## Developing on devstack
