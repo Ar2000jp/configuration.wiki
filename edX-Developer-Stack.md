@@ -32,7 +32,7 @@ Before installing and using the edX Developer Stack, you should:
     
         mkdir devstack
         cd devstack
-        curl https://raw.github.com/edx/configuration/master/vagrant/release/devstack/Vagrantfile > Vagrantfile
+        curl -L https://raw.github.com/edx/configuration/master/vagrant/release/devstack/Vagrantfile > Vagrantfile
         vagrant plugin install vagrant-vbguest
         vagrant up
 
