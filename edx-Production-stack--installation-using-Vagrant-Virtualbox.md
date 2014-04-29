@@ -6,7 +6,7 @@ These are installation instructions for the [edX Production Stack](https://githu
 ```
 mkdir fullstack
 cd fullstack
-curl https://raw.githubusercontent.com/edx/configuration/master/vagrant/release/fullstack/Vagrantfile > Vagrantfile
+curl -L https://raw.githubusercontent.com/edx/configuration/master/vagrant/release/fullstack/Vagrantfile > Vagrantfile
 vagrant plugin install vagrant-hostsupdater
 vagrant up
 ```
