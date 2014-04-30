@@ -29,7 +29,7 @@ running on a single server in a production like configuration
 
 ## Where to get more info
 
-* The Mailing list 'edx-code' on googlegroups.
+* The Mailing list [openedx-ops](http://groups.google.com/forum/#!forum/openedx-ops) on googlegroups.
 * The IRC is '#edx-code' on freenode.
 
 
