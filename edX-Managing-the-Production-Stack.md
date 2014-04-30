@@ -21,7 +21,7 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
   cd /edx/app/edxapp/edx-platform
   sudo -u www-data /edx/bin/python.edxapp ./manage.py cms --settings=aws
 import /edx/var/edxapp/data  /var/tmp/edx-demo-course
-
+  ```
 * **create superuser** - 
 
   ```
