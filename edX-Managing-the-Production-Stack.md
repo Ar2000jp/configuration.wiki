@@ -13,6 +13,14 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
 * **set or change password** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws changepassword user`
 * **set user to staff** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws set_staff user@example.com`
 * **launch the django shell** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws shell`
+* **importing a course from github** 
+*Example using the demo course*
+  ```
+  cd /var/tmp
+  git clone https://github.com/edx/edx-demo-course.git
+  cd /edx/app/edxapp/edx-platform
+  sudo -u www-data /edx/bin/python.edxapp ./manage.py cms --settings=aws
+import /edx/var/edxapp/data  /var/tmp/edx-demo-course
 
 * **create superuser** - 
 
