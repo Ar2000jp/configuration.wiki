@@ -3,7 +3,7 @@ These are installation instructions for the [edX Production Stack](https://githu
 * The public AMIs for the Injera release are available in the following regions:
     * us-east-1: **ami-b99e84d0**
     * us-west-1: **ami-48d1e90d**
-    * eu-west-1: **ami-b99e84d0**
+    * eu-west-1: **ami-3b76b34c**
     * ap-southeast-1: **ami-42a2f110**
 * We recommend selecting an m1.medium instance.
 * After launching the server you can connect to the LMS on **port 80** and Studio on **port 18010**
