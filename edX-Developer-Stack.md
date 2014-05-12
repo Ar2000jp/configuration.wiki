@@ -299,6 +299,10 @@ paver update_db -s devstack
 ```
 pymongo.errors.ConnectionFailure: could not connect to localhost:27017: [Errno 111] Connection refused
 ```
+or this one, when attempting to run the forums:
+```
+MOPED: Could not connect to any node in replica set <Moped::Cluster nodes=[<Moped::Node resolved_address="127.0.0.1:27017">]>, refreshing list.
+```
 The Vagrant instance not shut down properly.  Use `vagrant halt` to safely stop the Vagrant instance. To fix this, try:
 ```
 vagrant up
