@@ -77,6 +77,7 @@ server {
   location ~ ^/shib-login/?$ {
     try_files $uri @proxy_to_apache_lms;
   }
+}
 ```
 
 The apache config files [in this very repo](https://github.com/edx/configuration/blob/master/playbooks/roles/apache/templates/lms.j2#L27) already have the corresponding urls correctly routed (`/Shibboleth.sso` goes to mod_shib, `/shib-login` goes to mod_wsgi, running the edx-platform application code)
