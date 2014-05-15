@@ -63,7 +63,7 @@ upstream apache-lms-backend {
   }
 ```
 
-The apache config files [in this repo](https://github.com/edx/configuration/blob/master/playbooks/roles/apache/templates/lms.j2#L27) already have the corresponding urls correctly routed (Shibboleth.sso goes to mod_shib, /shib-login goes to mod_wsgi, running the edx-platform application code)
+The apache config files [in this very repo](https://github.com/edx/configuration/blob/master/playbooks/roles/apache/templates/lms.j2#L27) already have the corresponding urls correctly routed (Shibboleth.sso goes to mod_shib, /shib-login goes to mod_wsgi, running the edx-platform application code)
 
 * You need to enable external_auth and shib for edx-platform.  The shib related feature flags Stanford sets are:
 ```
