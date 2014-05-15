@@ -51,6 +51,22 @@ upstream apache-lms-backend {
     # For a TCP configuration:
     server 127.0.0.1:{{apache_port}} fail_timeout=0;  # We set {{ apache_port }} to 8080 -- see https://github.com/edx/configuration/blob/master/playbooks/roles/apache/defaults/main.yml 
 }
+server {
+  # LMS configuration file for nginx, templated by ansible
+
+  listen 80;
+.
+.
+.
+  location @proxy_to_apache_lms {
+    proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+    proxy_set_header X-Forwarded-Port $http_x_forwarded_port;
+    proxy_set_header X-Forwarded-For $http_x_forwarded_for;
+    proxy_set_header Host $http_host;
+
+    proxy_redirect off;
+    proxy_pass http://apache-lms-backend;
+  }
 
   # pass /Shibboleth.sso on to apache
   location /Shibboleth.sso {
