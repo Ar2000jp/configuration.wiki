@@ -25,10 +25,10 @@ proxy_set_header SSL_CLIENT_S_DN $ssl_client_s_dn;
 That should cause authentication to automatically occur in studio and lms whenever a protected page is accessed.  An additional feature flag, `AUTH_USE_CERTIFICATES_IMMEDIATE_SIGNUP` if set to true will also enable automatic registration to occur for user's so they won't even have to fill out profile information.
 
 ## Shibboleth
-The Shibboleth setup is somewhat more complex than the other methods on this page, mainly because Shibboleth runs as an apache module.  At Stanford, our OpenEdX hosting stack actually includes BOTH nginx and apache--with apache running solely to provide Shibboleth support (through mod_shib and mod_wsgi to run a bit of edx-platform).  Here's a general step-by-step guide to how we set up shib access.  Some of the steps might be kind of general though, and require some debugging on your own.
+The Shibboleth setup is somewhat more complex than the other methods on this page, mainly because Shibboleth runs as an Apache module.  At Stanford, our OpenEdX hosting stack actually includes BOTH nginx and Apache--with Apache running solely to provide Shibboleth support (through mod_shib for authentication and mod_wsgi to run a bit of edx-platform python code, to login and register the user).  Here's a general step-by-step guide to how we set up shib access.  Some of the steps might be kind of broad and require some debugging on your own.
 
 A lot of this setup is a part of the edx/configuration repo already.
-If you look at Stanford's [production app server playbook](https://github.com/edx/configuration/blob/master/playbooks/edx-west/prod-app.yml), you'll see the roles for apache and shibboleth are part of our standard machine install, with some configurability of vars https://github.com/edx/configuration/blob/master/playbooks/roles/shibboleth/defaults/main.yml.
+If you look at Stanford's [production app server playbook](https://github.com/edx/configuration/blob/master/playbooks/edx-west/prod-app.yml), you'll see the roles for apache and shibboleth are part of our standard app server install, and all we do is configure the vars at https://github.com/edx/configuration/blob/master/playbooks/roles/shibboleth/defaults/main.yml.
 
 * You need to install Apache and mod_shib (as an SP) and configure it to receive attributes from your identity provider IdP.  Again, the apache and shib roles at https://github.com/edx/configuration/blob/master/playbooks/roles will do much of this for you, and you can see if configuring the vars in https://github.com/edx/configuration/blob/master/playbooks/roles/shibboleth/defaults/main.yml work out of the box for you.  You will at least need to generate a private/public X.509 pair for the IdP.  Stanford's instructions for doing that are [here](http://itservices.stanford.edu/service/shibboleth/sp).
 
@@ -63,9 +63,9 @@ upstream apache-lms-backend {
   }
 ```
 
-The apache config files [in this very repo](https://github.com/edx/configuration/blob/master/playbooks/roles/apache/templates/lms.j2#L27) already have the corresponding urls correctly routed (Shibboleth.sso goes to mod_shib, /shib-login goes to mod_wsgi, running the edx-platform application code)
+The apache config files [in this very repo](https://github.com/edx/configuration/blob/master/playbooks/roles/apache/templates/lms.j2#L27) already have the corresponding urls correctly routed (`/Shibboleth.sso` goes to mod_shib, `/shib-login` goes to mod_wsgi, running the edx-platform application code)
 
-* You need to enable external_auth and shib for edx-platform.  The shib related feature flags Stanford sets are:
+* You need to enable shib for edx-platform.  The shib related feature flags Stanford sets are:
 ```
 'FEATURES':
     'AUTH_USE_SHIB': true                     # Enables Shibboleth support
@@ -73,6 +73,6 @@ The apache config files [in this very repo](https://github.com/edx/configuration
     'RESTRICT_ENROLL_BY_REG_METHOD': true     # Allows course enrollment to be tied to a "linked" shib account from a particular IdP.
 ```
 
-Regarding the use of 'RESTRICT_ENROLL_BY_REG_METHOD', mod_shib sets an environment variable 'Shib-Identity-Provider' that the external_auth edx-platform app captures during user registration.  This environment variable should identify the IdP server that provided the authentication credentials.  (This is 'https://idp.stanford.edu/' for Stanford.)  When FEATURES['RESTRICT_ENROLL_BY_REG_METHOD'] is true, you can go into a course's advanced settings in studio (or edit the appropriate course XML) and set the 'enrollment_domain' key (at Stanford we set it to "shib:https://idp.stanford.edu/"), and then course enrollment will be restricted to users who have authenticated using Shib.  
+Regarding the use of `'RESTRICT_ENROLL_BY_REG_METHOD'`, mod_shib sets an Apache environment variable `'Shib-Identity-Provider'` that the external_auth edx-platform app captures during user registration.  This environment variable should identify the IdP server that provided the authentication credentials.  (This is `'https://idp.stanford.edu/'` for Stanford.)  When `FEATURES['RESTRICT_ENROLL_BY_REG_METHOD']` is true, you can go into a course's advanced settings in studio (or edit the appropriate course XML) and set the `enrollment_domain` key (at Stanford we set it to `"shib:https://idp.stanford.edu/"`), and then course enrollment will be restricted to users who have authenticated using Shib credentials provided by that server.  
 
-How does a user authenticate using Shib?  At Stanford we've only had need for specific courses to trigger Shib authentication.  So when a course's 'enrollment_domain' Advanced Setting is set to "shib:.....", the "Login", "Register Now", and big "Register for <course_num>" buttons on that course's "About" page in LMS get pointed at a url (/shib-login) that will trigger mod_shib (after proxying from nginx to apache) to handle the auth, which if successful will then land back in apache/mod_auth to run the edx-platform code responsible for registering/logging in the user and enrolling them in the correct course.
+How does a user log in or register using Shib in LMS?  At Stanford we've only had need for specific courses to trigger Shib authentication.  So when a course's `enrollment_domain` Advanced Setting is set to `shib:<your_idp>`, the "Login", "Register Now", and big "Register for ..." buttons on that course's "About" page in LMS get pointed at a url (`/shib-login`) that will trigger mod_shib (after proxying from nginx to apache) to handle the auth, which if successful will then land back in apache/mod_wsgi to run the edx-platform code responsible for registering/logging in the user and enrolling them in the correct course.
