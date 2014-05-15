@@ -32,7 +32,7 @@ If you look at Stanford's [production app server playbook](https://github.com/ed
 
 * You need to install Apache and mod_shib (as an SP) and configure it to receive attributes from your identity provider IdP.  Again, the apache and shib roles at https://github.com/edx/configuration/blob/master/playbooks/roles will do much of this for you, and you can see if configuring the vars in https://github.com/edx/configuration/blob/master/playbooks/roles/shibboleth/defaults/main.yml work out of the box for you.  You will at least need to generate a private/public X.509 pair for the IdP.  Stanford's instructions for doing that are [here](http://itservices.stanford.edu/service/shibboleth/sp).
 
-* You will need to configure the shibboleth attribute to Apache environment variable mapping.  This is done (in Ubuntu) in /etc/shibboleth/attribute-map.xml and /etc/shibboleth/shibboleth2.xml.  Basically, you'll want to map the human readable persistent identifier returned by the IdP to Apache's REMOTE_USER environment variable.  For Stanford, this is identifier is `eppn` (of the form "<username>@stanford.edu").  The mapping is done by the lines
+* You will need to configure the shibboleth attribute to Apache environment variable mapping.  This is done (in Ubuntu) in /etc/shibboleth/attribute-map.xml and /etc/shibboleth/shibboleth2.xml.  Basically, you'll want to map the human readable persistent identifier returned by the IdP to Apache's REMOTE_USER environment variable.  For Stanford, this is identifier is `eppn` (of the form `<username>@stanford.edu`).  The mapping is done by the lines
 
 in attribute-map.xml:
 ```
