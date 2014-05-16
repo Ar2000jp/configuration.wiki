@@ -22,7 +22,7 @@ Before installing and using the edX Developer Stack, you should:
 
 * Understand basic terminal usage: see [this introduction](http://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line) to the Mac OS X terminal.
 * Understand Vagrant commands: see [the Vagrant "Getting Started" guide](http://docs.vagrantup.com/v2/getting-started/index.html) for a quick introduction.
-* Devstack uses VirtualBox Guest Editions to share folders via NFS to allow for easier development.  An NFS client should be installed prior to use if your OS doesn't come with it pre-installed.
+* Devstack uses VirtualBox Guest Additions to share folders via NFS to allow for easier development.  An NFS client should be installed prior to use if your OS doesn't come with it pre-installed.
 
 # Installing the edX Developer Stack
 
