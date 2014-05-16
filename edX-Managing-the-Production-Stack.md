@@ -175,3 +175,29 @@ _While tailing the log files try to connect your browser to the LMS or Studio_
 
 * The production stack sends all application logs to rsyslog which writes config files to the `/edx/var/log` directory.
 * Supervisor logs stderr and stdout, its logs are located in `/edx/var/log/supervisor`
+
+
+## server-vars.yml does not make any changes after running the update bash script
+
+Take a look at this line in the `/edx/bin/update` bash script to see where the server-vars.yml file should be:
+
+* This means you are using an older version of the configuration repo, so create and add your settings in /edx/var/edx_ansible/server-vars.yml:
+
+
+```
+if [[ -f /edx/var/edx_ansible/server-vars.yml ]]; then
+    extra_args="-e@/edx/var/edx_ansible/server-vars.yml"
+fi
+```
+
+* The following line in /edx/bin/update means you are using the current version of the configuration repo. If so, create and modify your settings in /edx/app/edx_ansible/server-vars.yml:
+
+```
+if [[ -f /edx/app/edx_ansible/server-vars.yml ]]; then
+    extra_args="-e@/edx/app/edx_ansible/server-vars.yml"
+fi
+```
+
+* Notes: this may be changed in the future
+
+
