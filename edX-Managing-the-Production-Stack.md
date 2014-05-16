@@ -39,7 +39,11 @@ import /edx/var/edxapp/data  /var/tmp/edx-demo-course
   ```
 
 
-* **run migrations** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms syncdb --migrate --settings aws`
+* **run migrations** 
+
+   * LMS: `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms syncdb --migrate --settings aws`
+   * CMS: `sudo -u www-data /edx/bin/python.edxapp ./manage.py cms syncdb --migrate --settings aws`
+
 * **delete course** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py　cms --settings aws delete_course Organization/CourseNumber/CourseNumber commit`
 
 See `help` and `help <cmd>` for more information!
