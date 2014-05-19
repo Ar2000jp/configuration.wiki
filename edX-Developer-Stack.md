@@ -212,7 +212,7 @@ Logs for the running applications can be found in various application specific f
 
 ## VirtualBox 4.3.10 NFS Mounts
 
-* VirtualBox can have issues when Guest Additions don't match the version installed when it comes to NFS mounts.  In particular, VirtualBox 4.3.10 Guest Additions has an NFS mounting bug and can be fixed with 
+* VirtualBox has been updated to 4.3.12 to deal with this bug.  VirtualBox can have issues when Guest Additions don't match the version installed when it comes to NFS mounts.  In particular, VirtualBox 4.3.10 Guest Additions has an NFS mounting bug and can be fixed with 
 ```
 vagrant up
 vagrant ssh -c 'sudo ln -s /opt/VBoxGuestAdditions-4.3.10/lib/VBoxGuestAdditions /usr/lib/VBoxGuestAdditions'
