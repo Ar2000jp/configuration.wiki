@@ -46,7 +46,6 @@ wget https://raw.github.com/edx/configuration/master/util/install/vagrant.sh -O 
 
     ```
 sudo apt-get install -y build-essential software-properties-common python-software-properties curl git-core libxml2-dev libxslt1-dev python-pip python-apt python-dev
-wget https://bitbucket.org/pypa/setuptools/raw/0.8/ez_setup.py -O - | sudo python
 sudo pip install --upgrade pip
 sudo pip install --upgrade virtualenv
     ```
