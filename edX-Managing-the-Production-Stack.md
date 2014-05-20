@@ -133,8 +133,8 @@ To compile javascript and css outside of the update script run the following com
 * `sudo -u edxapp bash`
 * `source /edx/app/edxapp/edxapp_env`
 * `cd /edx/app/edxapp/edx-platform`
-* `SERVICE_VARIANT=lms rake lms:gather_assets:aws`
-* `SERVICE_VARIANT=cms rake cms:gather_assets:aws`
+* `paver update_assets cms --settings=aws`
+* `paver update_assets lms --settings=aws`
 
 # Troubleshooting
 ## Unable to connect to the LMS
