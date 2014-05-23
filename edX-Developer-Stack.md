@@ -402,3 +402,36 @@ then reload and re-provision the instance using these commands:
 vagrant reload
 vagrant provision
 ```
+
+Sometimes there's a failure to checkout the edx-platform repo:
+```
+TASK: [edxapp | checkout edx-platform repo into {{edxapp_code_dir}}] **********
+failed: [localhost] => {"cmd": ["/usr/bin/git", "ls-remote", "origin", "-h", "refs/heads/master"], "failed": true, "item": "", "rc": 128}
+stderr: Warning: Permanently added 'github.com,192.30.252.130' (RSA) to the list of known hosts.
+Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+msg: Warning: Permanently added 'github.com,192.30.252.130' (RSA) to the list of known hosts.
+Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+FATAL: all hosts have already failed -- aborting
+
+PLAY RECAP ********************************************************************
+           to retry, use: --limit @/root/vagrant-devstack.retry
+
+localhost                  : ok=125  changed=20   unreachable=0    failed=1
+
+
+
+Stderr from the command:
+
+stdin: is not a tty
+```
+If you're using ssh to access github, try switching over to https. ssh keys aren't installed inside the vagrant instance.
