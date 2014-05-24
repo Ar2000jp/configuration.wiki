@@ -29,7 +29,7 @@ Community Ubuntu AMIs have 8GB on the root directory, make sure to expand it bef
 ```
 sudo apt-get update -y
 sudo apt-get upgrade -y
-reboot
+sudo reboot
 ```
 
 * One step installation
