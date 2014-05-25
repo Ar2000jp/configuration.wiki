@@ -100,7 +100,7 @@ paver devstack --fast lms
 
 *Note: you can type `paver --help` to list commands, or `paver [command] --help` for command options.*
 
-Open a browser on your host machine and navigate to ``http://localhost:8000/`` to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
+Open a browser on your host machine and navigate to ``http://localhost:8000/`` [http://localhost:8000/](http://localhost:8000/) to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
 
 The latest version of devstack has the demo course pre-loaded and dummy accounts, you can log in to the website as:
 ```
