@@ -100,7 +100,7 @@ paver devstack --fast lms
 
 *Note: you can type `paver --help` to list commands, or `paver [command] --help` for command options.*
 
-Open a browser on your host machine and navigate to ``http://localhost:8000/`` [http://localhost:8000/](http://localhost:8000/) to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
+Open a browser on your host machine and navigate to [http://localhost:8000/](http://localhost:8000/) to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
 
 The latest version of devstack has the demo course pre-loaded and dummy accounts, you can log in to the website as:
 ```
@@ -145,7 +145,7 @@ There is a faster version of this command that starts the server without updatin
 paver devstack --fast studio
 ```
 
-Open a browser on your host machine and navigate to ``http://localhost:8001/`` to load Studio.  (Vagrant will forward port 8001 to the Studio server running in the VM.)
+Open a browser on your host machine and navigate to [http://localhost:8001/](http://localhost:8001/) to load Studio.  (Vagrant will forward port 8001 to the Studio server running in the VM.)
 
 * **OPTIONAL**: you can see what other commands are available on the server (such as creating users, collecting static files, etc) with:
 ```
