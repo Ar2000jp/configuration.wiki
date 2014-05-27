@@ -20,7 +20,7 @@ Please see our Ansible [coding conventions](https://github.com/edx/configuration
 
 ## Nota bene
 
-The edX configuration scripts need to be run as root on your servers and will makes changes to service configurations including, but not limited to, sshd, dhclient, sudo, apparmor and syslogd. Our scripts are made available as we use them and they implement our best practices. We strongly recommend that you review everything that these scripts will do before running them against your servers. We also recommend against running them against servers that are hosting other applications.  No warranty is expressed or implied.
+The edX configuration scripts need to be run as root on your servers and will make changes to service configurations including, but not limited to, sshd, dhclient, sudo, apparmor and syslogd. Our scripts are made available as we use them and they implement our best practices. We strongly recommend that you review everything that these scripts will do before running them against your servers. We also recommend against running them against servers that are hosting other applications.  No warranty is expressed or implied.
 
 ## Installation options
 
