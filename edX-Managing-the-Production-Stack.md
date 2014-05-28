@@ -34,8 +34,7 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
   cd /var/tmp
   git clone https://github.com/edx/edx-demo-course.git
   cd /edx/app/edxapp/edx-platform
-  sudo -u www-data /edx/bin/python.edxapp ./manage.py cms --settings=aws
-import /edx/var/edxapp/data  /var/tmp/edx-demo-course
+  sudo -u www-data /edx/bin/python.edxapp ./manage.py cms --settings=aws import /edx/var/edxapp/data  /var/tmp/edx-demo-course
   ```
 
 
