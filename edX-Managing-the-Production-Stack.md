@@ -113,7 +113,7 @@ These are the django commands to generate certificates for an entire course or a
 Note the *--insecure* flag which is so that http is used for the lms callback url. It is not necessary if https is supported on the lms.
 
 ```
-# Generate or regenerate a certificate for a singel user in a course
+# Generate or regenerate a certificate for a single user in a course
 sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws regenerate_user -u honor@example.com -c edX/Open_DemoX/edx_demo_course --insecure
 # Grade and generate certs for all users in a course
 sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws ungenerated_certs -c edX/Open_DemoX/edx_demo_course --insecure
