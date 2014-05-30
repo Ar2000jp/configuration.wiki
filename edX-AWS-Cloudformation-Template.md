@@ -67,12 +67,12 @@ Test this by typing `ssh ip-10-0-10-1.us-west-1.compute.internal`,
 are configured correctly you will ssh to 10.0.10.1, jumping
 transparently via your basion host.
 
-Getting this working in important because we'll be using Ansible
+Getting this working is important because we'll be using Ansible
 with the SSH transport and it will rely on this configuration
 being in place in order to configure your servers.
 
 You can automate building these rules for your VPC by using the
-`vpc-tools.py` script found in this repository at `configuration/util/vpc-tools\vpc-tools.py`
+`vpc-tools.py` script found in this repository at `configuration/util/vpc-tools/vpc-tools.py`
 
 Run the script with no arguments to get its usage information. An example command might look like:
 
@@ -80,7 +80,7 @@ Run the script with no arguments to get its usage information. An example comman
 python vpc-tools.py ssh-config stack-name testedx identity-file /path/to/private/key user ubuntu
 ```
 
-Updating the stack name and the path to the identity file should produce ssh configurations which should be copied into you ~/.ssh/config file.
+Updating the stack name and the path to the identity file should produce ssh configurations which should be copied into your ~/.ssh/config file.
 
 ### Finding your hosts via boto
 
@@ -127,7 +127,7 @@ be made necessary deployment or configuration.
 
 #### Provision the stack
 
-**This assumes that you have workng ssh as described above**
+**This assumes that you have working ssh as described above**
 
   ```
   cd playbooks
