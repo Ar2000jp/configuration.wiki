@@ -129,7 +129,7 @@ sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws ungenerat
 
 To compile javascript and css outside of the update script run the following commands:
 
-* `sudo -u -H edxapp bash`
+* `sudo -H -u edxapp bash`
 * `source /edx/app/edxapp/edxapp_env`
 * `cd /edx/app/edxapp/edx-platform`
 * `paver update_assets cms --settings=aws`
