@@ -19,6 +19,15 @@
 
 * use_blessed (boolean) : whether or not to use blessed AMIs
 
+### Configure edxapp repo
+
+Change the repo if edxapp
+
+    edx_platform_repo: "https://{{ COMMON_GIT_MIRROR }}/edx/edx-platform.git"
+    # `edx_platform_version` can be anything that git recognizes as a commit
+    # reference, including a tag, a branch name, or a commit hash
+    edx_platform_version: 'release'
+
 ### Configure theme
 
 Add to the **refs** section the following variables if you want to change default theme, here the default values
