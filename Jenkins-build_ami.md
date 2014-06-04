@@ -18,3 +18,12 @@
 * base_ami (string) : Optional AMI to use as base AMI for abbey instance, see [[Single-AWS-server-installation-using-Amazon-Machine-Image]]
 
 * use_blessed (boolean) : whether or not to use blessed AMIs
+
+### Configure theme
+
+Add to the **refs** section the following variables if you want to change default theme, here the default values
+
+    edxapp_use_custom_theme: false
+    edxapp_theme_name: ""
+    edxapp_theme_source_repo: 'https://{{ COMMON_GIT_MIRROR }}/Stanford-Online/edx-theme.git'
+    edxapp_theme_version: 'master'
