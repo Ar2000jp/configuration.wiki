@@ -86,7 +86,7 @@ xserver                          RUNNING    pid 19854, uptime 0:00:04
 
 Use the `/edx/bin/update` to update repo versions on the server.
 
-Allowed `repo` names [cs_comments_service,ease,discern,xqueue,xserver,edx-platform,configuration,edx-ora]
+Allowed `repo` names [cs_comments_service,ease,xqueue,xserver,edx-platform,configuration,edx-ora,read-only-certificate-code]
 
 Examples:
 * `sudo /edx/bin/update edx-platform master` - change edx-platform to use the latest on the master branch
