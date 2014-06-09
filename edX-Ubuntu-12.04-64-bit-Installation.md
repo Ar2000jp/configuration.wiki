@@ -19,7 +19,7 @@ Community Ubuntu AMIs have 8GB on the root directory, make sure to expand it bef
 
 ### Installation instructions
 
-***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a virtual machine. By default ssh will only allow key based authentication.
+***WARNING***: These instructions will potentially destroy the server they are run on, you should only do them on a freshly installed virtual machine. **By default ssh will only allow key based authentication**.  Please setup key based SSH logins or modify the configuration repo to allow for password based SSH logins before running ansible.
 
 * If you are running your services behind a proxy, please see [here](https://github.com/edx/configuration/wiki/edX-proxy-instructions)
 
@@ -56,6 +56,8 @@ sudo pip install --upgrade virtualenv
 cd /var/tmp
 git clone -b release https://github.com/edx/configuration
       ```
+
+      To allow password based SSH authentication, edit the common role inside of ```configuration/playbooks/roles/common/defaults/main.yml``` and set ```COMMON_SSH_PASSWORD_AUTH``` to ```"Yes"```
 
       Install the ansible requirements
 
