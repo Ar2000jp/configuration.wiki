@@ -12,7 +12,7 @@ https_proxy=http://proxy.local.com:PORT
 ftp_proxy=http://proxy.local.com:PORT
 socks_proxy=http://proxy.local.com:PORT
 no_proxy=localhost
-JAVA_OPTS=-DproxyHost=proxy.local.com -DproxyPort=PORT
+JAVA_OPTS="-DproxyHost=proxy.local.com -DproxyPort=PORT"
 ```
 
 * Save the file. 
