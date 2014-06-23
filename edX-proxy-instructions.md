@@ -12,6 +12,7 @@ https_proxy=http://proxy.local.com:PORT
 ftp_proxy=http://proxy.local.com:PORT
 socks_proxy=http://proxy.local.com:PORT
 no_proxy=localhost
+JAVA_OPTS=-DproxyHost=proxy.local.com -DproxyPort=PORT
 ```
 
 * Save the file. 
@@ -26,7 +27,7 @@ Defaults        env_reset
 ```
 * Below add 
 ```
-Defaults        env_keep += "http_proxy https_proxy ftp_proxy socks_proxy no_proxy"
+Defaults        env_keep += "http_proxy https_proxy ftp_proxy socks_proxy no_proxy JAVA_OPTS"
 ```
 * Edit the /etc/apt/apt.conf file 
 ```
