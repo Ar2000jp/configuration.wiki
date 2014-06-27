@@ -5,7 +5,7 @@ These are installation instructions for the [edX Production Stack](https://githu
     * us-west-1: **ami-48d1e90d**
     * eu-west-1: **ami-3b76b34c**
     * ap-southeast-1: **ami-42a2f110**
-* We recommend selecting an m3.medium instance.
+* We recommend selecting an m3.medium or larger instance.
 * After launching the server you can connect to the LMS on **port 80** and Studio on **port 18010**
 * Basic auth for the site is username: edx password: edx
 * The default login is user: staff@example.com password: edx
