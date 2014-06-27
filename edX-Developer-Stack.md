@@ -22,13 +22,12 @@ Before installing and using the edX Developer Stack, you should:
 
 * Understand basic terminal usage: see [this introduction](http://blog.teamtreehouse.com/introduction-to-the-mac-os-x-command-line) to the Mac OS X terminal.
 * Understand Vagrant commands: see [the Vagrant "Getting Started" guide](http://docs.vagrantup.com/v2/getting-started/index.html) for a quick introduction.
-* Devstack uses VirtualBox Guest Additions to share folders via NFS to allow for easier development.  An NFS client should be installed prior to use if your OS doesn't come with it pre-installed.
+* Devstack uses VirtualBox Guest Additions to share folders via NFS or VBOXFS to allow for easier development.  An NFS client should be installed prior to use if your OS doesn't come with it pre-installed.  For Windows users, NFS is not supported but VBOXFS is and can be called via an environment variable.
 
 # Installing the edX Developer Stack
 
 * Install the latest [VirtualBox](https://www.virtualbox.org/wiki/Downloads) >= 4.3.12  
 * Install the latest [Vagrant](https://github.com/edx/configuration/wiki/Installing-Vagrant) >= 1.5.3 (for vagrant >= 1.6, you may need to apply [these workarounds](https://github.com/mitchellh/vagrant/issues/3769))
-* Make sure you have nfsd running.
 * Download the Vagrantfile and create the Vagrant instance:
     
         mkdir devstack
@@ -40,15 +39,17 @@ Before installing and using the edX Developer Stack, you should:
     * Note: The first time you create the virtual machine (VM) instance, Vagrant will download the base box, which is about 4GB.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
-    * The base box can also be downloaded using [Torrent](https://s3.amazonaws.com/edx-static/vagrant-images/20140418-injera-devstack.box?torrent). Once downloaded, you can add the box using 'vagrant box add (box-name) (path-to-box-file)'.
+    * The base box can also be downloaded using [Torrent](https://s3.amazonaws.com/edx-static/vagrant-images/20140625-johnnycake-devstack.box?torrent). Once downloaded, you can add the box using 'vagrant box add (box-name) (path-to-box-file)'.
 
-    * After the VM is booted up, it mounts the shared folders so they can be accessed by both your host system and the virtual system. When it gets to this point it is asking for your password on the host system.
+    * After the VM is booted up, it mounts the shared folders so they can be accessed by both your host system and the virtual system. When it gets to this point it may ask for your password on the host system.
 
             [default] Exporting NFS shared folders...
             Preparing to edit /etc/exports. Administrator privileges will be required...
             Password:
 
 * Once the VM is created, log in to the VM via the command: `vagrant ssh`
+
+* **OPTIONAL** [pertains to Windows and others having issues with NFS]: To use VBOXFS, set in your shell the environment variable `VAGRANT_USE_VBOXFS = true`
 
 * **OPTIONAL** [pertains to unix/linux and mac hosts]: To use "preview" from within Studio, you will need to add a line, `192.168.33.10  preview.localhost` to your development machine's `/etc/hosts` file.  For example:
 
