@@ -2,7 +2,7 @@
 
 ## Check versions of VirtualBox/Vagrant
 
-If you have any problem installing or starting the VM with Vagrant, first check that you have the required versions of [VirtualBox 4.2](https://www.virtualbox.org/wiki/Download_Old_Builds_4_2) and [Vagrant](https://www.vagrantup.com/downloads.html)
+If you have any problem installing or starting the VM with Vagrant, first check that you have the most recent versions of [VirtualBox 4.3](https://www.virtualbox.org/wiki/Downloads) and [Vagrant](https://www.vagrantup.com/downloads.html)
 
 ## Reinstalling
 
@@ -37,7 +37,7 @@ Vagrant assumes that this means the command failed!
 mount -o vers=3 192.168.20.1:'/Users/Bluelysium/edx-platform' /edx/edx-platform
 ```
 
-Under MacOS, make sure your version of VirtualBox matches the Guest Additions installed on the release, currently 4.2. If that is the case, try to re-run - Vagrant is known to sometimes fail on the first attempt to mount a NFS folder: 
+Under MacOS, make sure your version of VirtualBox matches the Guest Additions installed on the release, currently 4.3. If that is the case, try to re-run - Vagrant is known to sometimes fail on the first attempt to mount a NFS folder: 
 
 ```
 $ vagrant halt ; vagrant up
@@ -65,6 +65,8 @@ You need to install NFS. Under Debian/Ubuntu, for example:
 ```
 $ sudo apt-get install nfs-common nfs-kernel-server
 ```
+
+If all else fails with NFS, pass the environment variable `VAGRANT_USE_VBOXFS=true` when doing a vagrant up.
 
 ## Download of `precise64` image fails
 
