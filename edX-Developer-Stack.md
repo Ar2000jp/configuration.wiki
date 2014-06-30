@@ -217,7 +217,7 @@ Logs for the running applications can be found in various application specific f
 ```
 vagrant up
 vagrant ssh -c 'sudo ln -s /opt/VBoxGuestAdditions-4.3.10/lib/VBoxGuestAdditions /usr/lib/VBoxGuestAdditions'
-vagrant reload` 
+vagrant reload
 ```
 
 ## General tips
