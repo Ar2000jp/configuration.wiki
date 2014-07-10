@@ -111,11 +111,11 @@ The latest version of devstack has the demo course pre-loaded and dummy accounts
  honor@example.com / edx
 ```
 
-If you are bringing up LMS with a custom configuration (I'll call it `devstack_mod`, but you name yours as you require):
+If you are bringing up LMS with a custom configuration (For example `devstack` as for developer stack and `devstack.py`, but you name yours as you require):
 
   * Update requirements, and compile Sass and CoffeeScript:
 ```
-paver update_assets --settings devstack_mod lms
+paver update_assets --settings devstack lms
 ```
    *Note*:  `paver -h` will show other available commands, `rake -T` will show available rake commands
 
