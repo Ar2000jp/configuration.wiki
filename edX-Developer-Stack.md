@@ -121,9 +121,9 @@ paver update_assets --settings devstack_mod lms
 
   * Start your custom configured server:
 ```
-./manage.py lms runserver --settings=devstack_mod 0.0.0.0:8000
+./manage.py lms runserver --settings=devstack 0.0.0.0:8000
 ```
-   *Note*:  `./manage.py lms -h --settings=devstack_mod` will show other available commands on the server.
+   *Note*:  `./manage.py lms -h --settings=devstack` will show other available commands on the server.
 
 
 ## Studio Workflow
