@@ -37,7 +37,7 @@ Sol
 
 create file .my.cnf similar to following:
 
-# more /root/.my.cnf
+<!-- more /root/.my.cnf -->
 
 [client]
 
