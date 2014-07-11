@@ -111,19 +111,19 @@ The latest version of devstack has the demo course pre-loaded and dummy accounts
  honor@example.com / edx
 ```
 
-If you are bringing up LMS with a custom configuration (For example `devstack` as for developer stack and `devstack.py`, but you name yours as you require):
+If you are bringing up LMS with a custom configuration (I'll call it `devstack_mod`, but you name yours as you require):
 
   * Update requirements, and compile Sass and CoffeeScript:
 ```
-paver update_assets --settings devstack lms
+paver update_assets --settings devstack_mod lms
 ```
    *Note*:  `paver -h` will show other available commands, `rake -T` will show available rake commands
 
   * Start your custom configured server:
 ```
-./manage.py lms runserver --settings=devstack 0.0.0.0:8000
+./manage.py lms runserver --settings=devstack_mod 0.0.0.0:8000
 ```
-   *Note*:  `./manage.py lms -h --settings=devstack` will show other available commands on the server.
+   *Note*:  `./manage.py lms -h --settings=devstack_mod` will show other available commands on the server.
 
 
 ## Studio Workflow
