@@ -57,7 +57,7 @@ cd /var/tmp
 git clone -b release https://github.com/edx/configuration
       ```
 
-      To allow password based SSH authentication, edit the common role inside of ```configuration/playbooks/roles/common/defaults/main.yml``` and set ```COMMON_SSH_PASSWORD_AUTH``` to ```"Yes"```
+      To allow password based SSH authentication, edit the common role inside of ```configuration/playbooks/roles/common/defaults/main.yml``` and set ```COMMON_SSH_PASSWORD_AUTH``` to ```"yes"```
 
       Install the ansible requirements
 
