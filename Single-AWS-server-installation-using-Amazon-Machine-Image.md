@@ -6,7 +6,7 @@ These are installation instructions for the [edX Production Stack](https://githu
     * eu-west-1: **ami-6d2fe51a**
     * ap-southeast-1: **ami-dc326c8e**
 * We recommend selecting an m3.medium or larger instance.
-* After launching the server update the codebase `sudo /edx/bin/update edx-platform release`
+* After launching the server, update the codebase with `sudo /edx/bin/update edx-platform release`
 * Once the update is complete, you can connect to the LMS on **port 80** and Studio on **port 18010**
 * Basic auth for the site is username: edx password: edx
 * The default login is user: staff@example.com password: edx
