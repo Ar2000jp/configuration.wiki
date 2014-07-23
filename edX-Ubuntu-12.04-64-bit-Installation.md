@@ -12,7 +12,7 @@ _Note: This will runs mysql, memcache, mongo, and all of the edX services (lms, 
 * **At least one 2.00GHz CPU or EC2 compute unit**
 * **Minimum 25GB of free disk, 50GB recommended for production servers**
 
-For hosting in Amazon we recommend an m1.medium server, see https://aws.amazon.com/ec2/pricing
+For hosting in Amazon we recommend an m3.medium server, see https://aws.amazon.com/ec2/pricing
 
 Community Ubuntu AMIs have 8GB on the root directory, make sure to expand it before installing.
 
