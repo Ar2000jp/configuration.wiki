@@ -40,7 +40,7 @@ sudo reboot
 wget https://raw.github.com/edx/configuration/master/util/install/vagrant.sh -O - | bash
     ```
 
-* Manual installation (without vagrant)
+* Manual installation (does what the script does)
 
     Perform the steps below
 
