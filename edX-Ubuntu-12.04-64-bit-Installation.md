@@ -67,9 +67,9 @@ sudo pip install -r requirements.txt
       ```
 
       Run the edx_sandbox.yml playbook in the configuration/playbooks directory
-        ```
+       ```
 cd /var/tmp/configuration/playbooks && sudo ansible-playbook -c local ./edx_sandbox.yml -i "localhost,"
-        ```
+       ```
 
 **Note: If you are running on an older version of the configuration repo, use the variable 'edx_platform_commit' instead.**
 
