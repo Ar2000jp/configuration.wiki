@@ -324,7 +324,7 @@ and then do the same thing for Studio with
 ```
 sudo su edxapp
 cd /edx/app/edx-platform
-./manage.py cms syncdb --migrate --settings=devstack`.
+./manage.py cms syncdb --migrate --settings=devstack
 ```
 ## Ubuntu: 
 
