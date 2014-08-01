@@ -75,7 +75,7 @@ cd /var/tmp/configuration/playbooks && sudo ansible-playbook -c local ./edx_sand
 
 * Note: If you get npm Error: failed to fetch from registry: coffee-script, put
 ```
-registry = "https://registry.npmjs.org/"
+registry = "http://registry.npmjs.org/"
 ```
 to  _/usr/share/npm/npmrc_ and retry the installation.
 
