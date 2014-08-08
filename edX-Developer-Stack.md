@@ -184,17 +184,17 @@ sudo su edxapp
  
 * Run the Python unit tests
 ```
-rake test:python
+paver test_python
 ```
 
 * Run the JavaScript unit tests
 ```
-rake test:js
+paver test_js
 ```
 
 * Run the LMS and Studio acceptance tests
 ```
-rake test:acceptance
+paver test_acceptance
 ```
 
 See [the docs on testing edx-platform](https://github.com/edx/edx-platform/blob/master/docs/en_us/internal/testing.md) for detailed information about writing and running tests.
