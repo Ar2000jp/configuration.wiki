@@ -85,14 +85,12 @@ If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 ## LMS Workflow
 
 Within the VM instance, switch to the edxapp account: `sudo su edxapp`
-* This will source the edxapp environment (`/edx/app/edxapp/edxapp_env`) so that the venv python, rbenv ruby and rake are in your search path.  
+* This will source the edxapp environment (`/edx/app/edxapp/edxapp_env`) so that the venv python and rbenv ruby are in your search path.  
 * It will also set the current working directory to the edx-platform repository (`/edx/app/edxapp/edx-platform`).
 
 If you are running the developer stack with the standard environment file, `lms/envs/devstack.py`, then you can use this command:
 ```
 paver devstack lms
-
-# the deprecated command: rake devstack[lms] - will redirect to the correct paver command for now;
 ```
 There is a faster version of this command that starts the server without updating requirements or compiling assets.   To ONLY start the server:
 ```
@@ -117,7 +115,7 @@ If you are bringing up LMS with a custom configuration (For example `devstack` a
 ```
 paver update_assets --settings devstack lms
 ```
-   *Note*:  `paver -h` will show other available commands, `rake -T` will show available rake commands
+   *Note*:  `paver -h` will show other available commands
 
   * Start your custom configured server:
 ```
@@ -132,7 +130,7 @@ Within the VM instance, switch to the edxapp account:
 ```
 sudo su edxapp
 ```
-*This will source the edxapp environment (`/edx/app/edxapp/edxapp_env`) so that the venv python, rbenv ruby and rake are in your search path.  It will also set the current working directory to the edx-platform repository (`/edx/app/edxapp/edx-platform`).*
+*This will source the edxapp environment (`/edx/app/edxapp/edxapp_env`) so that the venv python and rbenv ruby are in your search path.  It will also set the current working directory to the edx-platform repository (`/edx/app/edxapp/edx-platform`).*
 
 **Note:** the following steps are for running with the standard configuration file.
 To run Studio with a custom configuration, follow the instructions as for LMS, above, replacing `lms` with `cms` in the commands.
@@ -268,16 +266,6 @@ becomes
 http://127.0.0.1:8001/activate/a19de8c6330f4213ac3313c147297990
 ```
 
-* Rake: No such file or directory: If you see this error message in the console:
-```
-bash: /edx/app/edxapp/edx-platform/bin/rake: No such file or directory
-```
-then you probably used `git clean`, which deletes "binstubs" required to run Rake.  To re-create them, run:
-```
-bundle install --binstubs
-```
-from within the edx-platform directory.
-
 * Database migrations: If you update the platform code, then when using the application you get an error message in your browser like this:
 ```
 Exception Type:   DatabaseError
@@ -287,7 +275,7 @@ Exception Value:
 
 Exception Location:   /edx/app/edxapp/venvs/edxapp/local/lib/python2.7/site-packages/MySQLdb/connections.py in defaulterrorhandler, line 36
 ```
-there have been database migrations that you need to perform. Note this will *not* destroy your data. You can use the following rake task:
+there have been database migrations that you need to perform. Note this will *not* destroy your data. You can use the following command:
 ```
 paver update_db -s devstack
 ```
