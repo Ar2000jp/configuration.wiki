@@ -209,6 +209,44 @@ Logs for the running applications can be found in various application specific f
 
 # Troubleshooting / Issues / Workarounds
 
+## Provisioning Issues
+
+**edx-platform checkout failure**
+
+Sometimes there's a failure to checkout the edx-platform repo (as shown below). This can occur if the edx-platform repository is already checked out on your machine and the git URL for the origin remote is set to an SSH URL (e.g. git@github.com:edx/edx-platform.git) instead of HTTPS e.g. https://github.com/edx/edx-platform.git).
+
+SSH keys are not installed on the Vagrant box so SSH remotes will not work. Use an HTTPS remote instead to resolve this issue.
+```
+TASK: [edxapp | checkout edx-platform repo into {{edxapp_code_dir}}] **********
+failed: [localhost] => {"cmd": ["/usr/bin/git", "ls-remote", "origin", "-h", "refs/heads/master"], "failed": true, "item": "", "rc": 128}
+stderr: Warning: Permanently added 'github.com,192.30.252.130' (RSA) to the list of known hosts.
+Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+msg: Warning: Permanently added 'github.com,192.30.252.130' (RSA) to the list of known hosts.
+Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+FATAL: all hosts have already failed -- aborting
+
+PLAY RECAP ********************************************************************
+           to retry, use: --limit @/root/vagrant-devstack.retry
+
+localhost                  : ok=125  changed=20   unreachable=0    failed=1
+
+
+
+Stderr from the command:
+
+stdin: is not a tty
+```
+
 ## VirtualBox 4.3.10 NFS Mounts
 
 * VirtualBox has been updated to 4.3.12 to deal with this bug.  VirtualBox can have issues when Guest Additions don't match the version installed when it comes to NFS mounts.  In particular, VirtualBox 4.3.10 Guest Additions has an NFS mounting bug and can be fixed with 
@@ -391,36 +429,3 @@ then reload and re-provision the instance using these commands:
 vagrant reload
 vagrant provision
 ```
-
-Sometimes there's a failure to checkout the edx-platform repo:
-```
-TASK: [edxapp | checkout edx-platform repo into {{edxapp_code_dir}}] **********
-failed: [localhost] => {"cmd": ["/usr/bin/git", "ls-remote", "origin", "-h", "refs/heads/master"], "failed": true, "item": "", "rc": 128}
-stderr: Warning: Permanently added 'github.com,192.30.252.130' (RSA) to the list of known hosts.
-Permission denied (publickey).
-fatal: Could not read from remote repository.
-
-Please make sure you have the correct access rights
-and the repository exists.
-
-msg: Warning: Permanently added 'github.com,192.30.252.130' (RSA) to the list of known hosts.
-Permission denied (publickey).
-fatal: Could not read from remote repository.
-
-Please make sure you have the correct access rights
-and the repository exists.
-
-FATAL: all hosts have already failed -- aborting
-
-PLAY RECAP ********************************************************************
-           to retry, use: --limit @/root/vagrant-devstack.retry
-
-localhost                  : ok=125  changed=20   unreachable=0    failed=1
-
-
-
-Stderr from the command:
-
-stdin: is not a tty
-```
-If you're using ssh to access github, try switching over to https. ssh keys aren't installed inside the vagrant instance.
