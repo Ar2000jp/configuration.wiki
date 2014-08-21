@@ -19,7 +19,7 @@ Default username/password: vagrant/vagrant
 Once the VM is running, you can access the LMS and Studio at these URLS:
 
 * LMS: http://192.168.33.10/
-* Studio: http://192.168.33.10:18001/
+* Studio: http://192.168.33.10:18010/
 
 The basic auth user and password are both set to "edx"
 
