@@ -352,6 +352,22 @@ sudo su edxapp
 cd /edx/app/edx-platform
 ./manage.py cms syncdb --migrate --settings=devstack
 ```
+
+## Forums / Ruby Issues:
+
+* Bundler::GemNotFound on ruby startup
+
+Your gems need updating (might happen when switching versions of cs_comment_service).
+Run `bundle install` to resolve this, and then retry.
+
+If you are getting a password prompt after running bundle install, you will need to fix some directory permissions:
+```
+# NOTE do this as user vagrant, not user forum
+sudo chmod -R 0770 /edx/app/forum/.rbenv
+sudo chmod -R 0770 /edx/app/forum/.gem
+```
+Then sudo back to user forum, do `bundle install` again, and you should no longer be prompted.
+
 ## Ubuntu: 
 
 * if you see this message:
