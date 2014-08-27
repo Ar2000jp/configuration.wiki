@@ -47,6 +47,22 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
 
 See `help` and `help <cmd>` for more information!
 
+## Use runserver instead of gunicorn (helpful for debugging)
+
+* Shutdown the lms and cms (and optionally the workers)
+```
+sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf
+> stop edxapp: edxapp_worker:
+```
+* Launch the lms using the debug server
+
+```
+cd /edx/app/edxapp/edx-platform
+sudo -u www-data /edx/bin/python.edxapp ./manage.py lms runserver 8000 --settings aws
+```
+
+When you connect your browser requests will go to the debug server instead of gunicorn through nginx.
+You will still need to compile static assets of they change
 
 ## See what services are running
 
