@@ -1,6 +1,6 @@
 This guide documents my experiences preparing to launch a production service on a dedicated server.
 
-The initial starting point for this guide is to first follow the instructions given at:  
+The initial starting point for this guide is to first follow the instructions given at the following link using a dedicated ubuntu 12.04 server:  
 https://github.com/edx/configuration/wiki/edX-Ubuntu-12.04-64-bit-Installation
 
 
