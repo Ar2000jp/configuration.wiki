@@ -18,7 +18,7 @@ Setup Firewall if the machine is open the internet.  If you don't do this you wi
 	service iptables-persistent start
 	(Edit file /etc/iptables/rules.v4 and /etc/iptables/rules.v6 if you want to change these later)
 
-Only login with keys.  If you don't do this you will get hacked.
+Only login with keys and don't allow login from root.  If you don't do this you will get hacked.
 
 	# add an account to login to that can sudo root (change mysuper to something else)
 	adduser mysuper
