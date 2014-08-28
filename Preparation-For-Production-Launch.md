@@ -3,22 +3,22 @@ This guide documents experiences preparing to launch a production service on a d
 The initial starting point for this guide is to first follow the instructions given at the following link using a dedicated ubuntu 12.04 minimal server installation:  
 https://github.com/edx/configuration/wiki/edX-Ubuntu-12.04-64-bit-Installation
 
-Only login with keys
+Only login with keys.  If you don't do this you will get hacked.
 
-Setup Firewall if the machine is open the internet
+Setup Firewall if the machine is open the internet.  If you don't do this you will get hacked.
 
- # setup ip tables
- iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
- iptables -A INPUT -p tcp --dport ssh -j ACCEPT
- iptables -A INPUT -p tcp --dport 80 -j ACCEPT
- iptables -A INPUT -p tcp --dport 443 -j ACCEPT
- iptables -A INPUT -p tcp --dport 18010 -j ACCEPT
- iptables -A INPUT -j DROP
- iptables -I INPUT 1 -i lo -j ACCEPT
- iptables -L
- apt-get install iptables-persistent
- service iptables-persistent start
- (Edit file /etc/iptables/rules.v4 and /etc/iptables/rules.v6 if you want to change these later)
+	# setup ip tables
+	iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+	iptables -A INPUT -p tcp --dport ssh -j ACCEPT
+	iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+	iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+	iptables -A INPUT -p tcp --dport 18010 -j ACCEPT
+	iptables -A INPUT -j DROP
+	iptables -I INPUT 1 -i lo -j ACCEPT
+	iptables -L
+	apt-get install iptables-persistent
+	service iptables-persistent start
+	(Edit file /etc/iptables/rules.v4 and /etc/iptables/rules.v6 if you want to change these later)
 
 
 
