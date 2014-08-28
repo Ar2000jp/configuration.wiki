@@ -20,13 +20,13 @@ Setup Firewall if the machine is open the internet.  If you don't do this you wi
 
 Only login with keys.  If you don't do this you will get hacked.
 
-	# add an account to login to that can sudo root
+	# add an account to login to that can sudo root (change mysuper to something else)
 	adduser mysuper
 	adduser mysuper sudo
 
 	# setup ssh login.
 	(key already generated)
-	cat ~/.ssh/id_rsa.pub | ssh op@88.198.57.112 "mkdir -p ~/.ssh && cat >>  ~/.ssh/authorized_keys"
+	cat ~/.ssh/id_rsa.pub | ssh mysuper@<my ip> "mkdir -p ~/.ssh && cat >>  ~/.ssh/authorized_keys"
 	edit /etc/ssh/sshd_config and change the following line:
 	PermitRootLogin no
 	reload ssh
