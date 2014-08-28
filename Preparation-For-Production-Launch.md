@@ -5,7 +5,20 @@ https://github.com/edx/configuration/wiki/edX-Ubuntu-12.04-64-bit-Installation
 
 Only login with keys
 
-Setup Firewall
+Setup Firewall if the machine is open the internet
+
+ # setup ip tables
+ iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+ iptables -A INPUT -p tcp --dport ssh -j ACCEPT
+ iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+ iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+ iptables -A INPUT -p tcp --dport 18010 -j ACCEPT
+ iptables -A INPUT -j DROP
+ iptables -I INPUT 1 -i lo -j ACCEPT
+ iptables -L
+ apt-get install iptables-persistent
+ service iptables-persistent start
+ (Edit file /etc/iptables/rules.v4 and /etc/iptables/rules.v6 if you want to change these later)
 
 
 
