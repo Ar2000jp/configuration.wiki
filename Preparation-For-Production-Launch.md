@@ -1,3 +1,10 @@
+This guide documents my experiences preparing to launch a production service on a dedicated server.
+
+The initial starting point for this guide is to first follow the instructions given at:  
+https://github.com/edx/configuration/wiki/edX-Ubuntu-12.04-64-bit-Installation
+
+
+
 In a new Ubuntu 12.04 server, install MongoDB with the following commands:
 
 	sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
