@@ -19,6 +19,7 @@ Setup Firewall if the machine is open the internet.  If you don't do this you wi
 	(Edit file /etc/iptables/rules.v4 and /etc/iptables/rules.v6 if you want to change these later)
 
 Only login with keys.  If you don't do this you will get hacked.
+
 	# add an account to login to that can sudo root
 	adduser mysuper
 	adduser mysuper sudo
@@ -30,6 +31,18 @@ Only login with keys.  If you don't do this you will get hacked.
 	PermitRootLogin no
 	reload ssh
 	(on client machine needed to do: ssh-add)
+
+Before closing this shell, make sure you can login with your key from another window.
+
+Install Docker to allow splitting web server and database into separate containers.
+
+	# install docker- requires upgrading the kernal.  This is not for everyone
+	apt-get install linux-image-generic-lts-raring linux-headers-generic-lts-raring
+	reboot
+	apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 36A1D7869245C8950F966E92D8576A8BA88D21E9
+	sudo sh -c "echo deb https://get.docker.io/ubuntu docker main > /etc/apt/sources.list.d/docker.list"
+	apt-get update
+	apt-get install lxc-docker
 
 In a new Ubuntu 12.04 server, install MongoDB with the following commands:
 
