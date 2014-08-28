@@ -36,7 +36,7 @@ Only login with keys and don't allow login from root.  If you don't do this you 
 
 Before closing this shell, make sure you can login with your key from another window.
 
-Install Docker to allow splitting web server and database into separate containers.
+Install Docker to allow splitting web server and database into separate containers.  You can also run multiple dedicated servers.
 
 	# install docker- requires upgrading the kernal.  This is not for everyone
 	apt-get install linux-image-generic-lts-raring linux-headers-generic-lts-raring
