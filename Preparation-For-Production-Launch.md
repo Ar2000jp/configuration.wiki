@@ -3,8 +3,6 @@ This guide documents experiences preparing to launch a production service on a d
 The initial starting point for this guide is to first follow the instructions given at the following link using a dedicated ubuntu 12.04 minimal server installation:  
 https://github.com/edx/configuration/wiki/edX-Ubuntu-12.04-64-bit-Installation
 
-Only login with keys.  If you don't do this you will get hacked.
-
 Setup Firewall if the machine is open the internet.  If you don't do this you will get hacked.
 
 	# setup ip tables
@@ -20,7 +18,18 @@ Setup Firewall if the machine is open the internet.  If you don't do this you wi
 	service iptables-persistent start
 	(Edit file /etc/iptables/rules.v4 and /etc/iptables/rules.v6 if you want to change these later)
 
+Only login with keys.  If you don't do this you will get hacked.
+	# add an account to login to that can sudo root
+	adduser mysuper
+	adduser mysuper sudo
 
+	# setup ssh login.
+	(key already generated)
+	cat ~/.ssh/id_rsa.pub | ssh op@88.198.57.112 "mkdir -p ~/.ssh && cat >>  ~/.ssh/authorized_keys"
+	edit /etc/ssh/sshd_config and change the following line:
+	PermitRootLogin no
+	reload ssh
+	(on client machine needed to do: ssh-add)
 
 In a new Ubuntu 12.04 server, install MongoDB with the following commands:
 
