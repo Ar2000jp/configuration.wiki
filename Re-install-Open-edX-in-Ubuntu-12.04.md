@@ -12,19 +12,27 @@ This means that your server has already been installed mysql server and have a d
 => To fix this error, create the **/root/.my.cnf** file with the following content:
 
 `[client]`
+
 `user=root`
+
 `password=<your root pass>`
 
 `[mysql]`
+
 `user=root`
+
 `password=<your root pass>`
 
 `[mysqldump]`
+
 `user=root`
+
 `password=<your root pass>`
 
 `[mysqldiff]`
+
 `user=root`
+
 `password=<your root pass>`
 
 
