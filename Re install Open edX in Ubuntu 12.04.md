@@ -1,4 +1,4 @@
-Officially, you should only run the [Ubuntu bootstrap script](https://github.com/edx/configuration/wiki/edX-Ubuntu-12.04-64-bit-Installation) on a freshly installed Ubuntu server, because it will potentially destroy the server they are run on. Actually, you can do a re-installation of the Open edX stack on the same server with an extra effort. There will be a couple of issues you need to solve in order to move forward. Here are some of them:
+Officially, you should only run the [Ubuntu bootstrap script](https://github.com/edx/configuration/wiki/edX-Ubuntu-12.04-64-bit-Installation) on a freshly installed Ubuntu server, because it will potentially destroy the server It is run on. Actually, you can do a re-installation of the Open edX stack on the same server with an extra effort. There will be a couple of issues you need to solve in order to move forward. Here are some of them:
 
 **1. MySQL error:**
 
