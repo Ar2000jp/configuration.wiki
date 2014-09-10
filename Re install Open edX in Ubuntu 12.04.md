@@ -1,6 +1,6 @@
 Officially, you should only run the [Ubuntu bootstrap script](https://github.com/edx/configuration/wiki/edX-Ubuntu-12.04-64-bit-Installation) on a freshly installed Ubuntu server, because it will potentially destroy the server It is run on. Actually, you can do a re-installation of the Open edX stack on the same server with an extra effort. There will be a couple of issues you need to solve in order to move forward. Here are some of them:
 
-**1. MySQL error:**
+### **1. MySQL error:**
 
 > TASK: [edxlocal | create a database for edxapp] ******************************* 
 
@@ -36,7 +36,7 @@ This means that your server has already been installed mysql server and have a d
 `password=<your root pass>`
 
 
-**2. If the process fail at importing demo course step:**
+### **2. If the process fail at importing demo course step:**
 
 => remove/comment out the demo role from **/var/tmp/configuration/playbooks/edx_sandbox.yml**
 (because you don't need this course)
@@ -45,7 +45,8 @@ This means that your server has already been installed mysql server and have a d
 
 `# sudo ansible-playbook -c local ./edx_sandbox.yml -i "localhost," --limit @/root/edx_sandbox.retry`
 
-**3. If fail at installing xqueue's "install python post-requirements" step:**
+
+### **3. If fail at installing xqueue's "install python post-requirements" step:**
 
 => source to the xqueue virtualenv:
 
