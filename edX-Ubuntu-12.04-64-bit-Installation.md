@@ -25,8 +25,12 @@ Community Ubuntu AMIs have 8GB on the root directory, make sure to expand it bef
 
 * **By default ssh will only allow key based authentication**.  Please setup key based SSH logins or modify the configuration repo to allow for password based SSH logins before running ansible.
 
+***NOTES***:
 
 * If you are running your services behind a proxy, please see [here](https://github.com/edx/configuration/wiki/edX-proxy-instructions)
+
+
+***LET'S START***:
 
 * Launch an Ubuntu 12.04 64-bit server and login to it as a user that has full sudo privileges. If you use EC2, use at least m1.large type with EBS and allocate ~50 GB to the root user.
 
