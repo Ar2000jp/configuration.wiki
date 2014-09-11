@@ -21,7 +21,7 @@ Community Ubuntu AMIs have 8GB on the root directory, make sure to expand it bef
 
 ***WARNING***: 
 
-* These instructions will potentially destroy the server they are run on, you should only do them on a freshly installed virtual machine. But if you still want to have a try to re-intall the Open edX stack on the same server, please see [this article](https://github.com/edx/configuration/wiki/Re-install-Open-edX-in-Ubuntu-12.04) for some issues you may face and how to fix them.
+* These instructions will potentially **destroy the server** they are run on, you should only do them on a freshly installed virtual machine. But if you still want to have a try to re-intall the Open edX stack on the same server, please see [this article](https://github.com/edx/configuration/wiki/Re-install-Open-edX-in-Ubuntu-12.04) for some issues you may face and how to fix them.
 
 * **By default ssh will only allow key based authentication**.  Please setup key based SSH logins or modify the configuration repo to allow for password based SSH logins before running ansible.
 
