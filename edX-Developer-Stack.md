@@ -215,7 +215,7 @@ Logs for the running applications can be found in various application specific f
 
 Sometimes there's a failure to checkout the edx-platform repo (as shown below). This can occur if the edx-platform repository is already checked out on your machine and the git URL for the origin remote is set to an SSH URL (e.g. git@github.com:edx/edx-platform.git) instead of HTTPS e.g. https://github.com/edx/edx-platform.git).
 
-SSH keys are not installed on the Vagrant box so SSH remotes will not work. Use an HTTPS remote instead to resolve this issue.
+SSH keys are not installed on the Vagrant box so SSH remotes will not work. Use an HTTPS remote instead to resolve this issue. This can be set by using `git remote set-url origin <https url>`
 ```
 TASK: [edxapp | checkout edx-platform repo into {{edxapp_code_dir}}] **********
 failed: [localhost] => {"cmd": ["/usr/bin/git", "ls-remote", "origin", "-h", "refs/heads/master"], "failed": true, "item": "", "rc": 128}
@@ -246,6 +246,10 @@ Stderr from the command:
 
 stdin: is not a tty
 ```
+
+To fix this error,
+# sudo su edxapp
+# open the git configuration file: .git/config
 
 ## VirtualBox 4.3.10 NFS Mounts
 
