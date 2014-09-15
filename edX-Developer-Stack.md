@@ -248,8 +248,10 @@ stdin: is not a tty
 ```
 
 To fix this error,
+```
 # sudo su edxapp
 # open the git configuration file: .git/config
+```
 
 ## VirtualBox 4.3.10 NFS Mounts
 
