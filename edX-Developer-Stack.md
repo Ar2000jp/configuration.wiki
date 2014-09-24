@@ -36,6 +36,13 @@ Before installing and using the edX Developer Stack, you should:
         vagrant plugin install vagrant-vbguest
         vagrant up
 
+    * TEMPORARY FIX: You may get an error in provisioning: `The following required packages can not be built: freetype`. To fix this:
+
+            vagrant ssh
+            sudo apt-get install libfreetype6-dev
+            exit
+            vagrant reload --provision
+
     * Note: The first time you create the virtual machine (VM) instance, Vagrant will download the base box, which is about 4GB.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
