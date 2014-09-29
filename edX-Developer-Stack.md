@@ -27,7 +27,7 @@ Before installing and using the edX Developer Stack, you should:
 # Installing the edX Developer Stack
 
 * Install the latest [VirtualBox](https://www.virtualbox.org/wiki/Downloads) >= 4.3.12  
-* Install the latest [Vagrant](https://github.com/edx/configuration/wiki/Installing-Vagrant) >= 1.5.3 (for vagrant >= 1.6, you may need to apply [these workarounds](https://github.com/mitchellh/vagrant/issues/3769) - it may be simpler to just use Vagrant 1.5.4, if that is an option for you)
+* Install the latest [Vagrant](https://github.com/edx/configuration/wiki/Installing-Vagrant) >= 1.6.5 
 * Download the Vagrantfile and create the Vagrant instance:
     
         mkdir devstack
