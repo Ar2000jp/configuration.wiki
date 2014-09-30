@@ -1,4 +1,4 @@
-**NOTE**: These are instructions for the [Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) configuration, not the [Developer Stack](https://github.com/edx/configuration/wiki/edX-Developer-Stack). 
+**NOTE**: These are instructions for the [Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) configuration, not the [Developer Stack](https://github.com/edx/configuration/wiki/edX-Developer-Stack).
 
 
 # Managing the server
@@ -13,7 +13,7 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
 * **set or change password** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws changepassword user`
 * **set user to staff** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws set_staff user@example.com`
 * **launch the django shell** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws shell`
-* **create superuser** - 
+* **create superuser** -
 
   ```
   sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws create_user -e user@example.com
@@ -25,8 +25,8 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
   me.is_superuser = True
   me.is_staff = True
   me.save()
-  ``` 
-* **importing a course from github** 
+  ```
+* **importing a course from github**
 
 *Example using the demo course*
 
@@ -38,7 +38,7 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
   ```
 
 
-* **run migrations** 
+* **run migrations**
 
    * LMS: `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms syncdb --migrate --settings aws`
    * CMS: `sudo -u www-data /edx/bin/python.edxapp ./manage.py cms syncdb --migrate --settings aws`
@@ -115,9 +115,9 @@ Examples:
 *Note: the honor@example.com and verified@example.com users have been pre-added to the certificate whitelist in the vagrant image so you can generate a certificate even if they have not passed the course*
 
 * Certificates should only be generated after the course ends. The reason for this is because we store a final grade in the certificate table.  To ensure your course has ended login to studio and confirm the end date
-![end date](https://raw.githubusercontent.com/edx/configuration/master/.wiki-images/set-end-date-studio.png)
-* Once the end date has passed for a course the users will see that 'final course details' are being wrapped up. 
-![final course details](https://raw.githubusercontent.com/edx/configuration/master/.wiki-images/wrapping-up-dashboard.png)
+![end date](images/set-end-date-studio.png)
+* Once the end date has passed for a course the users will see that 'final course details' are being wrapped up.
+![final course details](images/wrapping-up-dashboard.png)
 * Next you will can either run the ungenerated_certs django admin command or the regenerate_user django admin command to generate certificates for an entire course or for a single user.  This command does the following:
  * Grade the student
  * Update the generated certificate table with the students score and certificate status
@@ -125,7 +125,7 @@ Examples:
  * The certificate server will generate a pdf, sign it and copy it to the certificate publish directory
  * The student's dashboard will update to show the link to the pdf and the validation page.
 
-![cert download](https://raw.githubusercontent.com/edx/configuration/master/.wiki-images/download-certificate.png)
+![cert download](images/download-certificate.png)
 
 These are the django commands to generate certificates for an entire course or a single student.
 Note the *--insecure* flag which is so that http is used for the lms callback url. It is not necessary if https is supported on the lms.
