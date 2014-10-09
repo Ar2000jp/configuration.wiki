@@ -195,11 +195,12 @@ paver test_python
 ```
 
 NOTE: if these tests fail with an error about needing a sudo password, use visudo to update your sudoers file for the edxapp user. Below is a guess about how to do this (HEY NED, I'LL SEND YOU MAIL TO CHECK THIS)
+```
 visudo -f /etc/sudoers.d/01-sandbox
   edxapp ALL=(sandbox) SETENV:NOPASSWD:/usr/bin/find
   edxapp ALL=(sandbox) SETENV:NOPASSWD:/edx/app/edxapp/venvs/edxapp-sandbox/bin/python
   edxapp ALL=(ALL) NOPASSWD:/usr/bin/pkill
-
+```
 See also the [CodeJail readme](https://github.com/edx/codejail).
 
 * Run the JavaScript unit tests
