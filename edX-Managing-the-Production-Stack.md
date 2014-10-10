@@ -73,8 +73,6 @@ You will still need to compile static assets of they change
 you should see something like the following:
 ```
 certs                            RUNNING    pid 19862, uptime 0:00:04
-discern                          RUNNING    pid 19926, uptime 0:00:02
-discern_celery                   RUNNING    pid 19857, uptime 0:00:04
 edxapp:cms                       RUNNING    pid 19884, uptime 0:00:03
 edxapp:lms                       RUNNING    pid 19879, uptime 0:00:03
 edxapp_worker:cms_default_4      RUNNING    pid 19915, uptime 0:00:03
@@ -89,7 +87,6 @@ ora                              RUNNING    pid 19875, uptime 0:00:04
 ora_celery                       RUNNING    pid 19866, uptime 0:00:04
 xqueue                           RUNNING    pid 19853, uptime 0:00:04
 xqueue_consumer                  RUNNING    pid 19860, uptime 0:00:04
-xserver                          RUNNING    pid 19854, uptime 0:00:04
 ```
 
 ## Restarting Services
