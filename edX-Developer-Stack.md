@@ -388,7 +388,7 @@ Then sudo back to user forum, do `bundle install` again, and you should no longe
 
 ## Running Tests is Broken, aka Insecure String Pickle
 
-If running tests seems broken, try removing the .noseids and .testids from your project root. Aborting a test mid-run can leave those in a bad state. One error message we've seen a few times from this is "insecure string pickle". No doubt there are many other error messages which might result from this problem, but none that are as poetic!
+If running tests seems broken, try removing the .testids from your project root. "git clean -fxd .testids" should also work. Aborting a test mid-run can leave those in a bad state. One error message we've seen a few times from this is "insecure string pickle". No doubt there are many other error messages which might result from this problem, but none that are as poetic!
 
 ## Ubuntu: 
 
