@@ -115,7 +115,7 @@ Examples:
 ![end date](images/set-end-date-studio.png)
 * Once the end date has passed for a course the users will see that 'final course details' are being wrapped up.
 ![final course details](images/wrapping-up-dashboard.png)
-* Next you will can either run the ungenerated_certs django admin command or the regenerate_user django admin command to generate certificates for an entire course or for a single user.  This command does the following:
+* Next you can either run the ungenerated_certs django admin command or the regenerate_user django admin command to generate certificates for an entire course or for a single user.  This command does the following:
  * Grade the student
  * Update the generated certificate table with the students score and certificate status
  * Send a certificate request to the certificate process
