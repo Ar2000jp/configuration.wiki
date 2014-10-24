@@ -16,15 +16,10 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
 * **create superuser** -
 
   ```
-  sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws create_user -e user@example.com
-  sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws changepassword user
-  sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws shell
-
-  from django.contrib.auth.models import User
-  me = User.objects.get(username="user")
-  me.is_superuser = True
-  me.is_staff = True
-  me.save()
+  sudo su edxapp -s /bin/bash
+  cd ~
+  source edxapp_env
+  python manage.py lms createsuperuser --settings=aws
   ```
 * **importing a course from github**
 
