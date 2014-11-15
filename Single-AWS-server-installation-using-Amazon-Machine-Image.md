@@ -1,6 +1,6 @@
 These are installation instructions for the [edX Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) using a pre-installed AMI for Amazon Web Services. For other Production Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Production-Stack).
 
-* The public AMIs for the Johnnycake configuration release are available in the following regions:
+* The public AMIs for the Kifli configuration release are available in the following regions:
     * us-east-1: **ami-1af35972**
     * us-west-1: **ami-ad161ee8**
     * eu-west-1: **ami-aa76d0dd**
