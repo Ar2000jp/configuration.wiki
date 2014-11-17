@@ -107,6 +107,14 @@ paver devstack --fast lms
 
 *Note: you can type `paver --help` to list commands, or `paver [command] --help` for command options.*
 
+  * TEMPORARY FIX:  If, upon first bringup of lms, you get an error message similar to this:
+    
+        OperationFailure: command SON([('authenticate', 1), ('user', u'edxapp'), ('nonce', u'nonce-value'), ('key', u'key-value')]) failed: auth fails
+
+
+  Then `sudo` run this script: [fix-mongo.sh](https://www.google.com/url?q=https%3A%2F%2Fgist.githubusercontent.com%2Fe0d%2F4ce5f0de1d1fac459e75%2Fraw%2Ff78a8ff61d6a179cb635b6cc7a1112d1a8b82f0c%2Ffix-mongo.sh&sa=D&sntz=1&usg=AFQjCNG53OT2uZlt2rj5P4Joy1oRgu0eEw).
+  For more info, see [this thread](https://groups.google.com/forum/m/#!searchin/edx-code/auth$20fails/edx-code/esHKA2Zs2lY).
+
 Open a browser on your host machine and navigate to [http://localhost:8000/](http://localhost:8000/) to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
 
 The latest version of devstack has the demo course pre-loaded and dummy accounts, you can log in to the website as:
