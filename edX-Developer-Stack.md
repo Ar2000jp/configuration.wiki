@@ -56,43 +56,43 @@ If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
 * Once the VM is created, log in to the VM via the command: `vagrant ssh`
 
-    * TEMPORARY FIX: You may get an error about a mongo auth error. To fix this, please do
+* TEMPORARY FIX: You may get an error about a mongo auth error. To fix this, please do
 
-            vagrant ssh
-            SCRIPTFILE=/tmp/fix-mongo.sh
-            cat > "$SCRIPTFILE" << eof
-            #!/bin/bash
-            
-            apt-get purge mongodb-10gen
-            cd /edx/app/edx_ansible/edx_ansible/playbooks
-            /edx/app/edx_ansible/venvs/edx_ansible/bin/ansible-playbook -i localhost, -c local run_role.yml -e 'role=mongo' -e 'mongo_create_users=True'
+        vagrant ssh
+        SCRIPTFILE=/tmp/fix-mongo.sh
+        cat > "$SCRIPTFILE" << eof
+        #!/bin/bash
+        
+        apt-get purge mongodb-10gen
+        cd /edx/app/edx_ansible/edx_ansible/playbooks
+        /edx/app/edx_ansible/venvs/edx_ansible/bin/ansible-playbook -i localhost, -c local run_role.yml -e 'role=mongo' -e 'mongo_create_users=True'
 
-            sleep 5 #to allow mongo process to start
-            mongo localhost <<EOF
-            use edxapp;
+        sleep 5 #to allow mongo process to start
+        mongo localhost <<EOF
+        use edxapp;
  
-            db.createUser(
-            {
-            user: "edxapp",
-            pwd: "password",
-            roles: [ "readWrite" ]
-            }
-            );
+        db.createUser(
+        {
+        user: "edxapp",
+        pwd: "password",
+        roles: [ "readWrite" ]
+        }
+        );
  
-            use cs_comments_service;
+        use cs_comments_service;
  
-            db.createUser(
-            {
-            user: "cs_comments_service",
-            pwd: "cs_comments_service",
-            roles: [ "readWrite" ]
-            }
-            );
-            EOF
-            eof
-            sudo bash "$SCRIPTFILE"
-            rm "$SCRIPTFILE"
-            exit
+        db.createUser(
+        {
+        user: "cs_comments_service",
+        pwd: "cs_comments_service",
+        roles: [ "readWrite" ]
+        }
+        );
+        EOF
+        eof
+        sudo bash "$SCRIPTFILE"
+        rm "$SCRIPTFILE"
+        exit
 
 * **OPTIONAL** [pertains to Windows and others having issues with NFS]: To use VBOXFS, set in your shell the environment variable `VAGRANT_USE_VBOXFS = true`
 
