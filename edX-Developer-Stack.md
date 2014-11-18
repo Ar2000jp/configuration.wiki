@@ -155,12 +155,10 @@ paver devstack --fast lms
 
   Then `sudo` run this script: [fix-mongo.sh](https://www.google.com/url?q=https%3A%2F%2Fgist.githubusercontent.com%2Fe0d%2F4ce5f0de1d1fac459e75%2Fraw%2Ff78a8ff61d6a179cb635b6cc7a1112d1a8b82f0c%2Ffix-mongo.sh&sa=D&sntz=1&usg=AFQjCNG53OT2uZlt2rj5P4Joy1oRgu0eEw).
   Note: you'll need to 'sudo' as the Vagrant super user, _not_ the EdxApp super user.  If you've already run 
-```
-sudo su edxapp
-```
-you will need to run `exit` to switch context back to the Vagrant super user. 
-
-  For more info, see [this thread](https://groups.google.com/forum/m/#!searchin/edx-code/auth$20fails/edx-code/esHKA2Zs2lY).
+  ```
+  sudo su edxapp
+  ```
+  you will need to run `exit` to switch context back to the Vagrant super user. For more info, see [this thread](https://groups.google.com/forum/m/#!searchin/edx-code/auth$20fails/edx-code/esHKA2Zs2lY).
 
 Open a browser on your host machine and navigate to [http://localhost:8000/](http://localhost:8000/) to load the LMS.  (Vagrant will forward port 8000 to the LMS server running in the VM.)
 
