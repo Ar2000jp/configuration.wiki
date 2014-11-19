@@ -19,7 +19,7 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
   sudo su edxapp -s /bin/bash
   cd ~
   source edxapp_env
-  python manage.py lms createsuperuser --settings aws
+  python /edx/app/edxapp/edx-platform/manage.py lms createsuperuser --settings aws
   ```
 * **importing a course from github**
 
