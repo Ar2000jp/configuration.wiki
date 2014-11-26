@@ -49,6 +49,12 @@ sudo reboot
 wget https://raw.githubusercontent.com/edx/configuration/master/util/install/vagrant.sh -O - | bash
     ```
 
+   If you want to install a [named release](https://github.com/edx/configuration/wiki/Named-Releases), such as Aspen, just set the `OPENEDX_RELEASE` variable before running the script. For example:
+
+   ```
+OPENEDX_RELEASE=aspen.1 wget https://raw.githubusercontent.com/edx/configuration/master/util/install/vagrant.sh -O - | bash
+   ```
+
 * Manual installation (does what the script does)
 
     Perform the steps below
