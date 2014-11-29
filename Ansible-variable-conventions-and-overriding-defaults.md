@@ -7,7 +7,7 @@ vars_files:
   - "/path/to/var/file"
 ```
 
-**2)** Variables defined in <role>/vars/main.yml
+**2)** Variables defined in `<role>/vars/main.yml`
 
 **3)** Variables passed in on the command line
 ```
@@ -18,7 +18,7 @@ ansible-playbook ... -e "test_var=foo"
 vars:
   test_var: foo
 ```
-**5)** Variables defined in group_vars/
+**5)** Variables defined in `group_vars/`
 
 ## edX Variable conventions
 
