@@ -154,6 +154,7 @@ paver devstack --fast lms
 
 
   Then `sudo` run this script: [fix-mongo.sh](https://www.google.com/url?q=https%3A%2F%2Fgist.githubusercontent.com%2Fe0d%2F4ce5f0de1d1fac459e75%2Fraw%2Ff78a8ff61d6a179cb635b6cc7a1112d1a8b82f0c%2Ffix-mongo.sh&sa=D&sntz=1&usg=AFQjCNG53OT2uZlt2rj5P4Joy1oRgu0eEw).
+  To download the script to your dev env, copy the url of fix-mongo.sh above, then in your devstack use the command: curl -O <i>fix-mongo-url</i>
   Note: you'll need to 'sudo' as the Vagrant super user, _not_ the EdxApp super user.  If you've already run 
   ```
   sudo su edxapp
