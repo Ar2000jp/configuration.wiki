@@ -406,9 +406,9 @@ The Vagrant instance not shut down properly.  Use `vagrant halt` to safely stop 
 ```
 vagrant up
 vagrant ssh
-sudo rm /var/lib/mongodb/mongod.lock
+sudo rm /edx/var/mongo/mongodb/mongod.lock
 sudo mongod -repair --config /etc/mongodb.conf
-sudo chown -R mongodb:mongodb /var/lib/mongodb/.
+sudo chown -R mongodb:mongodb /edx/var/mongodb/.
 sudo /etc/init.d/mongod start
 ```
 
