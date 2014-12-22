@@ -14,3 +14,5 @@ These are installation instructions for the [edX Production Stack](https://githu
 *Once the server is launched see [edX-Managing-the-Production-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack) for how to manage and update the server once it is running*
 
 *If you want to adjust the look of your edX instance, follow the steps here: [Apply Stanford Theming](https://github.com/edx/configuration/wiki/Launching-the-Stanford-Online-theme)*
+
+* note: you will have to set the server's hostname before anyone can start to signup (someone should advise), otherwise, they will get "localhost" inside their confirmation emails.
