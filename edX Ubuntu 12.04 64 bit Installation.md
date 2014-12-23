@@ -1,4 +1,4 @@
-This page describes how to install the [edX Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) on a single Ubuntu 12.04 64-bit server from scratch. For other Production Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Production-Stack).
+This page describes how to install the [edX Full Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) on a single Ubuntu 12.04 64-bit server from scratch. For other Full Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Production-Stack).
 
 ### Hardware requirements
 
