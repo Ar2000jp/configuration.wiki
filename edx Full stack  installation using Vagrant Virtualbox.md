@@ -1,4 +1,4 @@
-These are installation instructions for the [edX Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) using a Vagrant image and Virtualbox. For other Production Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Production-Stack).
+These are installation instructions for the [edX Full Stack](https://github.com/edx/configuration/wiki/edX-Full-Stack) using a Vagrant image and Virtualbox. For other Full Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Full-Stack).
 
 * Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) >= 4.3.12
 * Install [Vagrant](https://github.com/edx/configuration/wiki/Installing-Vagrant) >= 1.5.3
@@ -25,4 +25,4 @@ The basic auth user and password are both set to "edx"
 
 The default login is user: staff@example.com password: edx
 
-*See [edX-Managing-the-Production-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack) for how to manage and update the server once it is running*
+*See [edX-Managing-the-Full-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Full-Stack) for how to manage and update the server once it is running*
