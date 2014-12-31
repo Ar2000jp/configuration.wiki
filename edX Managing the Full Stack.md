@@ -1,4 +1,4 @@
-**NOTE**: These are instructions for the [Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) configuration, not the [Developer Stack](https://github.com/edx/configuration/wiki/edX-Developer-Stack).
+**NOTE**: These are instructions for the [Full Stack](https://github.com/edx/configuration/wiki/edX-Full-Stack) configuration, not the [Developer Stack](https://github.com/edx/configuration/wiki/edX-Developer-Stack).
 
 
 # Managing the server
@@ -200,7 +200,7 @@ _While tailing the log files try to connect your browser to the LMS or Studio_
 
 ## Log files
 
-* The production stack sends all application logs to rsyslog which writes config files to the `/edx/var/log` directory.
+* The Full stack sends all application logs to rsyslog which writes config files to the `/edx/var/log` directory.
 * Supervisor logs stderr and stdout, its logs are located in `/edx/var/log/supervisor`
 
 
