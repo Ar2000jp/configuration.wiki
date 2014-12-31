@@ -25,8 +25,8 @@ The edX configuration scripts need to be run as root on your servers and will ma
 ## Installation options
 
 * [edX Developer Stack](https://github.com/edx/configuration/wiki/edX-Developer-Stack) - for development, not production
-* [edX Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) - this is all edX services 
-running on a single server in a production like configuration
+* [edX Full Stack](https://github.com/edx/configuration/wiki/edX-Full-Stack) - this is all edX services 
+running on a single server
 * [edX AMIs](https://github.com/edx/configuration/wiki/Single-AWS-server-installation-using-Amazon-Machine-Image) - launch edX in AWS on a single server using a pre-installed image
 * [edX Ubuntu 12.04 64-bit installation](https://github.com/edx/configuration/wiki/edX-Ubuntu-12.04-64-bit-Installation) - this will install edX on an fresh Ubuntu 12.04 server
 
