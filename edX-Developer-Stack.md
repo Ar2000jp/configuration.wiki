@@ -14,7 +14,7 @@ The *devstack* configuration has the following components:
 * Forums / elasticsearch / ruby (discussion forums)
 * ORA (Open Response Assessor)
 
-*For comparison, look at the [Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) page.*
+*For comparison, look at the [Full Stack](https://github.com/edx/configuration/wiki/edX-Full-Stack) page.*
 
 # Pre-Requisites
 
