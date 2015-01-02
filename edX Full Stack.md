@@ -1,4 +1,4 @@
-The edX fullstack is a production-like installation of edX, including a number of the services that make up edX as we run it.  We do not recommend using fullstack for your production installation of edX. **(this comment needs updating)**
+The edX fullstack is a production-like installation of edX, including a number of the services that make up edX as we run it.  We do not recommend using fullstack for your production installation of edX. *(this comment needs updating)*
 
 The ***fullstack*** configuration has the following components:
 * LMS (student facing website)
