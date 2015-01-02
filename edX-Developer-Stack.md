@@ -49,47 +49,6 @@ If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
 * Once the VM is created, log in to the VM via the command: `vagrant ssh`
 
-* TEMPORARY FIX: You may get a mongo auth error. To fix this, please do
-
-        vagrant ssh
-        SCRIPTFILE=/tmp/fix-mongo.sh
-        cat > "$SCRIPTFILE" << eof
-        #!/bin/bash
-        
-        apt-get purge mongodb-10gen
-        cd /edx/app/edx_ansible/edx_ansible/playbooks
-        /edx/app/edx_ansible/venvs/edx_ansible/bin/ansible-playbook -i localhost, -c local run_role.yml -e 'role=mongo' -e 'mongo_create_users=True'
-
-        sleep 5 #to allow mongo process to start, if you need it;
-        mongo localhost <<EOF
-        use edxapp;
- 
-        db.createUser(
-        {
-        user: "edxapp",
-        pwd: "password",
-        roles: [ "readWrite" ]
-        }
-        );
- 
-        use cs_comments_service;
- 
-        db.createUser(
-        {
-        user: "cs_comments_service",
-        pwd: "cs_comments_service",
-        roles: [ "readWrite" ]
-        }
-        );
-        EOF
-        eof
-        sudo bash "$SCRIPTFILE"
-        rm "$SCRIPTFILE"
-        exit
-
-   For more info, see [this thread](https://groups.google.com/forum/m/#!searchin/edx-code/auth$20fails/edx-code/esHKA2Zs2lY).
-
-
 * **OPTIONAL** [pertains to Windows and others having issues with NFS]: To use VBOXFS, set in your shell the environment variable `VAGRANT_USE_VBOXFS = true`
 
 * **OPTIONAL** [pertains to unix/linux and mac hosts]: To use "preview" from within Studio, you will need to add a line, `192.168.33.10  preview.localhost` to your development machine's `/etc/hosts` file.  For example:
@@ -329,6 +288,7 @@ Stderr from the command:
 
 stdin: is not a tty
 ```
+
 
 ## VirtualBox 4.3.10 NFS Mounts
 
