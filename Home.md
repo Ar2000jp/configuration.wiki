@@ -30,7 +30,7 @@ running on a single server
 * [edX AMIs](https://github.com/edx/configuration/wiki/Single-AWS-server-installation-using-Amazon-Machine-Image) - launch edX in AWS on a single server using a pre-installed image
 * [edX Ubuntu 12.04 64-bit installation](https://github.com/edx/configuration/wiki/edX-Ubuntu-12.04-64-bit-Installation) - this will install edX on an fresh Ubuntu 12.04 server
 
-*For the production stack configurations see [edX-Managing-the-Production-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack) for how to manage and update the server once it is running*
+*For the production stack configurations see [edX-Managing-the-Full-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Full-Stack) for how to manage and update the server once it is running*
 
 
 ## Where to get more info
