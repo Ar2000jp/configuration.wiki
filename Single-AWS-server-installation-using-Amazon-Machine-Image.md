@@ -1,4 +1,4 @@
-These are installation instructions for the [edX Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) using a pre-installed AMI for Amazon Web Services. For other Production Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Production-Stack).
+These are installation instructions for the [edX Full Stack](https://github.com/edx/configuration/wiki/edX-Full-Stack) using a pre-installed AMI for Amazon Web Services. For other Production Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Full-Stack).
 
 * The public AMIs for the Kifli configuration release are available in the following regions:
     * us-east-1: **ami-1af35972**
@@ -11,7 +11,7 @@ These are installation instructions for the [edX Production Stack](https://githu
 * Basic auth for the site is username: edx password: edx
 * The default login is user: staff@example.com password: edx
 
-*Once the server is launched see [edX-Managing-the-Production-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack) for how to manage and update the server once it is running*
+*Once the server is launched see [edX-Managing-the-Full-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Full-Stack) for how to manage and update the server once it is running*
 
 *If you want to adjust the look of your edX instance, follow the steps here: [Apply Stanford Theming](https://github.com/edx/configuration/wiki/Launching-the-Stanford-Online-theme)*
 
