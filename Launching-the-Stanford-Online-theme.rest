@@ -4,4 +4,4 @@ Once you have a functioning instance of open edX, you may want to customize the 
 * You may need to install rake on your machine (the focaccia AMI does not have it installed)::
       apt-get install rake
 * If you're on devstack: rake devstack[lms] command
-* If you're on the production stack, run the commands at https://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack#compile-assets-manually (for fullstack)
+* If you're on the production stack, run the commands at https://github.com/edx/configuration/wiki/edX-Managing-the-Full-Stack#compile-assets-manually (for full stack)
