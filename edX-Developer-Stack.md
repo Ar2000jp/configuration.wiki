@@ -36,13 +36,6 @@ Before installing and using the edX Developer Stack, you should:
         vagrant plugin install vagrant-vbguest
         vagrant up
 
-    * TEMPORARY FIX: You may get an error in provisioning: `The following required packages can not be built: freetype`. To fix this:
-
-            vagrant ssh
-            sudo apt-get install libfreetype6-dev
-            exit
-            vagrant reload --provision
-
     * Note: The first time you create the virtual machine (VM) instance, Vagrant will download the base box, which is about 4GB.
 If you destroy and recreate the VM, Vagrant will re-use the box it downloaded.
 
@@ -287,7 +280,21 @@ Logs for the running applications can be found in various application specific f
 
 ## Provisioning Issues
 
-**edx-platform checkout failure**
+#### freetype
+
+*TEMPORARY FIX:* You may get an error in provisioning:
+```
+The following required packages can not be built: freetype
+```
+To fix this:
+```
+vagrant ssh
+sudo apt-get install libfreetype6-dev
+exit
+vagrant reload --provision
+```
+
+#### edx-platform checkout failure
 
 Sometimes there's a failure to checkout the edx-platform repo (as shown below). This can occur if the edx-platform repository is already checked out on your machine and the git URL for the origin remote is set to an SSH URL (e.g. git@github.com:edx/edx-platform.git) instead of HTTPS e.g. https://github.com/edx/edx-platform.git).
 
