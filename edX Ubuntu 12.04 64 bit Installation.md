@@ -1,4 +1,4 @@
-This page describes how to install the [edX Full Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) on a single Ubuntu 12.04 64-bit server from scratch. For other Full Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Production-Stack).
+This page describes how to install the [edX Full Stack](https://github.com/edx/configuration/wiki/edX-Full-Stack) on a single Ubuntu 12.04 64-bit server from scratch. For other Full Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Full-Stack).
 
 ### Hardware requirements
 
@@ -115,5 +115,5 @@ sudo ansible-playbook -c local --limit "localhost:127.0.0.1" ../edx_sandbox.yml 
 -i "localhost," -e 'EDXAPP_PREVIEW_LMS_BASE=preview.example.com  EDXAPP_LMS_BASE=example.com  EDXAPP_LMS_PREVIEW_NGINX_PORT=80 EDXAPP_CMS_NGINX_PORT=80 EDXAPP_LMS_NGINX_PORT=80 edx_platform_version=master '
 ```
 
-*See [edX-Managing-the-Production-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Production-Stack) for how to manage and update the server once it is running*
+*See [edX-Managing-the-Full-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Full-Stack) for how to manage and update the server once it is running*
 
