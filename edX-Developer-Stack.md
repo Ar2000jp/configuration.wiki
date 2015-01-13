@@ -397,14 +397,14 @@ DatabaseError: (1146, "Table 'edxapp.dark_lang_darklangconfig' doesn't exist")
 Then this means that your database is outdated and needs to be migrated.  
 ```
 sudo su edxapp
-cd /edx/app/edx-platform
+cd /edx/app/edxapp/edx-platform
 ./manage.py lms syncdb --migrate --settings=devstack
 ```
 
 and then do the same thing for Studio with 
 ```
 sudo su edxapp
-cd /edx/app/edx-platform
+cd /edx/app/edxapp/edx-platform
 ./manage.py cms syncdb --migrate --settings=devstack
 ```
 
