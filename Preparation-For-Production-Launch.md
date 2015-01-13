@@ -73,6 +73,7 @@ and also execute the following mysql commands:
 I think you only need to assign privileges on the edxapp, ora and xqueue databases so you probably could be more restrictive in the grant order.
 
 -Backup your data and restore it in the new server. You can do it with:
+
 	mongodump -o ./mongo-backup
 	mongorestore -drop ./mongo-backup
 	mysqldump -u root -p --all-databases > ./backup.sql
@@ -86,6 +87,4 @@ I think you only need to assign privileges on the edxapp, ora and xqueue databas
 	xqueue.auth.json
 	forum/forum_env
 
--In the edx servers you can stop the mysql and mongodb services. To prevent them to start when booting the system, create the text files /etc/init/mysql.override and /etc/init/mongodb.override with the string:
- 	manual
-into them.
+-In the edx servers you can stop the mysql and mongodb services. To prevent them to start when booting the system, create the text files `/etc/init/mysql.override` and `/etc/init/mongodb.override` with the string: `manual` into them.
