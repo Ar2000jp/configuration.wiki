@@ -51,7 +51,7 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
 
   ```
   sudo su edxapp -s /bin/bash
-  cd ~/edx-platform
+  cd ~
   source edxapp_env
   python /edx/app/edxapp/edx-platform/manage.py {lms/cms} syncdb --migrate --settings aws
   ```
@@ -226,4 +226,3 @@ fi
 ```
 
 * Notes: this may be changed in the future
-
