@@ -18,6 +18,7 @@ Ansible Coding Conventions
 * Nothing outside of tasks in `deploy.yml` should affect the application state
 * All tasks in `deploy.yml` should be able to run as a user with limited sudo rule and not require root access.
 * Handlers - Every role should have one or more handlers for restarting the service(s), for tasks that run in main.yml that require service restarts they/it will be notified.
+* Separators - Use underscores (e.g. `my_role`) not dashes (`my-role`).
 
 ## Conditionals and return status
 
