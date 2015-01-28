@@ -104,8 +104,8 @@ xqueue_consumer                  RUNNING    pid 19860, uptime 0:00:04
 
 ## Restarting Services
 
-* LMS/CMS - `sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf restart edxapp:`
-* Workers - `sudo /edx/bin/supervisorctl -c /edx/etc/supervisord.conf restart edxapp_worker:`
+* LMS/CMS - `sudo /edx/bin/supervisorctl restart edxapp:`
+* Workers - `sudo /edx/bin/supervisorctl restart edxapp_worker:`
 
 (*Note:* the colon character `:` at the end of the line is mandatory!)
 
