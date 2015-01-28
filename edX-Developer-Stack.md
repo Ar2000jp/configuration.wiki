@@ -292,12 +292,26 @@ stdin: is not a tty
 
 ## VirtualBox 4.3.10 NFS Mounts
 
-* VirtualBox has been updated to 4.3.12 to deal with this bug.  VirtualBox can have issues when Guest Additions don't match the version installed when it comes to NFS mounts.  In particular, VirtualBox 4.3.10 Guest Additions has an NFS mounting bug and can be fixed with 
-```
+* If you get the following error and you think you may have __EVER__ run `vagrant up` with a VPN running:
+
+    ```
+    mount.nfs: mount to NFS server '192.168.33.1:/path/to/edx-platform' failed: timed out, giving up
+    ```
+
+  then you can fix it with these steps:
+  * Stop your VPN
+  * `vagrant halt`
+  * Open the VirtualBox GUI app, go to Preferences > Network > Host-Only Networks. Remove all of them.
+  * `vagrant up`
+
+  NFS will now work whether your VPN is running or not.
+
+* VirtualBox can have issues when Guest Additions don't match the version installed when it comes to NFS mounts, which is fixed in version 4.3.12.  In particular, VirtualBox 4.3.10 Guest Additions has an NFS mounting bug and can be fixed with 
+    ```
 vagrant up
 vagrant ssh -c 'sudo ln -s /opt/VBoxGuestAdditions-4.3.10/lib/VBoxGuestAdditions /usr/lib/VBoxGuestAdditions'
 vagrant reload
-```
+    ```
 
 ## General tips
 
