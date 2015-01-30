@@ -13,8 +13,7 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
 * **set or change password** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws changepassword user`
 * **set user to staff** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws set_staff user@example.com`
 * **launch the django shell** - `sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws shell`
-* **create superuser** -
-
+* **create superuser (with profile)** -
   ```
   sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws create_user -e user@example.com
   sudo -u www-data /edx/bin/python.edxapp ./manage.py lms --settings aws changepassword user
@@ -26,9 +25,7 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
   me.is_staff = True
   me.save()
   ```
-
-@rlucioni said the above instructions didn't work for him, and has used the following instructions instead; @sarina has found the following instructions do not work because the user doesn't get a profile, so ymmv.
-
+* **create superuser (without profile)** -
   ```
   sudo su edxapp -s /bin/bash
   cd ~
