@@ -26,6 +26,7 @@ _login to the server and change to the `/edx/app/edxapp/edx-platform` directory 
   me.save()
   ```
 * **create superuser (without profile)** -
+
   ```
   sudo su edxapp -s /bin/bash
   cd ~
