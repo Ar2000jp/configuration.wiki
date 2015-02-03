@@ -9,11 +9,11 @@ mkdir devstack
 cd devstack
 curl -L https://raw.githubusercontent.com/edx/configuration/master/vagrant/release/devstack/Vagrantfile > Vagrantfile
 vagrant plugin install vagrant-vbguest
-export OPENEDX_RELEASE="aspen.1"
+export OPENEDX_RELEASE="named-release/birch.rc1"
 vagrant up
 ```
 
-You'll notice that the only difference to the [standard devstack installation instructions](https://github.com/edx/configuration/wiki/edX-Developer-Stack#installing-the-edx-developer-stack) is the addition of the line `export OPENEDX_RELEASE="aspen.1"`. This line tells vagrant to check out the `aspen.1` tag of the various different Open edX repositories before setting up the system.
+You'll notice that the only difference to the [standard devstack installation instructions](https://github.com/edx/configuration/wiki/edX-Developer-Stack#installing-the-edx-developer-stack) is the addition of the line `export OPENEDX_RELEASE="named-release/birch.rc1"`. This line tells vagrant to check out the `aspen.1` tag of the various different Open edX repositories before setting up the system.
 
 Roll Your Own
 =============
