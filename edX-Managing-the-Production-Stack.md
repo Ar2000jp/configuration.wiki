@@ -1,0 +1,1 @@
+This page has been migrated. Please visit https://github.com/edx/configuration/wiki/edX-Managing-the-Full-Stack
