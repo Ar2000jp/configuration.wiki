@@ -1,3 +1,5 @@
+# CAUTION: WORK IN PROGRESS
+
 Placeholder for details around installation alternatives and best-practices.
 
 ## Small Single Server Installation:
