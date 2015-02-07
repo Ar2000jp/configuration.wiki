@@ -9,6 +9,17 @@ Assumptions:
 * You have an ubuntu precise box running somewhere on the public internet
 * You have superuser access to that box 
 * You have your private key stored in ~/.ssh/id_rsa  
+
+Prepare the ubuntu precise box
+```
+sudo apt-get update -y
+sudo apt-get upgrade -y
+sudo reboot
+sudo apt-get install -y build-essential software-properties-common python-software-properties curl git-core libxml2-dev libxslt1-dev libfreetype6-dev python-pip python-apt python-dev
+sudo pip install --upgrade pip
+sudo pip install --upgrade virtualenv
+```
+On your mac
 ```
 git clone https://github.com/edx/configuration.git
 cd configuration
