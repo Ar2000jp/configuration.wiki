@@ -29,7 +29,7 @@ Edit the filed named `inventory.ini` and replace the ip address with the ip addr
 ```
 ansible-playbook ./vagrant-fullstack.yml \
 -i inventory.ini -u root \
---private-key ~/.ssh/ec2-oregon.pem \
+--private-key ~/.ssh/id_rsa \
 -e edx_platform_version=named-release/birch/rc \
 -e ora2_version=named-release/birch/rc \
 -e certs_version=named-release/birch/rc \
