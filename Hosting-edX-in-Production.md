@@ -8,7 +8,7 @@ Assumptions:
 * You have activated a virtualenv and are working inside that env
 * You have an ubuntu precise box running somewhere on the public internet
 * You have superuser access to that box 
-* You have your private key stored in ~/.ssh/id_rsa  
+* You have your private key stored in `~/.ssh/id_rsa`
 
 Prepare the ubuntu precise box
 ```
