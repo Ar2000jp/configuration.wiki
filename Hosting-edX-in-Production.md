@@ -5,7 +5,7 @@ Placeholder for details around installation alternatives and best-practices.
 #### Assumptions:
 * You are using a mac
 * You know git, brew, pip, virtualenv and have it working
-* You have activated a virtualenv and are working inside that env
+* You have activated a NEW virtualenv and are working inside that NEW env
 * You have an ubuntu precise box running somewhere on the public internet
 * You have superuser access to that box 
 * You have your private key `~/.ssh/id_rsa` stored safely in your mac 
@@ -24,6 +24,7 @@ sudo pip install --upgrade virtualenv
 git clone https://github.com/edx/configuration.git
 cd configuration
 git checkout named-release/birch/rc
+pip install -r requirements.txt
 ```
 Edit the filed named `inventory.ini` and replace the ip address with the ip address of your precise box and run this command.
 ```
