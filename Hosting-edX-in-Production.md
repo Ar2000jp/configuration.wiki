@@ -2,15 +2,15 @@ Placeholder for details around installation alternatives and best-practices.
 
 ## Small Single Server Installation:
 
-Assumptions:
+#### Assumptions:
 * You are using a mac
 * You know git, brew, pip, virtualenv and have it working
 * You have activated a virtualenv and are working inside that env
 * You have an ubuntu precise box running somewhere on the public internet
 * You have superuser access to that box 
-* You have your private key stored in `~/.ssh/id_rsa`
+* You have your private key `~/.ssh/id_rsa` stored safely in your mac 
 
-Prepare the ubuntu precise box
+#### Prepare the ubuntu precise box
 ```
 sudo apt-get update -y
 sudo apt-get upgrade -y
@@ -19,7 +19,7 @@ sudo apt-get install -y build-essential software-properties-common python-softwa
 sudo pip install --upgrade pip
 sudo pip install --upgrade virtualenv
 ```
-On your mac
+#### On your mac
 ```
 git clone https://github.com/edx/configuration.git
 cd configuration
