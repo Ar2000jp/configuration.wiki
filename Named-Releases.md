@@ -1,8 +1,8 @@
 The Open edX codebase changes rapidly. When people deploy new instances from the latest version of the codebase, each person ends up with slightly different code, which makes it difficult for people to share knowledge and improvements. To solve this problem, edX is creating a series of named releases of the Open edX codebase. These named releases will provide stable points in time for people to cluster around, so that it's easier to talk about your Open edX installation and benefit from the Open edX community. edX will also provide stable upgrade paths to go from one named release to the next.
 
-Developer Stack and Production Stack
+Developer Stack and Full Stack
 ====================================
-The Open edX [Developer Stack](https://github.com/edx/configuration/wiki/edX-Developer-Stack) ("devstack") and [Production Stack](https://github.com/edx/configuration/wiki/edX-Production-Stack) ("fullstack") both support named releases. To bring up a devstack or fullstack installation that uses a named release instead of the latest version of the codebase, simply set the `OPENEDX_RELEASE` environment variable to the named release that you want before running `vagrant up`. For example, to bring up a devstack using the Birch RC3 release, simply follow these instructions:
+The Open edX [Developer Stack](https://github.com/edx/configuration/wiki/edX-Developer-Stack) ("devstack") and [Full Stack](https://github.com/edx/configuration/wiki/edX-Full-Stack) ("fullstack") both support named releases. To bring up a devstack or fullstack installation that uses a named release instead of the latest version of the codebase, simply set the `OPENEDX_RELEASE` environment variable to the named release that you want before running `vagrant up`. For example, to bring up a devstack using the Birch RC3 release, simply follow these instructions:
 
 ```
 mkdir devstack
