@@ -42,3 +42,41 @@ ansible-playbook ./vagrant-fullstack.yml \
 ## Large Installations
 
 ## edX.org Deployment
+
+EdX.org is deployed via Amazon's cloudformation service to Amazon EC2.  You can see the cloudformation template at https://github.com/edx/configuration/blob/master/cloudformation_templates/edx-reference-architecture.json.  
+
+As of 2015/02/18, the deployment looks like this:
+
+#### EdXApp Servers (10 c3.4xlarge instances)
+  - [edxapp.yml](https://github.com/edx/configuration/blob/master/playbooks/edx-east/edxapp.yml)
+  - 1 external ELB hosting courses.edx.org
+
+#### Forum Servers (2 m1.large instances)
+  - [forum.yml](https://github.com/edx/configuration/blob/master/playbooks/edx-east/forum.yml)
+  - 1 internal ELB hosting prod-edx-forum.edx.org
+
+#### CommonCluster Servers (3 m3.large instances)
+  - [commoncluster.yml](https://github.com/edx/configuration/blob/master/playbooks/edx-east/commoncluster.yml)
+  - 4 internal ELBs hosting 
+     - ElasticSearch
+     - RabbitMQ
+     - XQueue
+     - XQueue internal
+
+#### Worker Servers (2 m2.4xlarge instances)
+  - [edxapp.yml](https://github.com/edx/configuration/blob/master/playbooks/edx-east/edxapp.yml)
+
+#### xqwatcher Servers (2 m3.medium instances)
+  - [xqwatcher.yml](https://github.com/edx/configuration/blob/master/playbooks/edx-east/xqwatcher.yml)
+
+#### Insights Servers (2 m3.medium instances)
+  - [insights.yml](https://github.com/edx/configuration/blob/master/playbooks/edx-east/insights.yml)
+  - 1 ELB hosting insights.edx.org
+
+#### Certificates Servers (1 m3.medium instance)
+  - [certs.yml](https://github.com/edx/configuration/blob/master/playbooks/edx-east/certs.yml)
+
+#### Misc
+  - Various legacy graders
+  - Analytics related servers
+  - Admin & Monitoring servers
