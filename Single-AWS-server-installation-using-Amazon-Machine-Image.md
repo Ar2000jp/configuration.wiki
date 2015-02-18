@@ -8,13 +8,13 @@ These are installation instructions for the [edX Full Stack](https://github.com/
 * We recommend selecting an t2.medium or larger instance.
 * After launching the server, ssh to it (user: ubuntu)
 
-  chmod 400 {path-to-keypair}
+  `chmod 400 {path-to-keypair}`
 
-  ssh -i {path-to-keypair} ubuntu@{public-ip}
+  `ssh -i {path-to-keypair} ubuntu@{public-ip}`
 
 * And update the codebase by issuing a `sudo /edx/bin/update configuration release` and then a `sudo /edx/bin/update edx-platform release`. if you get 'unable to resolve host {whateverip}' error, in /etc/hosts file, add
 
-  127.0.1.1 {whateverip}
+  `127.0.1.1 {whateverip}`
 
 * Once the update is complete, you can connect to the LMS on **port 80** and Studio on **port 18010**
 * Basic auth for the site is username: edx password: edx
