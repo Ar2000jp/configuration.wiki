@@ -45,7 +45,7 @@ ansible-playbook ./vagrant-fullstack.yml \
 
 EdX.org is deployed via Amazon's cloudformation service to Amazon EC2.  You can see the cloudformation template at https://github.com/edx/configuration/blob/master/cloudformation_templates/edx-reference-architecture.json.  
 
-As of 2015/02/18, the deployment looks like this:
+As of 2015-02-18, the deployment looks like this:
 
 #### EdXApp Servers (10 c3.4xlarge instances)
   - [edxapp.yml](https://github.com/edx/configuration/blob/master/playbooks/edx-east/edxapp.yml)
