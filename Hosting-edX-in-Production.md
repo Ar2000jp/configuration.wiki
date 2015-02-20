@@ -76,6 +76,12 @@ As of 2015-02-18, the deployment looks like this:
 #### Certificates Servers (1 m3.medium instance)
   - [certs.yml](https://github.com/edx/configuration/blob/master/playbooks/edx-east/certs.yml)
 
+#### MongoDB Hosted via Compose.io
+  - Can also be deployed using [mongo.yml](https://github.com/edx/configuration/blob/master/playbooks/edx-east/mongo.yml)
+
+#### MySQL Hosted via AWS RDS (Multi-AZ deployment of size db.m2.4xlarge)
+  - Can also be deployed using a cluster of any mysql compatible database server.
+
 #### Misc
   - Various legacy graders
   - Analytics related servers
