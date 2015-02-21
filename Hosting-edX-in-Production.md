@@ -12,7 +12,7 @@ Placeholder for details around installation alternatives and best-practices.
 * You have `root` access to that box 
 * You have your private key `~/.ssh/id_rsa` stored safely in your mac 
 
-#### Prepare the ubuntu precise box
+#### Prepare the ubuntu precise box - has at least 4GB RAM
 ```
 sudo apt-get update -y
 sudo apt-get upgrade -y
@@ -25,19 +25,21 @@ sudo pip install --upgrade virtualenv
 ```
 git clone https://github.com/edx/configuration.git
 cd configuration
-git checkout named-release/birch/rc
+git checkout named-release/birch.rc3
 pip install -r requirements.txt
+cd playbooks
 ```
 Edit the filed named `inventory.ini` and replace the ip address with the ip address of your precise box and run this command.
 ```
 ansible-playbook ./vagrant-fullstack.yml \
 -i inventory.ini -u root \
 --private-key ~/.ssh/id_rsa \
--e edx_platform_version=named-release/birch/rc \
--e ora2_version=named-release/birch/rc \
--e certs_version=named-release/birch/rc \
--e forum_version=named-release/birch/rc \
--e xqueue_version=named-release/birch/rc
+-e edx_platform_version=named-release/birch.rc3 \
+-e ora2_version=named-release/birch.rc3 \
+-e certs_version=named-release/birch.rc3 \
+-e forum_version=named-release/birch.rc3 \
+-e xqueue_version=named-release/birch.rc3 \
+-e configuration_version=named-release/birch.rc3
 ```
 ## Large Installations
 
