@@ -14,12 +14,14 @@ the process of building the stack and useful error messages when
 problems occur.
 
 Before you create the stack you will need to do two things
+
 1. Create a key-pair that can be used to connect to the stack once it's instantiated.  
 To do this go to the 'EC2' section and create a new key-pair under the 'Key Pairs'
 section.  Note the name of this key and update
 `cloudformation_templates/edx-reference-architecture.json` file.  Under the
 'KeyName' section change the value of 'Default' to the name of the key-pair
 you just created.
+
 2. You will also need to either generate a self-signed certificate ( for experimenting ) 
 or purchase a certificate from a CA. Update the SSLCertificateARN attribute in
 the `cloudformation_templates/edx-reference-architecture.json` file with the name of 
