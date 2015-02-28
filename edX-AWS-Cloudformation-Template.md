@@ -57,10 +57,14 @@ Add something like the following to your `~/.ssh/config` file.
 Host *.us-west-1.compute-internal
   ProxyCommand ssh -W %h:%p vpc-us-west-1-jumpbox
   ForwardAgent yes
+  IdentityFile <path_to_private_key_file> (for e.g. deployment.pem)
+  User ubuntu
 
 Host vpc-us-west-1-jumpbox
   HostName 54.236.202.101
   ForwardAgent yes
+  IdentityFile <path_to_private_key_file> (for e.g. deployment.pem)
+  User ubuntu
 ```
 This assumes that you only have one VPC in the ```us-west-1``` region
 that you're trying to ssh into.  Internal DNS names aren't qualified
