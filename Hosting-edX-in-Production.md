@@ -25,7 +25,7 @@ sudo pip install --upgrade virtualenv
 ```
 git clone https://github.com/edx/configuration.git
 cd configuration
-git checkout named-release/birch.rc3
+git checkout named-release/birch
 pip install -r requirements.txt
 cd playbooks
 ```
@@ -34,12 +34,12 @@ Edit the filed named `inventory.ini` and replace the ip address with the ip addr
 ansible-playbook ./vagrant-fullstack.yml \
 -i inventory.ini -u root \
 --private-key ~/.ssh/id_rsa \
--e edx_platform_version=named-release/birch.rc3 \
--e ora2_version=named-release/birch.rc3 \
--e certs_version=named-release/birch.rc3 \
--e forum_version=named-release/birch.rc3 \
--e xqueue_version=named-release/birch.rc3 \
--e configuration_version=named-release/birch.rc3
+-e edx_platform_version=named-release/birch \
+-e ora2_version=named-release/birch \
+-e certs_version=named-release/birch \
+-e forum_version=named-release/birch \
+-e xqueue_version=named-release/birch \
+-e configuration_version=named-release/birch
 ```
 ## Large Installations
 
