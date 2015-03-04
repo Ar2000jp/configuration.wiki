@@ -88,7 +88,7 @@ user ubuntu jump-box ec2-54-173-30-232.compute-1.amazonaws.com > ~/.ssh/config
 ansible-playbook -c ssh -vvv --user=ubuntu edx-east/edxapp.yml -i ./ec2.py  -e 'region=us-east-1 key=deployment name=cloudgenius group=cloudgenius' -e@/path/to/edx-secret/server-vars.yml
 ```
 ### if cloudformation gives you trouble:
-
+```
 Value (us-east-1b) for parameter availabilityZone is invalid. Subnets can currently only be created in the following availability zones: us-east-1e, us-east-1c, us-east-1a, us-east-1d.
 ```
 change 1-b to 1-a
