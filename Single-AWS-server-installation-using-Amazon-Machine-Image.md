@@ -29,6 +29,10 @@ These are installation instructions for the [edX Full Stack](https://github.com/
 * Basic auth for the site is username: edx password: edx
 * The default login is user: staff@example.com password: edx
 
+If you see a 500 error with a message like so "THERE HAS BEEN A 500 ERROR ON THE YOUR PLATFORM NAME HERE SERVERS", do the following (https://groups.google.com/forum/#!topic/openedx-ops/u3Z7ybwDxaY)
+
+`sudo -u www-data /edx/bin/python.edxapp ./manage.py lms syncdb --migrate --settings aws`
+
 *Once the server is launched see [edX-Managing-the-Full-Stack](https://github.com/edx/configuration/wiki/edX-Managing-the-Full-Stack) for how to manage and update the server once it is running*
 
 *If you want to adjust the look of your edX instance, follow the steps here: [Apply Stanford Theming](https://github.com/edx/configuration/wiki/Launching-the-Stanford-Online-theme)*
