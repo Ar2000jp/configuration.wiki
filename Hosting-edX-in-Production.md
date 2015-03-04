@@ -105,7 +105,7 @@ Change us-east-1c to us-east-1e
 s3cmd put /Users/nilesh/Curriculum/edx/configuration/cloudformation_templates/edx-reference-architecture.json s3://cloudgenius
 ```
 and then visit cloudformation again https://s3.amazonaws.com/cloudgenius/edx-reference-architecture.json
-
+```
 ## edX.org Deployment
 
 EdX.org is deployed via Amazon's cloudformation service to Amazon EC2.  You can see the cloudformation template at https://github.com/edx/configuration/blob/master/cloudformation_templates/edx-reference-architecture.json.  
