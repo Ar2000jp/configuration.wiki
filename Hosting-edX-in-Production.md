@@ -86,9 +86,9 @@ identity-file /Users/nilesh/Curriculum/edx/configuration/deployment.pem \
 user ubuntu jump-box ec2-54-173-30-232.compute-1.amazonaws.com > ~/.ssh/config
 
 ansible-playbook -c ssh -vvv --user=ubuntu edx-east/edxapp.yml -i ./ec2.py  -e 'region=us-east-1 key=deployment name=cloudgenius group=cloudgenius' -e@/path/to/edx-secret/server-vars.yml
-
-### if cloudformation gives you trouble:
 ```
+### if cloudformation gives you trouble:
+
 Value (us-east-1b) for parameter availabilityZone is invalid. Subnets can currently only be created in the following availability zones: us-east-1e, us-east-1c, us-east-1a, us-east-1d.
 ```
 change 1-b to 1-a
@@ -105,7 +105,7 @@ Change us-east-1c to us-east-1e
 s3cmd put /Users/nilesh/Curriculum/edx/configuration/cloudformation_templates/edx-reference-architecture.json s3://cloudgenius
 ```
 and then visit cloudformation again https://s3.amazonaws.com/cloudgenius/edx-reference-architecture.json
-```
+
 ## edX.org Deployment
 
 EdX.org is deployed via Amazon's cloudformation service to Amazon EC2.  You can see the cloudformation template at https://github.com/edx/configuration/blob/master/cloudformation_templates/edx-reference-architecture.json.  
