@@ -15,7 +15,7 @@ These are installation instructions for the [edX Full Stack](https://github.com/
 * And update the codebase by issuing a `sudo /edx/bin/update configuration release` and then a `sudo /edx/bin/update edx-platform release`. if you get 'unable to resolve host {whateverip}' error, in /etc/hosts file, add
 
   `127.0.1.1 {whateverip}`
-* If you see an error in the "edx-platform release" do the following and rerun
+* If you see an error in the "edx-platform release" do the following and rerun (https://groups.google.com/forum/#!topic/edx-code/Hthq-KBc8K4)
 
 `cd /edx/app/edxapp/edx-platform`
 
