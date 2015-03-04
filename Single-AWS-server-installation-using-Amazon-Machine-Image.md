@@ -17,6 +17,8 @@ These are installation instructions for the [edX Full Stack](https://github.com/
   `127.0.1.1 {whateverip}`
 
 * Once the update is complete, you can connect to the LMS on **port 80** and Studio on **port 18010**
+* If you see a 502 error, try running the mongo ansible role again (see https://groups.google.com/forum/#!topic/edx-code/ICe6MRFeiXg)
+cd /edx/app/edx_ansible/edx_ansible/playbooks && sudo /edx/app/edx_ansible/venvs/edx_ansible/bin/ansible-playbook -i localhost, -c local run_role.yml -e 'role=mongo' -e 'mongo_create_users=True'
 * Basic auth for the site is username: edx password: edx
 * The default login is user: staff@example.com password: edx
 
