@@ -87,10 +87,10 @@ $ vagrant destroy -f && vagrant up
 ## Dealing with line endings and symlinks under Windows ##
 
 Under Windows, before running `vagrant up` you will need to:
-* Install a '''recent''' version of [http://cygwin.com/install.html cygwin]
+* Install a '''recent''' version of [cygwin](http://cygwin.com/install.html)
 * Type the commands below from the Cygwin terminal
 
-If this sounds a bit scary, note that you can use the [https://people.csail.mit.edu/ichuang/edx/ MITx Vagrant box] instead. It will be less handy to contribute to the code source, but that might be easier if all you want is to get up and running under Windows.
+If this sounds a bit scary, note that you can use the [MITx Vagrant box](https://people.csail.mit.edu/ichuang/edx/) instead. It will be less handy to contribute to the code source, but that might be easier if all you want is to get up and running under Windows.
 
 To type the commands, go to the root `edx-platform` folder and enter:
 
