@@ -15,10 +15,10 @@ The following steps are to be performed on the Cubie's HDD:
 Do these after rebooting into the new OS:
 - Copy firstrun.sh to the Cubie and do "sudo sh ./firstrun.sh"
 - Copy your SSH keys. edX switches to key auth only.
-- Add ppa keys:
+- Add ppa keys:  
      sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys C7917B12  
      sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E1DF1F24
-- Add ppas:
+- Add ppas:  
      sudo su  
      cat > /etc/apt/sources.list.d/edx-ppas.list <<EOF  
      deb http://ppa.launchpad.net/chris-lea/node.js/ubuntu trusty main  
