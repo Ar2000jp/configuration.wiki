@@ -18,13 +18,13 @@ Do these after rebooting into the new OS:
 - sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys C7917B12
 - sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E1DF1F24
 - sudo su
-cat > /etc/apt/sources.list.d/edx-ppas.list <<EOF
-deb http://ppa.launchpad.net/chris-lea/node.js/ubuntu trusty main 
-deb-src http://ppa.launchpad.net/chris-lea/node.js/ubuntu trusty main
+`cat > /etc/apt/sources.list.d/edx-ppas.list <<EOF`
+`deb http://ppa.launchpad.net/chris-lea/node.js/ubuntu trusty main `
+`deb-src http://ppa.launchpad.net/chris-lea/node.js/ubuntu trusty main`
 
-deb http://ppa.launchpad.net/git-core/ppa/ubuntu trusty main 
-deb-src http://ppa.launchpad.net/git-core/ppa/ubuntu trusty main
-EOF
+`deb http://ppa.launchpad.net/git-core/ppa/ubuntu trusty main `
+`deb-src http://ppa.launchpad.net/git-core/ppa/ubuntu trusty main`
+`EOF`
 
 - sudo apt-get install mongodb
 - sudo apt-get purge apache2
